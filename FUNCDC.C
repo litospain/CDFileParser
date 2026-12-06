@@ -3,14 +3,14 @@
    ===================================================================== */
 #include "sega_cdc.h"
 
-// Macro para forzar lectura fÃ­sica directa ignorando la cachÃ© de 4KB del SH-2
+// Macro para forzar lectura física directa ignorando la caché de 4KB del SH-2
 #define SIN_CACHE(addr) ((volatile Uint32 *)((Uint32)(addr) | 0x20000000))
 #define READBUFF(dest, size) ReadBuff( (dest), (size), &PosR, &PosW, Buffer, puerto_fifo)
 #define SEEKBUFF(size) ReadBuff( NULL, (size), &PosR, &PosW, Buffer, puerto_fifo)
 #define STRINGSEARCH(FileName,Len) StringSearch((Uint8 *)Buffer, NameLen, PosR, (FileName), (Len))
 
-// 1. VARIABLES DE ENTRADA (ModifÃ­calas a mano en el visor de RAM de Yabause)
-volatile Uint32 depurador_comando = 0;
+// 1. VARIABLES DE ENTRADA (Modifícalas a mano en el visor de RAM de Yabause)
+volatile Uint32 depurador_comando = 63;
 volatile Sint32 param_1           = -1; // Sustituye a R4 (por defecto -1 / CDC_NUL_FID)
 volatile Sint32 param_2           = 0;  // Sustituye a R5
 
@@ -28,7 +28,11 @@ volatile Sint32 ReturnHND = 0;
 volatile Sint32 BytesRead = 0;
 volatile Uint16 IRQState = 0;
 
+volatile Sint32 failed_opens = 0;
+volatile char   last_failed_path[64] = "";
+
 extern void instalar_trapa23(void);
+void arrancar_juego_cd(void);
 
 CdcFile         archivo_resultado;
 
@@ -67,7 +71,7 @@ Bool StringSearch(Uint8 *Buffer, Uint8 NameLen, Sint32 PosR,const char *FileName
           TmpChar = FileName[i];
 
           if (TmpChar >= 'a' && TmpChar <= 'z') {
-             TmpChar -= 32; /* Mayúsculas */
+             TmpChar -= 32; /* May�sculas */
              }
           if (TmpChar != (char)Buffer[(PosR - NameLen + i) & 0x1F]) {
             return 0;
@@ -75,8 +79,8 @@ Bool StringSearch(Uint8 *Buffer, Uint8 NameLen, Sint32 PosR,const char *FileName
           }
           }
 
-    /* Si las 'token_len' letras coinciden, validamos que en la ISO termine ahí o siga un ';1' */
-    if (NameLen == Len || Buffer[(PosR - NameLen + Len) & 0x1F] == ';') return 1; /* ¡COINCIDENCIA EXACTA! */
+    /* Si las 'token_len' letras coinciden, validamos que en la ISO termine ah� o siga un ';1' */
+    if (NameLen == Len || Buffer[(PosR - NameLen + Len) & 0x1F] == ';') return 1; /* �COINCIDENCIA EXACTA! */
     return 0;
 }
 
@@ -91,13 +95,13 @@ Bool StringSearch(Uint8 *Buffer, Uint8 NameLen, Sint32 PosR,const char *FileName
 
 typedef struct {
     Sint32 start_fad;     /* FAD del archivo en CD (-1 = ranura libre) */
-    Sint32 size;          /* Tamaño total del archivo en bytes */
-    Sint32 cursor;        /* Posición lógica actual en bytes (seek/read) */
-    Sint32 buf_start_sct; /* Índice del primer sector cargado actualmente en este búfer */
+    Sint32 size;          /* Tama�o total del archivo en bytes */
+    Sint32 cursor;        /* Posici�n l�gica actual en bytes (seek/read) */
+    Sint32 buf_start_sct; /* �ndice del primer sector cargado actualmente en este b�fer */
     Bool   is_reading;    /* TRUE (1) si hay un CDC_ReadFile activo o pausado por BFUL */
 } SatFile;
 
-/* Pool estático de 24 archivos (cada índice 0..23 corresponde a su filtro y partición) */
+/* Pool est�tico de 24 archivos (cada �ndice 0..23 corresponde a su filtro y partici�n) */
 SatFile open_files[MAX_OPEN_FILES];
 Bool    fs_initialized = 0;
 
@@ -118,11 +122,11 @@ static void InitFilePool(void)
 }
 
 /* =====================================================================
-   NAVEGACIÓN EN DIRECTORIO ISO 9660 MEDIANTE ANILLO CIRCULAR DE 32B
+   NAVEGACI�N EN DIRECTORIO ISO 9660 MEDIANTE ANILLO CIRCULAR DE 32B
    ===================================================================== */
 Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsDir, Sint32 *out_size, Sint32 *out_fad)
 {
-    Uint32 Buffer[8];      /* 32 bytes circulares en pila (máscara de byte 0x1F) */
+    Uint32 Buffer[8];      /* 32 bytes circulares en pila (m�scara de byte 0x1F) */
     Sint32 PosR = 0;
     Sint32 PosW = 0;
     Uint8  EntryLen;
@@ -137,14 +141,14 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
     Sint32 FileFID = 0;
     Uint32 FileLbaBE = 0;
 
-    /* 1. Vaciar sectores residuales de la partición asignada */
+    /* 1. Vaciar sectores residuales de la partici�n asignada */
     CDC_ClrHirqReq(CDC_HIRQ_EHST);
     CDC_DelSctData(bufno, 0, CDC_SNUM_END);
     while ((CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
         __asm__("nop");
     }
 
-    /* 2. Leer los sectores crudos del directorio activo (FID 0) hacia la partición bufno */
+    /* 2. Leer los sectores crudos del directorio activo (FID 0) hacia la partici�n bufno */
     CDC_ClrHirqReq(CDC_HIRQ_EFLS);
     resultado_err = CDC_ReadFile(bufno, 0, 0);
     if (resultado_err != CDC_ERR_OK) return -1;
@@ -155,7 +159,7 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
     resultado_err = CDC_GetSctNum(bufno, (Sint32 *)&num_sectores);
     if (resultado_err != CDC_ERR_OK || num_sectores <= 0) return -1;
 
-    /* 3. Preparar extracción y borrado de todos los sectores del directorio */
+    /* 3. Preparar extracci�n y borrado de todos los sectores del directorio */
     resultado_err = CDC_GetdelSctData(bufno, 0, num_sectores);
     if (resultado_err != CDC_ERR_OK) return -1;
     while (CDC_DataReady(CDC_DRDY_GET) != CDC_ERR_OK) {
@@ -181,7 +185,7 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
         SEEKBUFF(0x05);
         READBUFF(&FileLbaBE, 4);
 
-        /* Offset 0x0A..0x0D (4 bytes) -> Leer tamaño Big-Endian en offset 0x0E..0x11 (4 bytes) */
+        /* Offset 0x0A..0x0D (4 bytes) -> Leer tama�o Big-Endian en offset 0x0E..0x11 (4 bytes) */
         SEEKBUFF(0x04);
         READBUFF(&FileSizeBE, 4);
 
@@ -195,7 +199,7 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
 
         /* Offset 0x21...: Extraer nombre y comprobar coincidencia */
         //READBUFF(destino_ram, IsoNameLen);
-        SEEKBUFF(IsoNameLen);   /*El nombre se queda en el buffer circular, string search lo busca ahí*/
+        SEEKBUFF(IsoNameLen);   /*El nombre se queda en el buffer circular, string search lo busca ah�*/
         EsDirIso = (Flags & CDC_ATR_DIRFG) ? 1 : 0;
 
         if (StringSearch((Uint8 *)Buffer, IsoNameLen, PosR, FileName, SearchLen)) {
@@ -214,7 +218,7 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
                     __asm__("nop");
                 }
             } else if (out_size) {
-                *out_size = (Sint32)FileSizeBE;   /*Es el tamaño del archivo que hemos encontrado*/
+                *out_size = (Sint32)FileSizeBE;   /*Es el tama�o del archivo que hemos encontrado*/
                 *out_fad  = (Sint32)FileLbaBE + 150;
             }
             return FileFID;
@@ -233,7 +237,7 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
 }
 
 /* =====================================================================
-   RESETFILESTREAM: DESCONECTA FILTRO Y VACÍA PARTICIÓN DE BÚFER
+   RESETFILESTREAM: DESCONECTA FILTRO Y VAC�A PARTICI�N DE B�FER
    ===================================================================== */
 static void ResetFileStream(Sint32 handle)
 {
@@ -248,7 +252,7 @@ static void ResetFileStream(Sint32 handle)
         fp->is_reading = 0;
     }
 
-    /* Borrar sectores residuales de la partición */
+    /* Borrar sectores residuales de la partici�n */
     CDC_ClrHirqReq(CDC_HIRQ_EHST);
     CDC_DelSctData(handle, 0, CDC_SNUM_END);
     while ((CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
@@ -279,6 +283,8 @@ Sint32 FileOpen(const char *path)
     Sint32  file_fad = -1;
     Sint32  handle = -1;
     Sint32  i;
+    
+    const char *orig_path = path;
 
     InitFilePool();
     ReleaseOtherBuffers(-1);
@@ -287,7 +293,7 @@ Sint32 FileOpen(const char *path)
         return -1;
     }
 
-    /* 1. Buscar un filtro/partición libre en el pool (0..23) */
+    /* 1. Buscar un filtro/partici�n libre en el pool (0..23) */
     for (i = 0; i < MAX_OPEN_FILES; i++) {
         if (open_files[i].start_fad == -1) {
             handle = i;
@@ -298,7 +304,7 @@ Sint32 FileOpen(const char *path)
         return -1; /* No quedan handles libres */
     }
 
-    /* 2. Inicializar filtro sin restricciones (bit 7 = 0x80) y conectar a partición */
+    /* 2. Inicializar filtro sin restricciones (bit 7 = 0x80) y conectar a partici�n */
     CDC_ClrHirqReq(CDC_HIRQ_ESEL);
     CDC_SetFiltMode(handle, 0x80);
     if (CDC_SetFiltCon(handle, 0x01, handle, CDC_NUL_SEL) != CDC_ERR_OK) {
@@ -308,7 +314,7 @@ Sint32 FileOpen(const char *path)
         __asm__("nop");
     }
 
-    /* 3. Posicionar el filtro en el directorio raíz del CD */
+    /* 3. Posicionar el filtro en el directorio ra�z del CD */
     CDC_ClrHirqReq(CDC_HIRQ_EFLS);
     if (CDC_ChgDir(handle, CDC_NUL_FID) != CDC_ERR_OK) {
         return -1;
@@ -345,6 +351,13 @@ Sint32 FileOpen(const char *path)
 
         fid = PointToPath(handle, path, len, is_dir, &file_size, &file_fad);
         if (fid < 0) {
+            Sint32 k = 0;
+            failed_opens++;
+            while (orig_path[k] != '\0' && k < 63) {
+                last_failed_path[k] = orig_path[k];
+                k++;
+            }
+            last_failed_path[k] = '\0';
             return -1; /* Carpeta o archivo no encontrado */
         }
 
@@ -371,7 +384,7 @@ Sint32 FileOpen(const char *path)
 
 
 /* =====================================================================
-   FILESEEK: ACTUALIZA EL CURSOR LÓGICO DEL ARCHIVO SIN TOCAR EL LÁSER
+   FILESEEK: ACTUALIZA EL CURSOR L�GICO DEL ARCHIVO SIN TOCAR EL L�SER
    ===================================================================== */
 Sint32 FileSeek(Sint32 handle, Sint32 offset, Sint32 origin)
 {
@@ -403,7 +416,7 @@ Sint32 FileSeek(Sint32 handle, Sint32 offset, Sint32 origin)
 }
 
 /* =====================================================================
-   FILEREAD: GESTIONA LA VENTANA DEL BÚFER Y TRANSFIERE BYTES A DEST
+   FILEREAD: GESTIONA LA VENTANA DEL B�FER Y TRANSFIERE BYTES A DEST
    ===================================================================== */
 Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
 {
@@ -421,7 +434,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
 
     fp = &open_files[handle];
 
-    /* Acotar lectura al tamaño restante del archivo */
+    /* Acotar lectura al tama�o restante del archivo */
     if (fp->cursor + size > fp->size) {
         size = fp->size - fp->cursor;
     }
@@ -431,7 +444,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
 
     target_sct = (Sint32)((Uint32)fp->cursor >> 11);
 
-    /* 1. Sincronizar la ventana del búfer con target_sct */
+    /* 1. Sincronizar la ventana del b�fer con target_sct */
     if (fp->is_reading) {
         CDC_GetSctNum(handle, &snum);
 
@@ -439,7 +452,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
             /* Retroceso o salto lejano: abortar y reiniciar lectura en target_sct */
             ResetFileStream(handle);
         } else if (target_sct > fp->buf_start_sct) {
-            /* Avance corto: descartar únicamente los sectores ya superados */
+            /* Avance corto: descartar �nicamente los sectores ya superados */
             Sint32 to_del = target_sct - fp->buf_start_sct;
             if (to_del > snum) to_del = snum;
 
@@ -451,14 +464,14 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
                 }
                 fp->buf_start_sct += to_del;
             }
-            /* Si tras vaciar lo descargado aún no llegamos a target_sct, reiniciar en target_sct */
+            /* Si tras vaciar lo descargado a�n no llegamos a target_sct, reiniciar en target_sct */
             if (fp->buf_start_sct < target_sct) {
                 ResetFileStream(handle);
             }
         }
     }
 
-        /* 2. Iniciar lectura física por FAD desde (start_fad + target_sct) */
+        /* 2. Iniciar lectura f�sica por FAD desde (start_fad + target_sct) */
     if (!fp->is_reading) {
         Sint32 total_scts = (Sint32)(((Uint32)fp->size + 0x7FF) >> 11);
         Sint32 rem_scts   = total_scts - target_sct;
@@ -467,7 +480,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
 
         ReleaseOtherBuffers(handle);
 
-        /* Conectar filtro a su partición para capturar los sectores leídos */
+        /* Conectar filtro a su partici�n para capturar los sectores le�dos */
         CDC_ClrHirqReq(CDC_HIRQ_ESEL);
         CDC_SetFiltCon(handle, 0x01, handle, CDC_NUL_SEL);
         while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
@@ -488,19 +501,19 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
     }
 
 
-    /* 3. Bucle de extracción de datos hacia dest */
+    /* 3. Bucle de extracci�n de datos hacia dest */
     while (bytes_read < size) {
         Sint32 offset_in_sct = fp->cursor & 0x7FF;
         Sint32 rem_in_sct = 0x800 - offset_in_sct;
         Sint32 chunk = size - bytes_read;
         Sint32 i;
 
-        /* Esperar a que haya al menos 1 sector listo en la partición */
+        /* Esperar a que haya al menos 1 sector listo en la partici�n */
         do {
             CDC_GetSctNum(handle, &snum);
         } while (snum == 0);
 
-        /* Caso A: Lectura de múltiples sectores enteros alineados a 2048B */
+        /* Caso A: Lectura de m�ltiples sectores enteros alineados a 2048B */
         if (offset_in_sct == 0 && chunk >= 0x800) {
             Sint32 scts_to_read = (Sint32)((Uint32)chunk >> 11);
             if (scts_to_read > snum) scts_to_read = snum;
@@ -511,14 +524,14 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
             }
 
             if (((Uint32)dst & 3) == 0) {
-                /* Copia rápida de longwords (32 bits) */
+                /* Copia r�pida de longwords (32 bits) */
                 Uint32 *dst32 = (Uint32 *)dst;
                 Sint32 words = scts_to_read << 9; /* * 512 */
                 for (i = 0; i < words; i++) {
                     dst32[i] = *fifo;
                 }
             } else {
-                /* Copia byte a byte si dest no está alineado a 4 bytes */
+                /* Copia byte a byte si dest no est� alineado a 4 bytes */
                 for (i = 0; i < (scts_to_read << 9); i++) {
                     Uint32 w = *fifo;
                     dst[(i << 2) + 0] = (Uint8)(w >> 24);
@@ -536,7 +549,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
             bytes_read += i;
             fp->buf_start_sct += scts_to_read;
         }
-        /* Caso B: Lectura parcial dentro de un único sector */
+        /* Caso B: Lectura parcial dentro de un �nico sector */
         else {
             Bool   consume_sct;
             Uint32 w = 0;
@@ -544,7 +557,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
             if (chunk > rem_in_sct) chunk = rem_in_sct;
             consume_sct = (offset_in_sct + chunk == 0x800) ? 1 : 0;
 
-            /* Si llegamos al final del sector usamos Getdel; si no, Get conservándolo en búfer */
+            /* Si llegamos al final del sector usamos Getdel; si no, Get conserv�ndolo en b�fer */
             if (consume_sct) {
                 CDC_GetdelSctData(handle, 0, 1);
             } else {
@@ -560,7 +573,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
                 w = *fifo;
             }
 
-            /* Extraer bytes útiles respetando orden Big-Endian del SH-2 */
+            /* Extraer bytes �tiles respetando orden Big-Endian del SH-2 */
             for (i = 0; i < chunk; i++) {
                 Sint32 byte_pos = offset_in_sct + i;
                 if ((byte_pos & 3) == 0 || i == 0) {
@@ -585,7 +598,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
 
 
 /* =====================================================================
-   FILECLOSE: DETIENE FLUJO, VACÍA PARTICIÓN Y LIBERA EL HANDLE
+   FILECLOSE: DETIENE FLUJO, VAC�A PARTICI�N Y LIBERA EL HANDLE
    ===================================================================== */
 Sint32 FileClose(Sint32 handle)
 {
@@ -620,14 +633,14 @@ void mi_funcion_inicializar(void)
         switch(*cmd_real)
         {
             case 0:
-                // Espera pasiva: El emulador se queda congelado aquÃ­
+                // Espera pasiva: El emulador se queda congelado aquí
                 break;
 
-            case 1: // ---- ACCIÃN 1: INICIALIZACIÃN COMPLETA DEL CD BLOCK ----
+            case 1: // ---- ACCIÓN 1: INICIALIZACIÓN COMPLETA DEL CD BLOCK ----
                 resultado_err = CDC_CdInit(CDC_PARA_DFL, 180, CDC_PARA_DFL, CDC_PARA_DFL);
                 /*if (resultado_err == CDC_ERR_OK) {
                     resultado_err = CDC_CdOpen();
-                    // Conectamos explÃ­citamente el Filtro 0 a la ParticiÃ³n de BÃºfer 0
+                    // Conectamos explícitamente el Filtro 0 a la Partición de Búfer 0
                     // Filter number 0, true activate 1 false keepsame (0) , bufer conection = 0, false conect none
                     //if (resultado_err == CDC_ERR_OK) {
                     //    resultado_err = CDC_SetFiltCon(0, 0x01, 0, CDC_NUL_SEL);
@@ -636,9 +649,9 @@ void mi_funcion_inicializar(void)
                 *cmd_real = 0; // Regresar a espera
                 break;
 
-            case 2: // ---- ACCIÃN 2: MOVER LÃSER Y OBTENER SCOPE ----
+            case 2: // ---- ACCIÓN 2: MOVER LÁSER Y OBTENER SCOPE ----
                 // Selector fijado a 0
-                // param_1 = target_fid (Usa 0xFFFFFFFF en RAM para ir a la raÃ­z)
+                // param_1 = target_fid (Usa 0xFFFFFFFF en RAM para ir a la raíz)
                 CDC_ClrHirqReq(CDC_HIRQ_EFLS);
                 resultado_err = CDC_ChgDir(0, *p1_real);
                 while ((CDC_GetHirqReq() & CDC_HIRQ_EFLS) == 0) {
@@ -655,7 +668,7 @@ void mi_funcion_inicializar(void)
                 *cmd_real = 0; // Regresar a espera
                 break;
 
-            case 3: // ---- ACCIÃN 3: Relacionado con Get_FileScope,
+            case 3: // ---- ACCIÓN 3: Relacionado con Get_FileScope,
                  //si hay mas de 255 archivos en una carpeta puedes empezar
                  // por el que quieras y con scope ves cuanto hay en la ra interna del CDB
                  //supongo que es la informacion que guarda e cada archivo
@@ -667,8 +680,8 @@ void mi_funcion_inicializar(void)
                 *cmd_real = 0; // Regresar a espera
                 break;
 
-            case 4: // ---- ACCIÃN 3: EXTRAER METADATOS DE UN ARCHIVO ----
-                // param_1 = Ã­ndice o FID del archivo a consultar
+            case 4: // ---- ACCIÓN 3: EXTRAER METADATOS DE UN ARCHIVO ----
+                // param_1 = índice o FID del archivo a consultar
                 // archivo_resultado, informacion del archivo de tipo CDCFile
                 resultado_err = CDC_TgetFileInfo(*p1_real, &archivo_resultado);
                 *cmd_real = 0; // Regresar a espera
@@ -676,7 +689,7 @@ void mi_funcion_inicializar(void)
                 
             case 5: // CDC_GetFileScope
                 {                    
-                    // Consultamos el rango y nÃºmero de elementos del directorio
+                    // Consultamos el rango y número de elementos del directorio
                     resultado_err = CDC_GetFileScope((Sint32 *)&resultado_scope_fid, 
                                                      (Sint32 *)&resultado_scope_num, 
                                                      (Bool *)&resultado_scope_drend);
@@ -685,7 +698,7 @@ void mi_funcion_inicializar(void)
                 *cmd_real = 0; // Regresar a espera
                 break;
 
-            case 6: // ---- ACCIÃN 3: ENVIAR COMANDO DE LECTURA AL BÃFER 0 ----
+            case 6: // ---- ACCIÓN 3: ENVIAR COMANDO DE LECTURA AL BÚFER 0 ----
                 // param_1 = FID del archivo/directorio a leer (0 para el directorio actual)
                 // param_2 = Offset en sectores (normalmente 0)
                 CDC_ClrHirqReq(CDC_HIRQ_EFLS);
@@ -704,8 +717,8 @@ void mi_funcion_inicializar(void)
                 *cmd_real = 0; // Regresar a espera
                 break;
 
-            case 8: // ---- ACCIÃN 5: SACAR 1 SECTOR (2048B) DEL BÃFER 0 A LA RAM ----
-                // param_1 = DirecciÃ³n destino en RAM (si dejas -1 o 0, usa 0x06050000)
+            case 8: // ---- ACCIÓN 5: SACAR 1 SECTOR (2048B) DEL BÚFER 0 A LA RAM ----
+                // param_1 = Dirección destino en RAM (si dejas -1 o 0, usa 0x06050000)
                 {
                     //Sint32 num_sectores = 0;
                     Sint32 cdwid = 0;
@@ -717,17 +730,17 @@ void mi_funcion_inicializar(void)
                     volatile Uint16 *puerto_fifo_16;
                     Sint32 i;
 
-                    // 1. Esperar a que haya al menos 1 sector en la ParticiÃ³n 0
+                    // 1. Esperar a que haya al menos 1 sector en la Partición 0
                     do {
                         resultado_err = CDC_GetSctNum(0, (Sint32 *)&num_sectores);
                     } while (resultado_err == CDC_ERR_OK && num_sectores == 0);
 
-                    // 2. Preparar el primer sector del BÃºfer 0 para lectura y borrarlo al terminar
+                    // 2. Preparar el primer sector del Búfer 0 para lectura y borrarlo al terminar
                     if (resultado_err == CDC_ERR_OK) {
                         resultado_err = CDC_GetdelSctData(0, 0, 1);
                     }
 
-                    // 3. Esperar a que el puerto FIFO del CD Block estÃ© listo
+                    // 3. Esperar a que el puerto FIFO del CD Block esté listo
                     if (resultado_err == CDC_ERR_OK) {
                         while (CDC_DataReady(CDC_DRDY_GET) != CDC_ERR_OK) {
                             __asm__("nop");
@@ -771,7 +784,7 @@ void mi_funcion_inicializar(void)
                 *cmd_real = 0; // Regresar a espera
                 break;
 
-            case 99: // 0x63 ---- ACCIÃN 99: SALIR DEFINITIVAMENTE AL JUEGO ----
+            case 99: // 0x63 ---- ACCIÓN 99: SALIR DEFINITIVAMENTE AL JUEGO ----
                 goto salir_depurador;
 
             default:
@@ -784,8 +797,37 @@ void mi_funcion_inicializar(void)
 
 salir_depurador:
     // Salto limpio en C puro al punto de arranque original del juego
-    ((void(*)(void))0x06010FC0)();
+    //((void(*)(void))0x06010FC0)();
+    arrancar_juego_cd();
 }
+
+void arrancar_juego_cd(void)
+{
+    Sint32 hnd;
+    Sint32 file_len;
+
+    /* 1. Inicializar CD Block y abrir sistema de archivos */
+    CDC_CdInit(CDC_PARA_DFL, 180, CDC_PARA_DFL, CDC_PARA_DFL);
+    CDC_CdOpen();
+    CDC_ClrHirqReq(CDC_HIRQ_DCHG);
+    InitFilePool();
+
+    /* 2. Instalar manejador de excepci�n TRAPA #$23 en VBR + 0x8C */
+    instalar_trapa23();
+
+    /* 3. Cargar ejecutable original (254 KB) en 0x06004000 */
+    hnd = FileOpen("\\JUEGO.BIN");
+    if (hnd >= 0) {
+        file_len = FileSeek(hnd, 0, SEEK_END);
+        FileSeek(hnd, 0, SEEK_SET);
+        FileRead(hnd, (void *)0x06004000, file_len);
+        FileClose(hnd);
+    }
+
+    /* 4. Saltar al punto de entrada original del juego */
+    ((void (*)(void))0x06010FC0)();
+}
+
 
 
 Sint32 trapa23_dispatcher(Sint32 r4, Sint32 r5, Sint32 r6, Sint32 func_id)
@@ -818,8 +860,8 @@ Sint32 trapa23_dispatcher(Sint32 r4, Sint32 r5, Sint32 r6, Sint32 func_id)
             InitFilePool();
             return 0;
 
-        case 1: /* Create file (trampa de depuración: bucle infinito) */
-        case 5: /* Write bytes to file (trampa de depuración: bucle infinito) */
+        case 1: /* Create file (trampa de depuraci�n: bucle infinito) */
+        case 5: /* Write bytes to file (trampa de depuraci�n: bucle infinito) */
             while (1) {
                 __asm__("nop");
             }
