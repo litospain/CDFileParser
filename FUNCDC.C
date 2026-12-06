@@ -458,35 +458,35 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
         }
     }
 
-    /* 2. Iniciar lectura física por FAD desde (start_fad + target_sct) */
+        /* 2. Iniciar lectura física por FAD desde (start_fad + target_sct) */
     if (!fp->is_reading) {
         Sint32 total_scts = (Sint32)(((Uint32)fp->size + 0x7FF) >> 11);
         Sint32 rem_scts   = total_scts - target_sct;
         Sint32 fad_ini    = fp->start_fad + target_sct;
-        CdcPos pos_start, pos_end;
+        CdcPly plywk, *ply = &plywk;
 
         ReleaseOtherBuffers(handle);
 
-        /* Conectar filtro a partición y restringir captura al rango FAD del archivo */
+        /* Conectar filtro a su partición para capturar los sectores leídos */
         CDC_ClrHirqReq(CDC_HIRQ_ESEL);
         CDC_SetFiltCon(handle, 0x01, handle, CDC_NUL_SEL);
-        CDC_SetFiltRange(handle, fad_ini, rem_scts);
-        CDC_SetFiltMode(handle, 0x40); /* Bit 6: Frame address range valid */
         while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
             __asm__("nop");
         }
 
-        CDC_POS_PTYPE(&pos_start) = CDC_PTYPE_FAD;
-        CDC_POS_FAD(&pos_start)   = fad_ini;
-        CDC_POS_PTYPE(&pos_end)   = CDC_PTYPE_FAD;
-        CDC_POS_FAD(&pos_end)     = fad_ini + rem_scts;
+        CDC_PLY_STYPE(ply) = CDC_PTYPE_FAD;
+        CDC_PLY_SFAD(ply)  = fad_ini;
+        CDC_PLY_ETYPE(ply) = CDC_PTYPE_FAD;
+        CDC_PLY_EFAS(ply)  = rem_scts;
+        CDC_PLY_PMODE(ply) = CDC_PM_DFL;
 
-        if (CDC_CdPlay(&pos_start, &pos_end, 0) != CDC_ERR_OK) {
+        if (CDC_CdPlay(ply) != CDC_ERR_OK) {
             return -1;
         }
         fp->buf_start_sct = target_sct;
         fp->is_reading = 1;
     }
+
 
     /* 3. Bucle de extracción de datos hacia dest */
     while (bytes_read < size) {
@@ -599,6 +599,7 @@ Sint32 FileClose(Sint32 handle)
     open_files[handle].size = 0;
     open_files[handle].cursor = 0;
     open_files[handle].buf_start_sct = 0;
+    open_files[handle].is_reading = 0
 
     return 0;
 }
