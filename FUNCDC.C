@@ -90,7 +90,7 @@ Bool StringSearch(Uint8 *Buffer, Uint8 NameLen, Sint32 PosR,const char *FileName
 #define SEEK_END 2
 
 typedef struct {
-    Sint32 fid;           /* FID del archivo en su directorio (-1 = ranura libre) */
+    Sint32 start_fad;     /* FAD del archivo en CD (-1 = ranura libre) */
     Sint32 size;          /* Tamaño total del archivo en bytes */
     Sint32 cursor;        /* Posición lógica actual en bytes (seek/read) */
     Sint32 buf_start_sct; /* Índice del primer sector cargado actualmente en este búfer */
@@ -107,7 +107,7 @@ static void InitFilePool(void)
     Sint32 i;
     if (!fs_initialized) {
         for (i = 0; i < MAX_OPEN_FILES; i++) {
-            open_files[i].fid = -1;
+            open_files[i].start_fad = -1;
             open_files[i].size = 0;
             open_files[i].cursor = 0;
             open_files[i].buf_start_sct = 0;
@@ -120,7 +120,7 @@ static void InitFilePool(void)
 /* =====================================================================
    NAVEGACIÓN EN DIRECTORIO ISO 9660 MEDIANTE ANILLO CIRCULAR DE 32B
    ===================================================================== */
-Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsDir, Sint32 *out_size)
+Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsDir, Sint32 *out_size, Sint32 *out_fad)
 {
     Uint32 Buffer[8];      /* 32 bytes circulares en pila (máscara de byte 0x1F) */
     Sint32 PosR = 0;
@@ -135,6 +135,7 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
     volatile Uint32 *puerto_fifo;
     Sint32 cdwid = 0;
     Sint32 FileFID = 0;
+    Uint32 FileLbaBE = 0;
 
     /* 1. Vaciar sectores residuales de la partición asignada */
     CDC_ClrHirqReq(CDC_HIRQ_EHST);
@@ -175,9 +176,13 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
             SEEKBUFF(0x800 - (PosR & 0x7FF));
             continue;
         }
+        
+        /* Offset 0x01..0x05 (5 bytes) -> Leer LBA Big-Endian en offset 0x06..0x09 (4 bytes) */
+        SEEKBUFF(0x05);
+        READBUFF(&FileLbaBE, 4);
 
-        /* Offset 0x01..0x0D (13 bytes) -> Leer tamaño Big-Endian en offset 0x0E..0x11 (4 bytes) */
-        SEEKBUFF(0x0D);
+        /* Offset 0x0A..0x0D (4 bytes) -> Leer tamaño Big-Endian en offset 0x0E..0x11 (4 bytes) */
+        SEEKBUFF(0x04);
         READBUFF(&FileSizeBE, 4);
 
         /* Offset 0x12..0x18 (7 bytes) -> Leer Flags en offset 0x19 (1 byte) */
@@ -210,6 +215,7 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
                 }
             } else if (out_size) {
                 *out_size = (Sint32)FileSizeBE;   /*Es el tamaño del archivo que hemos encontrado*/
+                *out_fad  = (Sint32)FileLbaBE + 150;
             }
             return FileFID;
         }
@@ -227,16 +233,16 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
 }
 
 /* =====================================================================
-   RESETFILESTREAM: DETIENE LECTURA, VACÍA PARTICIÓN Y REVALIDA DIRECTORIO
+   RESETFILESTREAM: DESCONECTA FILTRO Y VACÍA PARTICIÓN DE BÚFER
    ===================================================================== */
 static void ResetFileStream(Sint32 handle)
 {
     SatFile *fp = &open_files[handle];
 
     if (fp->is_reading) {
-        CDC_ClrHirqReq(CDC_HIRQ_EFLS);
-        CDC_AbortFile();
-        while ((CDC_GetHirqReq() & CDC_HIRQ_EFLS) == 0) {
+        CDC_ClrHirqReq(CDC_HIRQ_ESEL);
+        CDC_SetFiltCon(handle, 0x01, CDC_NUL_SEL, CDC_NUL_SEL);
+        while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
             __asm__("nop");
         }
         fp->is_reading = 0;
@@ -248,13 +254,6 @@ static void ResetFileStream(Sint32 handle)
     while ((CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
         __asm__("nop");
     }
-
-    /* Revalidar directorio actual sin perder la carpeta */
-    CDC_ClrHirqReq(CDC_HIRQ_EFLS);
-    CDC_ChgDir(handle, CDC_PARA_NOCHG);
-    while ((CDC_GetHirqReq() & CDC_HIRQ_EFLS) == 0) {
-        __asm__("nop");
-    }
 }
 
 /* Libera los sectores de read-ahead de cualquier otro handle activo */
@@ -262,7 +261,7 @@ static void ReleaseOtherBuffers(Sint32 keep_handle)
 {
     Sint32 i;
     for (i = 0; i < MAX_OPEN_FILES; i++) {
-        if (i != keep_handle && open_files[i].fid >= 0 && open_files[i].is_reading) {
+        if (i != keep_handle && open_files[i].start_fad >= 0 && open_files[i].is_reading) {
             ResetFileStream(i);
         }
     }
@@ -277,6 +276,7 @@ Sint32 FileOpen(const char *path)
     Bool    is_dir;
     Sint32  fid = -1;
     Sint32  file_size = 0;
+    Sint32  file_fad = -1;
     Sint32  handle = -1;
     Sint32  i;
 
@@ -289,7 +289,7 @@ Sint32 FileOpen(const char *path)
 
     /* 1. Buscar un filtro/partición libre en el pool (0..23) */
     for (i = 0; i < MAX_OPEN_FILES; i++) {
-        if (open_files[i].fid == -1) {
+        if (open_files[i].start_fad == -1) {
             handle = i;
             break;
         }
@@ -298,8 +298,9 @@ Sint32 FileOpen(const char *path)
         return -1; /* No quedan handles libres */
     }
 
-    /* 2. Conectar filtro 'handle' a su partición de búfer homónima */
+    /* 2. Inicializar filtro sin restricciones (bit 7 = 0x80) y conectar a partición */
     CDC_ClrHirqReq(CDC_HIRQ_ESEL);
+    CDC_SetFiltMode(handle, 0x80);
     if (CDC_SetFiltCon(handle, 0x01, handle, CDC_NUL_SEL) != CDC_ERR_OK) {
         return -1;
     }
@@ -342,14 +343,14 @@ Sint32 FileOpen(const char *path)
             is_dir = 0;
         }
 
-        fid = PointToPath(handle, path, len, is_dir, &file_size);
+        fid = PointToPath(handle, path, len, is_dir, &file_size, &file_fad);
         if (fid < 0) {
             return -1; /* Carpeta o archivo no encontrado */
         }
 
         /* Si era el archivo final, registramos la ranura y devolvemos el handle */
         if (!is_dir) {
-            open_files[handle].fid = fid;
+            open_files[handle].start_fad = file_fad;
             open_files[handle].size = file_size;
             open_files[handle].cursor = 0;
             open_files[handle].buf_start_sct = 0;
@@ -368,6 +369,7 @@ Sint32 FileOpen(const char *path)
 }
 
 
+
 /* =====================================================================
    FILESEEK: ACTUALIZA EL CURSOR LÓGICO DEL ARCHIVO SIN TOCAR EL LÁSER
    ===================================================================== */
@@ -376,7 +378,7 @@ Sint32 FileSeek(Sint32 handle, Sint32 offset, Sint32 origin)
     SatFile *fp;
     Sint32   new_pos;
 
-    if (handle < 0 || handle >= MAX_OPEN_FILES || open_files[handle].fid < 0) {
+    if (handle < 0 || handle >= MAX_OPEN_FILES || open_files[handle].start_fad < 0) {
         return -1;
     }
 
@@ -413,7 +415,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
     Sint32   cdwid = 0;
     volatile Uint32 *fifo = CDC_GetDataPtr();
 
-    if (handle < 0 || handle >= MAX_OPEN_FILES || open_files[handle].fid < 0 || !dest || size <= 0) {
+    if (handle < 0 || handle >= MAX_OPEN_FILES || open_files[handle].start_fad < 0 || !dest || size <= 0) {
         return 0;
     }
 
@@ -456,11 +458,30 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
         }
     }
 
-    /* 2. Iniciar lectura desde target_sct si el flujo no está activo */
+    /* 2. Iniciar lectura física por FAD desde (start_fad + target_sct) */
     if (!fp->is_reading) {
+        Sint32 total_scts = (Sint32)(((Uint32)fp->size + 0x7FF) >> 11);
+        Sint32 rem_scts   = total_scts - target_sct;
+        Sint32 fad_ini    = fp->start_fad + target_sct;
+        CdcPos pos_start, pos_end;
+
         ReleaseOtherBuffers(handle);
-        CDC_ClrHirqReq(CDC_HIRQ_EFLS | CDC_HIRQ_BFUL);
-        if (CDC_ReadFile(handle, fp->fid, target_sct) != CDC_ERR_OK) {
+
+        /* Conectar filtro a partición y restringir captura al rango FAD del archivo */
+        CDC_ClrHirqReq(CDC_HIRQ_ESEL);
+        CDC_SetFiltCon(handle, 0x01, handle, CDC_NUL_SEL);
+        CDC_SetFiltRange(handle, fad_ini, rem_scts);
+        CDC_SetFiltMode(handle, 0x40); /* Bit 6: Frame address range valid */
+        while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
+            __asm__("nop");
+        }
+
+        CDC_POS_PTYPE(&pos_start) = CDC_PTYPE_FAD;
+        CDC_POS_FAD(&pos_start)   = fad_ini;
+        CDC_POS_PTYPE(&pos_end)   = CDC_PTYPE_FAD;
+        CDC_POS_FAD(&pos_end)     = fad_ini + rem_scts;
+
+        if (CDC_CdPlay(&pos_start, &pos_end, 0) != CDC_ERR_OK) {
             return -1;
         }
         fp->buf_start_sct = target_sct;
@@ -545,9 +566,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
                 if ((byte_pos & 3) == 0 || i == 0) {
                     w = *fifo;
                 }
-                //dst[i] = (Uint8)(w >> ((3 - (byte_pos & 3)) << 3));
                 dst[i] = ((Uint8 *)&w)[byte_pos & 3];
-
             }
 
             CDC_DataEnd(&cdwid);
@@ -564,18 +583,19 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
     return bytes_read;
 }
 
+
 /* =====================================================================
    FILECLOSE: DETIENE FLUJO, VACÍA PARTICIÓN Y LIBERA EL HANDLE
    ===================================================================== */
 Sint32 FileClose(Sint32 handle)
 {
-    if (handle < 0 || handle >= MAX_OPEN_FILES || open_files[handle].fid < 0) {
+    if (handle < 0 || handle >= MAX_OPEN_FILES || open_files[handle].start_fad < 0) {
         return -1;
     }
 
     ResetFileStream(handle);
 
-    open_files[handle].fid = -1;
+    open_files[handle].start_fad = -1;
     open_files[handle].size = 0;
     open_files[handle].cursor = 0;
     open_files[handle].buf_start_sct = 0;
@@ -776,7 +796,7 @@ Sint32 trapa23_dispatcher(Sint32 r4, Sint32 r5, Sint32 r6, Sint32 func_id)
         case 0: /* Initialise remote filing system */
             if (fs_initialized) {
                 for (i = 0; i < MAX_OPEN_FILES; i++) {
-                    if (open_files[i].fid >= 0) {
+                    if (open_files[i].start_fad >= 0) {
                         FileClose(i);
                     }
                 }
