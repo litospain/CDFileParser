@@ -489,6 +489,13 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
         while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
             __asm__("nop");
         }
+        
+        /* Conectar entrada del lector CD -> filtro */
+        CDC_ClrHirqReq(CDC_HIRQ_ESEL);
+        CDC_CdSetCon(handle);
+        while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
+            __asm__("nop");
+        }
 
         CDC_PLY_STYPE(ply) = CDC_PTYPE_FAD;
         CDC_PLY_SFAD(ply)  = fad_ini;
