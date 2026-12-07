@@ -877,16 +877,24 @@ Sint32 trapa23_dispatcher(Sint32 r4, Sint32 r5, Sint32 r6, Sint32 func_id)
                     }
                 }
             }
-
-            resultado_err = CDC_CdInit(CDC_PARA_DFL, 180, CDC_PARA_DFL, CDC_PARA_DFL);
-            if (resultado_err != CDC_ERR_OK) {
+            
+            CDC_ClrHirqReq(CDC_HIRQ_ESEL);
+            if (CDC_ResetSelector(0xFD, 0) != CDC_ERR_OK) {
                 return -1;
             }
+            while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
+                __asm__("nop");
+            }
 
-            resultado_err = CDC_CdOpen();
+            /*resultado_err = CDC_CdInit(CDC_PARA_DFL, 180, CDC_PARA_DFL, CDC_PARA_DFL);
             if (resultado_err != CDC_ERR_OK) {
                 return -1;
-            }
+            }*/
+
+            /*resultado_err = CDC_CdOpen();
+            if (resultado_err != CDC_ERR_OK) {
+                return -1;
+            }*/
 
             CDC_ClrHirqReq(CDC_HIRQ_DCHG);
             fs_initialized = 0;
