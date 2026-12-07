@@ -1,0 +1,23 @@
+;; =====================================================================
+;; ARCHIVO: patch_cdc.lnk (Ubicado en Codigo_Proyecto)
+;; =====================================================================
+
+; Forzamos el origen físico absoluto solicitado en la LWRAM
+	org $06075018
+
+; Anclamos el inicio del segmento de texto a nuestra Jump Table
+;__text_start = _tabla_funciones
+
+	include "vectores.obj"
+	include "funcdc.obj"
+
+; Enlazamos la librería de bajo nivel del CD Block desde la carpeta vecina
+	inclib "C:\PSY_Q\LIBCONV\LIB\SEGA_CDC.LIB"
+
+text	group
+bss	group	bss
+
+	section .text,text
+	section .data,text
+	section .rdata,text
+	section .bss,bss
