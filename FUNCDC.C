@@ -142,11 +142,12 @@ Sint32 PointToPath(Sint32 bufno, const char *FileName, Uint8 SearchLen, Bool IsD
     Uint32 FileLbaBE = 0;
 
     /* 1. Vaciar sectores residuales de la partición asignada */
-    CDC_ClrHirqReq(CDC_HIRQ_EHST);
-    CDC_DelSctData(bufno, 0, CDC_SNUM_END);
-    while ((CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
-        __asm__("nop");
+    CDC_ClrHirqReq( CDC_HIRQ_EHST);
+    if ( CDC_DelSctData( bufno, 0, CDC_SNUM_END) == CDC_ERR_OK) {
+       while (( CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
+              __asm__("nop");
     }
+}
 
     /* 2. Leer los sectores crudos del directorio activo (FID 0) hacia la partición bufno */
     CDC_ClrHirqReq(CDC_HIRQ_EFLS);
@@ -252,11 +253,12 @@ static void ResetFileStream(Sint32 handle)
         fp->is_reading = 0;
     }
 
-    /* Borrar sectores residuales de la partición */
-    CDC_ClrHirqReq(CDC_HIRQ_EHST);
-    CDC_DelSctData(handle, 0, CDC_SNUM_END);
-    while ((CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
-        __asm__("nop");
+    /* Borrar sectores residuales de la partición */ 
+    CDC_ClrHirqReq( CDC_HIRQ_EHST);
+    if ( CDC_DelSctData( handle, 0, CDC_SNUM_END) == CDC_ERR_OK) {
+       while (( CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
+              __asm__("nop");
+       }
     }
 }
 
@@ -456,11 +458,12 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
             Sint32 to_del = target_sct - fp->buf_start_sct;
             if (to_del > snum) to_del = snum;
 
-            if (to_del > 0) {
-                CDC_ClrHirqReq(CDC_HIRQ_EHST);
-                CDC_DelSctData(handle, 0, to_del);
-                while ((CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
-                    __asm__("nop");
+            if (to_del > 0) {                 
+                CDC_ClrHirqReq( CDC_HIRQ_EHST);
+                if ( CDC_DelSctData( handle, 0, to_del) == CDC_ERR_OK) {
+                   while (( CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
+                      __asm__("nop");
+                   }
                 }
                 fp->buf_start_sct += to_del;
             }
@@ -807,7 +810,7 @@ void arrancar_juego_cd(void)
     Sint32 file_len;
 
     /* 1. Inicializar CD Block y abrir sistema de archivos */
-    CDC_CdInit(CDC_PARA_DFL, 180, CDC_PARA_DFL, CDC_PARA_DFL);
+    //CDC_CdInit(CDC_PARA_DFL, 180, CDC_PARA_DFL, CDC_PARA_DFL);
     CDC_ClrHirqReq(CDC_HIRQ_DCHG);
     InitFilePool();
 
