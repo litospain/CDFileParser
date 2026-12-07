@@ -13,7 +13,7 @@
     section .txt
 
 _tabla_funciones:
-    ; Función 1 ($06043708): Funcion de entrada (4 bytes)
+    ; Función 1 ($06075018): Funcion de entrada (4 bytes)
     MOV.L   dir_init, R0
     JMP     @R0
 
