@@ -10,7 +10,7 @@
 #define STRINGSEARCH(FileName,Len) StringSearch((Uint8 *)Buffer, NameLen, PosR, (FileName), (Len))
 
 // 1. VARIABLES DE ENTRADA (Modifícalas a mano en el visor de RAM de Yabause)
-volatile Uint32 depurador_comando = 63;
+volatile Uint32 depurador_comando = 99;
 volatile Sint32 param_1           = -1; // Sustituye a R4 (por defecto -1 / CDC_NUL_FID)
 volatile Sint32 param_2           = 0;  // Sustituye a R5
 
@@ -626,7 +626,7 @@ void mi_funcion_inicializar(void)
     volatile Sint32 *p1_real  = (volatile Sint32 *)SIN_CACHE(&param_1);
     volatile Sint32 *p2_real  = (volatile Sint32 *)SIN_CACHE(&param_2);
     
-    instalar_trapa23();
+    //instalar_trapa23();
 
     while(1)
     {
@@ -808,7 +808,6 @@ void arrancar_juego_cd(void)
 
     /* 1. Inicializar CD Block y abrir sistema de archivos */
     CDC_CdInit(CDC_PARA_DFL, 180, CDC_PARA_DFL, CDC_PARA_DFL);
-    CDC_CdOpen();
     CDC_ClrHirqReq(CDC_HIRQ_DCHG);
     InitFilePool();
 
@@ -816,7 +815,7 @@ void arrancar_juego_cd(void)
     instalar_trapa23();
 
     /* 3. Cargar ejecutable original (254 KB) en 0x06004000 */
-    hnd = FileOpen("\\JUEGO.BIN");
+    hnd = FileOpen("\\ALLEY.BIN");
     if (hnd >= 0) {
         file_len = FileSeek(hnd, 0, SEEK_END);
         FileSeek(hnd, 0, SEEK_SET);

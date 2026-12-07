@@ -1,0 +1,6 @@
+	org $06002000
+
+	include "sys_id.obj"
+	include "C:\PSY_Q\LIBCONV\SYS_SEC.OBJ"
+	include "C:\PSY_Q\LIBCONV\SYS_AREE.OBJ"
+	include "ip_boot.obj"
