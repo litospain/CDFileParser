@@ -483,7 +483,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
         }
     }
 
-        /* 2. Iniciar lectura física por FAD desde (start_fad + target_sct) */
+    /* 2. Iniciar lectura física por FAD desde (start_fad + target_sct) */
     if (!fp->is_reading) {
         Sint32 total_scts = (Sint32)(((Uint32)fp->size + 0x7FF) >> 11);
         Sint32 rem_scts   = total_scts - target_sct;
@@ -492,9 +492,17 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
 
         ReleaseOtherBuffers(handle);
         
-        /* Limpiar condiciones residuales del filtro (deja paso libre a True) */
+        
+        /* Fijar rango exacto de FAD del archivo (rechaza cualquier sector fuera de rango) */
         CDC_ClrHirqReq(CDC_HIRQ_ESEL);
-        CDC_SetFiltMode(handle, 0x80);
+        CDC_SetFiltRange(handle, fad_ini, rem_scts);
+        while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
+            __asm__("nop");
+        }
+
+        /* 2. Activar únicamente el filtro por rango FAD (0x40 = CDC_FMODE_FAD) */
+        CDC_ClrHirqReq(CDC_HIRQ_ESEL);
+        CDC_SetFiltMode(handle, 0x40);
         while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
             __asm__("nop");
         }
