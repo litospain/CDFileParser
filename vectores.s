@@ -3,9 +3,7 @@
 ; =====================================================================
     xdef _tabla_funciones
     
-    xref mi_funcion_inicializar
-    xref mi_funcion_cdc_leer_directorio
-    xref mi_funcion_cdc_cargar_archivo
+    xref arrancar_juego_cd
 
     xdef instalar_trapa23
     xdef handler_trapa23
@@ -15,20 +13,8 @@
     section .txt
 
 _tabla_funciones:
-    ; Función 1 ($06043708): Entrada al bucle de depuración (4 bytes)
+    ; Función 1 ($06043708): Funcion de entrada (4 bytes)
     MOV.L   dir_init, R0
-    JMP     @R0
-    NOP
-    NOP
-
-    ; Función 2 ($0604370C): Mapeada para compatibilidad futura (4 bytes)
-    MOV.L   dir_leer, R0
-    JMP     @R0
-    NOP
-    NOP
-
-    ; Función 3 ($06043710): Mapeada para compatibilidad futura (4 bytes)
-    MOV.L   dir_cargar, R0
     JMP     @R0
 
     NOP             ; Delay slot del último JMP (2 bytes)
@@ -100,10 +86,5 @@ dir_handler:
     DC.L    handler_trapa23
 dir_disp:
     DC.L    trapa23_dispatcher
-
 dir_init:
-    DC.L    mi_funcion_inicializar
-dir_leer:
-    DC.L    mi_funcion_cdc_leer_directorio
-dir_cargar:
-    DC.L    mi_funcion_cdc_cargar_archivo
+    DC.L    arrancar_juego_cd

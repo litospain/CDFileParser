@@ -9,32 +9,15 @@
 #define SEEKBUFF(size) ReadBuff( NULL, (size), &PosR, &PosW, Buffer, puerto_fifo)
 #define STRINGSEARCH(FileName,Len) StringSearch((Uint8 *)Buffer, NameLen, PosR, (FileName), (Len))
 
-// 1. VARIABLES DE ENTRADA (Modifícalas a mano en el visor de RAM de Yabause)
-volatile Uint32 depurador_comando = 99;
-volatile Sint32 param_1           = -1; // Sustituye a R4 (por defecto -1 / CDC_NUL_FID)
-volatile Sint32 param_2           = 0;  // Sustituye a R5
 
-// 2. VARIABLES DE SALIDA (Resultados devueltos por el CD Block)
-volatile Sint32 resultado_err         = 0;
-volatile Sint32 resultado_scope_fid   = 0;
-volatile Sint32 resultado_scope_num   = 0;
-volatile Bool   resultado_scope_drend = 0;
+volatile Sint32 resultado_err = 0;
 volatile Sint32 num_sectores = 0;
-volatile char FileName[64]= "C:\\DATA\\GRAPHICS\\COMMBUNK\\ROOMDATA\\R43B.DAT";
-volatile Uint8 SearchLen = 12;
-volatile Bool IsDir= 1;
-volatile Sint32 ReturnFID = 0;
-volatile Sint32 ReturnHND = 0;
-volatile Sint32 BytesRead = 0;
-volatile Uint16 IRQState = 0;
 
 volatile Sint32 failed_opens = 0;
 volatile char   last_failed_path[64] = "";
 
 extern void instalar_trapa23(void);
 void arrancar_juego_cd(void);
-
-CdcFile         archivo_resultado;
 
 void ReadBuff(void *dest, Sint32 size, Sint32 *PosR, Sint32 *PosW, Uint32 *Buffer,volatile Uint32 *puerto_fifo)
 {
@@ -263,6 +246,13 @@ static void ResetFileStream(Sint32 handle)
     }
 
     /* Borrar sectores residuales de la partici�n */ 
+    /*CDC_ClrHirqReq(CDC_HIRQ_EHST);
+    if ( CDC_ResetSelector(0, handle) == CDC_ERR_OK) {
+       while (( CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
+              __asm__("nop");
+       }
+    }*/
+    
     CDC_ClrHirqReq( CDC_HIRQ_EHST);
     if ( CDC_DelSctData( handle, 0, CDC_SNUM_END) == CDC_ERR_OK) {
        while (( CDC_GetHirqReq() & CDC_HIRQ_EHST) == 0) {
@@ -315,7 +305,7 @@ Sint32 FileOpen(const char *path)
         return -1; /* No quedan handles libres */
     }
 
-    /* 2. Inicializar filtro sin restricciones (bit 7 = 0x80) y conectar a partici�n */
+    /* 2. Inicializar filtro sin restricciones (bit 7 = 0x80) y conectar a partici�n */                 //prescindible?
     CDC_ClrHirqReq(CDC_HIRQ_ESEL);
     CDC_SetFiltMode(handle, 0x80);
     if (CDC_SetFiltCon(handle, 0x01, handle, CDC_NUL_SEL) != CDC_ERR_OK) {
@@ -379,7 +369,8 @@ Sint32 FileOpen(const char *path)
             open_files[handle].cursor = 0;
             open_files[handle].buf_start_sct = 0;
             open_files[handle].is_reading = 0;
-            return handle;
+            //return handle;
+            return handle + 1; /* Devuelve 1..24 (nunca 0, reservado para NULL/error) */
         }
 
         /* Avanzar puntero al siguiente tramo saltando barras consecutivas */
@@ -402,6 +393,7 @@ Sint32 FileSeek(Sint32 handle, Sint32 offset, Sint32 origin)
     SatFile *fp;
     Sint32   new_pos;
 
+    handle--;  //pasamos hnd a selector empieza por 0 que en file seria un NULL
     if (handle < 0 || handle >= MAX_OPEN_FILES || open_files[handle].start_fad < 0) {
         return -1;
     }
@@ -439,6 +431,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
     Sint32   cdwid = 0;
     volatile Uint32 *fifo = CDC_GetDataPtr();
 
+    handle--;  //pasamos hnd a selector empieza por 0 que en file seria un NULL
     if (handle < 0 || handle >= MAX_OPEN_FILES || open_files[handle].start_fad < 0 || !dest || size <= 0) {
         return 0;
     }
@@ -516,7 +509,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
         
         /* Conectar entrada del lector CD -> filtro */
         CDC_ClrHirqReq(CDC_HIRQ_ESEL);
-        CDC_CdSetCon(handle);                              //voceta cd al filter indicado
+        CDC_CdSetCon(handle);                              //conecta cd al filter indicado
         while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
             __asm__("nop");
         }
@@ -636,6 +629,7 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
    ===================================================================== */
 Sint32 FileClose(Sint32 handle)
 {
+    handle--;  //pasamos hnd a selector empieza por 0 que en file seria un NULL
     if (handle < 0 || handle >= MAX_OPEN_FILES || open_files[handle].start_fad < 0) {
         return -1;
     }
@@ -649,190 +643,6 @@ Sint32 FileClose(Sint32 handle)
     open_files[handle].is_reading = 0;
 
     return 0;
-}
-                                      
-void mi_funcion_inicializar(void)
-{
-    CdcStat status_actual;
-
-    // Punteros espejo (0x26xxxxxx) para que Yabause lea los cambios al instante
-    volatile Uint32 *cmd_real = SIN_CACHE(&depurador_comando);
-    volatile Sint32 *p1_real  = (volatile Sint32 *)SIN_CACHE(&param_1);
-    volatile Sint32 *p2_real  = (volatile Sint32 *)SIN_CACHE(&param_2);
-    
-    //instalar_trapa23();
-
-    while(1)
-    {
-        switch(*cmd_real)
-        {
-            case 0:
-                // Espera pasiva: El emulador se queda congelado aquí
-                break;
-
-            case 1: // ---- ACCIÓN 1: INICIALIZACIÓN COMPLETA DEL CD BLOCK ----
-                resultado_err = CDC_CdInit(CDC_PARA_DFL, 180, CDC_PARA_DFL, CDC_PARA_DFL);
-                /*if (resultado_err == CDC_ERR_OK) {
-                    resultado_err = CDC_CdOpen();
-                    // Conectamos explícitamente el Filtro 0 a la Partición de Búfer 0
-                    // Filter number 0, true activate 1 false keepsame (0) , bufer conection = 0, false conect none
-                    //if (resultado_err == CDC_ERR_OK) {
-                    //    resultado_err = CDC_SetFiltCon(0, 0x01, 0, CDC_NUL_SEL);
-                    //}
-                }*/
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 2: // ---- ACCIÓN 2: MOVER LÁSER Y OBTENER SCOPE ----
-                // Selector fijado a 0
-                // param_1 = target_fid (Usa 0xFFFFFFFF en RAM para ir a la raíz)
-                CDC_ClrHirqReq(CDC_HIRQ_EFLS);
-                resultado_err = CDC_ChgDir(0, *p1_real);
-                while ((CDC_GetHirqReq() & CDC_HIRQ_EFLS) == 0) {
-                      __asm__("nop");
-                }
-                /*if (resultado_err == CDC_ERR_OK) {
-                    resultado_err = CDC_ReadDir(0, *p1_real);
-                    
-                    // Polling de bajo nivel hasta que el CD Block salga de BUSY
-                    do {
-                        CDC_GetCurStat(&status_actual);
-                    } while (CDC_GET_STC(&status_actual) == CDC_ST_BUSY);
-                }*/
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 3: // ---- ACCIÓN 3: Relacionado con Get_FileScope,
-                 //si hay mas de 255 archivos en una carpeta puedes empezar
-                 // por el que quieras y con scope ves cuanto hay en la ra interna del CDB
-                 //supongo que es la informacion que guarda e cada archivo
-                CDC_ClrHirqReq(CDC_HIRQ_EFLS);
-                resultado_err = CDC_ReadDir(0, *p1_real);
-                while ((CDC_GetHirqReq() & CDC_HIRQ_EFLS) == 0) {
-                      __asm__("nop");
-                }
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 4: // ---- ACCIÓN 3: EXTRAER METADATOS DE UN ARCHIVO ----
-                // param_1 = índice o FID del archivo a consultar
-                // archivo_resultado, informacion del archivo de tipo CDCFile
-                resultado_err = CDC_TgetFileInfo(*p1_real, &archivo_resultado);
-                *cmd_real = 0; // Regresar a espera
-                break;
-                
-            case 5: // CDC_GetFileScope
-                {                    
-                    // Consultamos el rango y número de elementos del directorio
-                    resultado_err = CDC_GetFileScope((Sint32 *)&resultado_scope_fid, 
-                                                     (Sint32 *)&resultado_scope_num, 
-                                                     (Bool *)&resultado_scope_drend);
-
-                }
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 6: // ---- ACCIÓN 3: ENVIAR COMANDO DE LECTURA AL BÚFER 0 ----
-                // param_1 = FID del archivo/directorio a leer (0 para el directorio actual)
-                // param_2 = Offset en sectores (normalmente 0)
-                CDC_ClrHirqReq(CDC_HIRQ_EFLS);
-                CDC_ClrHirqReq(CDC_HIRQ_BFUL);
-                IRQState = CDC_GetHirqReq();
-                resultado_err = CDC_ReadFile(0, *p1_real, *p2_real);
-                while ((CDC_GetHirqReq() & (CDC_HIRQ_EFLS | CDC_HIRQ_BFUL)) == 0) {
-                      __asm__("nop");
-                }
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 7: // CDC_GetSctNum a priori numero de sectores en la particion
-                // bufer 0 por defecto
-                resultado_err = CDC_GetSctNum(0, (Sint32 *)&num_sectores);
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 8: // ---- ACCIÓN 5: SACAR 1 SECTOR (2048B) DEL BÚFER 0 A LA RAM ----
-                // param_1 = Dirección destino en RAM (si dejas -1 o 0, usa 0x06050000)
-                {
-                    //Sint32 num_sectores = 0;
-                    Sint32 cdwid = 0;
-                    Uint32 dir_destino = (*p1_real <= 0) ? 0x06050000 : (Uint32)(*p1_real);
-                    Uint32 *destino_ram = (Uint32 *)dir_destino;
-                    volatile Uint32 *puerto_fifo;
-                    
-                    Uint16 *destino_ram_16 = (Uint16 *)dir_destino;
-                    volatile Uint16 *puerto_fifo_16;
-                    Sint32 i;
-
-                    // 1. Esperar a que haya al menos 1 sector en la Partición 0
-                    do {
-                        resultado_err = CDC_GetSctNum(0, (Sint32 *)&num_sectores);
-                    } while (resultado_err == CDC_ERR_OK && num_sectores == 0);
-
-                    // 2. Preparar el primer sector del Búfer 0 para lectura y borrarlo al terminar
-                    if (resultado_err == CDC_ERR_OK) {
-                        resultado_err = CDC_GetdelSctData(0, 0, 1);
-                    }
-
-                    // 3. Esperar a que el puerto FIFO del CD Block esté listo
-                    if (resultado_err == CDC_ERR_OK) {
-                        while (CDC_DataReady(CDC_DRDY_GET) != CDC_ERR_OK) {
-                            __asm__("nop");
-                        }
-
-                        // 4. Succionar los 1024 words (2048 bytes) hacia la RAM
-                        /*puerto_fifo_16 = (Uint16 *)0x25898000; //16 bit read
-                        for (i = 0; i < 1024; i++) { //512*2=1024
-                            destino_ram_16[i] = *puerto_fifo_16;
-                        }*/
-                        // 4. Succionar los 512 longwords (2048 bytes) hacia la RAM
-                        puerto_fifo = CDC_GetDataPtr();
-                        for (i = 0; i < 512; i++) {
-                            destino_ram[i] = *puerto_fifo;
-                        }
-
-                        // 5. Cerrar el ciclo de transferencia de datos
-                        resultado_err = CDC_DataEnd(&cdwid);
-                    }
-                }
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 0x0a:
-                ReturnHND = FileOpen((const char *)SIN_CACHE(FileName));
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 0x0b: //param 1 longitud lectura
-                BytesRead = FileRead(ReturnHND,(Uint32 *)0x06050000,*p1_real);
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 0x0c:
-                FileClose(ReturnHND);
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 0x0d: //param 1 longitud, param 2 set current end
-                num_sectores = FileSeek(ReturnHND, *p1_real, *p2_real);
-                *cmd_real = 0; // Regresar a espera
-                break;
-
-            case 99: // 0x63 ---- ACCIÓN 99: SALIR DEFINITIVAMENTE AL JUEGO ----
-                goto salir_depurador;
-
-            default:
-                *cmd_real = 0;
-                break;
-        }
-        
-        __asm__("nop"); 
-    }
-
-salir_depurador:
-    // Salto limpio en C puro al punto de arranque original del juego
-    //((void(*)(void))0x06010FC0)();
-    arrancar_juego_cd();
 }
 
 void arrancar_juego_cd(void)
@@ -873,7 +683,7 @@ Sint32 trapa23_dispatcher(Sint32 r4, Sint32 r5, Sint32 r6, Sint32 func_id)
             if (fs_initialized) {
                 for (i = 0; i < MAX_OPEN_FILES; i++) {
                     if (open_files[i].start_fad >= 0) {
-                        FileClose(i);
+                        FileClose(i+1);               //i+1 handler en fileclose -- pasa a selector
                     }
                 }
             }
@@ -885,16 +695,6 @@ Sint32 trapa23_dispatcher(Sint32 r4, Sint32 r5, Sint32 r6, Sint32 func_id)
             while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
                 __asm__("nop");
             }
-
-            /*resultado_err = CDC_CdInit(CDC_PARA_DFL, 180, CDC_PARA_DFL, CDC_PARA_DFL);
-            if (resultado_err != CDC_ERR_OK) {
-                return -1;
-            }*/
-
-            /*resultado_err = CDC_CdOpen();
-            if (resultado_err != CDC_ERR_OK) {
-                return -1;
-            }*/
 
             CDC_ClrHirqReq(CDC_HIRQ_DCHG);
             fs_initialized = 0;
@@ -926,8 +726,3 @@ Sint32 trapa23_dispatcher(Sint32 r4, Sint32 r5, Sint32 r6, Sint32 func_id)
             return -1;
     }
 }
-
-
-// Funciones secundarias de la Jump Table
-void mi_funcion_cdc_leer_directorio(void) {}
-void mi_funcion_cdc_cargar_archivo(void) {}

@@ -54,7 +54,7 @@
         dc.l    $06075018
 
         ; 0x00F4: First Read Size (64 KB fijos = $00010000)
-        dc.l    $00010000
+        dc.l    $00004000
 
         ; 0x00F8 - 0x00FF: Reserved
         dc.l    $00000000
