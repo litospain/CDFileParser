@@ -245,8 +245,17 @@ static void ResetFileStream(Sint32 handle)
     SatFile *fp = &open_files[handle];
 
     if (fp->is_reading) {
+                        
+        /* Desconectar entrada del lector CD*/
         CDC_ClrHirqReq(CDC_HIRQ_ESEL);
-        CDC_SetFiltCon(handle, 0x01, CDC_NUL_SEL, CDC_NUL_SEL);
+        CDC_CdSetCon(CDC_NUL_SEL);                              //desconecta cd
+        while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
+            __asm__("nop");
+        }                
+                        
+                        
+        CDC_ClrHirqReq(CDC_HIRQ_ESEL);
+        CDC_SetFiltCon(handle, 0x03, CDC_NUL_SEL, CDC_NUL_SEL);
         while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
             __asm__("nop");
         }
@@ -482,17 +491,24 @@ Sint32 FileRead(Sint32 handle, void *dest, Sint32 size)
         CdcPly plywk, *ply = &plywk;
 
         ReleaseOtherBuffers(handle);
+        
+        /* Limpiar condiciones residuales del filtro (deja paso libre a True) */
+        CDC_ClrHirqReq(CDC_HIRQ_ESEL);
+        CDC_SetFiltMode(handle, 0x80);
+        while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
+            __asm__("nop");
+        }
 
         /* Conectar filtro a su partición para capturar los sectores leídos */
         CDC_ClrHirqReq(CDC_HIRQ_ESEL);
-        CDC_SetFiltCon(handle, 0x01, handle, CDC_NUL_SEL);
+        CDC_SetFiltCon(handle, 0x03, handle, CDC_NUL_SEL); //filter number, conectrue conectfalse, true bufer num, false disconect
         while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
             __asm__("nop");
         }
         
         /* Conectar entrada del lector CD -> filtro */
         CDC_ClrHirqReq(CDC_HIRQ_ESEL);
-        CDC_CdSetCon(handle);
+        CDC_CdSetCon(handle);                              //voceta cd al filter indicado
         while ((CDC_GetHirqReq() & CDC_HIRQ_ESEL) == 0) {
             __asm__("nop");
         }
