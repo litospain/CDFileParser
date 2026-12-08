@@ -1,0 +1,484 @@
+! ==========================================================
+! Modulo: pmgen.s (Libreria: brpm)
+! ==========================================================
+
+	.global	BrPixelmapCopy
+	.global	BrPixelmapPixelSize
+	.global	BrPixelmapRectangleCopy
+	.global	_MemCopy_A
+	.global	_MemRectCopy_A
+	.global	__sdivsi3
+
+	.section .text
+	.align 1
+BrPixelmapCopy:
+	mov.l	r8,@-r15
+	mov.l	r9,@-r15
+	mov.l	r10,@-r15
+	mov.l	r11,@-r15
+	mov.l	r14,@-r15
+	sts.l	pr,@-r15
+	mov	r15,r14
+	mov	r4,r8
+	mov.l	.L_pool_014C,r0
+	jsr	@r0
+	mov	r5,r9
+	extu.w	r0,r1
+	mov	r1,r10
+	shlr2	r10
+	shlr	r10
+	mov	r8,r1
+	add	#19,r1
+	mov.b	@r1,r0
+	and	#6,r0
+	cmp/eq	#6,r0
+	bf.s	.L_txt_00D2
+	mov	r8,r1
+	mov	r9,r1
+	add	#19,r1
+	mov.b	@r1,r0
+	and	#6,r0
+	cmp/eq	#6,r0
+	bf.s	.L_txt_00D2
+	mov	r8,r1
+	add	#22,r1
+	mov.w	@r1,r1
+	extu.w	r1,r2
+	mov	r8,r1
+	add	#16,r1
+	mov.w	@r1,r3
+	mov	r8,r1
+	add	#20,r1
+	mov.w	@r1,r1
+	extu.w	r1,r1
+	mul.l	r10,r1
+	mov.l	@(4,r8),r7
+	cmp/pl	r3
+	bt.s	.L_txt_0064
+	sts	macl,r4
+	mov	r8,r1
+	add	#26,r1
+	mov.w	@r1,r1
+	add	#-1,r2
+	extu.w	r1,r1
+	add	r1,r2
+.L_txt_0064:
+	mul.l	r3,r2
+	sts	macl,r1
+	add	r7,r1
+	mov	r1,r11
+	add	r4,r11
+	mov	r9,r1
+	add	#22,r1
+	mov.w	@r1,r1
+	extu.w	r1,r2
+	mov	r9,r1
+	add	#16,r1
+	mov.w	@r1,r3
+	mov	r9,r1
+	add	#20,r1
+	mov.w	@r1,r1
+	extu.w	r1,r1
+	mul.l	r10,r1
+	mov.l	@(4,r9),r7
+	mov	r8,r1
+	add	#16,r1
+	mov.w	@r1,r1
+	cmp/pl	r1
+	bt.s	.L_txt_00A0
+	sts	macl,r5
+	mov	r8,r1
+	add	#26,r1
+	mov.w	@r1,r1
+	add	#-1,r2
+	extu.w	r1,r1
+	add	r1,r2
+.L_txt_00A0:
+	mul.l	r3,r2
+	sts	macl,r1
+	add	r7,r1
+	mov	r1,r9
+	add	r5,r9
+	mov	r8,r1
+	add	#16,r1
+	mov.w	@r1,r2
+	mov	r8,r1
+	add	#26,r1
+	mov.w	@r1,r1
+	extu.w	r1,r1
+	mul.l	r1,r2
+	mov	r10,r5
+	mov.l	.L_pool_0150,r7
+	jsr	@r7
+	sts	macl,r4
+	mov.l	.L_pool_0154,r1
+	mov	r10,r7
+	mov	r0,r6
+	mov	r9,r5
+	jsr	@r1
+	mov	r11,r4
+	bra	.L_txt_013C
+	mov	r14,r15
+.L_txt_00D2:
+	add	#22,r1
+	mov	r8,r2
+	mov.w	@r1,r1
+	add	#16,r2
+	mov.w	@r2,r5
+	extu.w	r1,r1
+	mul.l	r5,r1
+	mov.l	@(4,r8),r2
+	sts	macl,r1
+	add	r1,r2
+	mov	r8,r1
+	add	#20,r1
+	mov.w	@r1,r1
+	extu.w	r1,r1
+	mul.l	r10,r1
+	mov	r2,r11
+	sts	macl,r1
+	add	r1,r11
+	mov	r9,r1
+	add	#22,r1
+	mov	r9,r2
+	mov.w	@r1,r1
+	add	#16,r2
+	mov.w	@r2,r3
+	extu.w	r1,r1
+	mul.l	r3,r1
+	mov.l	@(4,r9),r2
+	sts	macl,r1
+	add	r1,r2
+	mov	r9,r1
+	add	#20,r1
+	mov.w	@r1,r1
+	extu.w	r1,r1
+	mul.l	r10,r1
+	mov	r2,r9
+	sts	macl,r1
+	add	r1,r9
+	mov	r8,r1
+	add	#26,r1
+	mov.w	@r1,r7
+	mov	r11,r4
+	mov	r8,r1
+	add	#24,r1
+	mov.w	@r1,r6
+	extu.w	r7,r7
+	extu.w	r6,r6
+	mov.l	r10,@-r15
+	mov.l	r3,@-r15
+	mov.l	r5,@-r15
+	mov.l	.L_pool_0158,r1
+	jsr	@r1
+	mov	r9,r5
+	mov	r14,r15
+.L_txt_013C:
+	lds.l	@r15+,pr
+	mov.l	@r15+,r14
+	mov.l	@r15+,r11
+	mov.l	@r15+,r10
+	mov.l	@r15+,r9
+	rts
+	mov.l	@r15+,r8
+	.short	0x0000	! raw: .word 0x0000
+.L_pool_014C:
+	.long	BrPixelmapPixelSize
+.L_pool_0150:
+	.long	__sdivsi3
+.L_pool_0154:
+	.long	_MemCopy_A
+.L_pool_0158:
+	.long	_MemRectCopy_A
+BrPixelmapRectangleCopy:
+	mov.l	r8,@-r15
+	mov.l	r9,@-r15
+	mov.l	r10,@-r15
+	mov.l	r11,@-r15
+	mov.l	r12,@-r15
+	mov.l	r13,@-r15
+	mov.l	r14,@-r15
+	sts.l	pr,@-r15
+	add	#-28,r15
+	mov	r15,r14
+	mov.l	r4,@r14
+	mov.l	r7,@(4,r14)
+	mov	#72,r2
+	add	r14,r2
+	exts.w	r5,r11
+	exts.w	r6,r10
+	mov.l	@(60,r14),r1
+	exts.w	r1,r9
+	mov.l	@(4,r14),r1
+	mov	#66,r3
+	add	#28,r1
+	mov.w	@r1,r1
+	add	r14,r3
+	mov.l	@r2,r7
+	add	r9,r1
+	exts.w	r1,r9
+	mov.l	@(4,r14),r1
+	mov.w	@r3,r8
+	add	#30,r1
+	mov.w	@r1,r1
+	mov	#70,r2
+	add	r8,r1
+	exts.w	r1,r8
+	mov	r4,r1
+	add	#28,r1
+	mov.w	@r1,r1
+	add	r14,r2
+	add	r11,r1
+	exts.w	r1,r11
+	mov	r4,r1
+	add	#30,r1
+	mov.w	@r1,r1
+	extu.w	r7,r12
+	mov.w	@r2,r2
+	add	r10,r1
+	exts.w	r1,r10
+	mov	r4,r1
+	add	#24,r1
+	mov.w	@r1,r5
+	extu.w	r5,r7
+	cmp/ge	r7,r11
+	bf.s	.L_txt_01CA
+	extu.w	r2,r13
+	bra	.L_txt_035E
+	nop
+.L_txt_01CA:
+	mov	r4,r1
+	add	#26,r1
+	mov.w	@r1,r4
+	extu.w	r4,r6
+	cmp/ge	r6,r10
+	bf.s	.L_txt_01DC
+	mov.l	@(4,r14),r1
+	bra	.L_txt_035E
+	nop
+.L_txt_01DC:
+	add	#24,r1
+	mov	#10,r3
+	add	r14,r3
+	mov	#10,r2
+	mov.w	@r1,r1
+	add	r14,r2
+	mov.w	r1,@r3
+	mov.w	@r2,r2
+	extu.w	r2,r0
+	cmp/ge	r0,r9
+	bf.s	.L_txt_01F8
+	mov.l	@(4,r14),r1
+	bra	.L_txt_035E
+	nop
+.L_txt_01F8:
+	add	#26,r1
+	mov	#14,r3
+	add	r14,r3
+	mov	#14,r2
+	mov.w	@r1,r1
+	add	r14,r2
+	mov.w	r1,@r3
+	mov.w	@r2,r2
+	extu.w	r2,r2
+	cmp/ge	r2,r8
+	bf.s	.L_txt_0214
+	mov.l	r2,@(16,r14)
+	bra	.L_txt_035E
+	nop
+.L_txt_0214:
+	mov	r11,r3
+	add	r13,r3
+	cmp/pl	r3
+	bt.s	.L_txt_0222
+	mov.l	r3,@(24,r14)
+	bra	.L_txt_035E
+	nop
+.L_txt_0222:
+	mov	r10,r2
+	add	r12,r2
+	cmp/pl	r2
+	bt.s	.L_txt_0230
+	mov.l	r2,@(20,r14)
+	bra	.L_txt_035E
+	nop
+.L_txt_0230:
+	mov	r9,r1
+	add	r13,r1
+	cmp/pl	r1
+	bt.s	.L_txt_023E
+	mov	r8,r1
+	bra	.L_txt_035E
+	nop
+.L_txt_023E:
+	add	r12,r1
+	cmp/pl	r1
+	bt.s	.L_txt_024A
+	cmp/pz	r11
+	bra	.L_txt_035E
+	nop
+.L_txt_024A:
+	bt	.L_txt_025C
+	mov	#26,r3
+	add	r14,r3
+	mov.w	@r3,r3
+	extu.w	r3,r13
+	mov	r9,r1
+	sub	r11,r1
+	exts.w	r1,r9
+	mov	#0,r11
+.L_txt_025C:
+	cmp/pz	r10
+	bt	.L_txt_0270
+	mov	#22,r2
+	add	r14,r2
+	mov.w	@r2,r2
+	extu.w	r2,r12
+	mov	r8,r1
+	sub	r10,r1
+	exts.w	r1,r8
+	mov	#0,r10
+.L_txt_0270:
+	mov	r11,r1
+	add	r13,r1
+	cmp/gt	r7,r1
+	bf.s	.L_txt_0282
+	mov	r10,r1
+	mov	r5,r1
+	sub	r11,r1
+	extu.w	r1,r13
+	mov	r10,r1
+.L_txt_0282:
+	add	r12,r1
+	cmp/gt	r6,r1
+	bf.s	.L_txt_0290
+	cmp/pz	r9
+	mov	r4,r1
+	sub	r10,r1
+	extu.w	r1,r12
+.L_txt_0290:
+	bt.s	.L_txt_02A0
+	mov	r13,r1
+	add	r9,r1
+	extu.w	r1,r13
+	mov	r11,r1
+	sub	r9,r1
+	exts.w	r1,r11
+	mov	#0,r9
+.L_txt_02A0:
+	cmp/pz	r8
+	bt.s	.L_txt_02B2
+	mov	r12,r1
+	add	r8,r1
+	extu.w	r1,r12
+	mov	r10,r1
+	sub	r8,r1
+	exts.w	r1,r10
+	mov	#0,r8
+.L_txt_02B2:
+	mov	r9,r1
+	add	r13,r1
+	cmp/gt	r0,r1
+	bf.s	.L_txt_02C8
+	mov	r8,r1
+	mov	#10,r3
+	add	r14,r3
+	mov.w	@r3,r1
+	sub	r9,r1
+	extu.w	r1,r13
+	mov	r8,r1
+.L_txt_02C8:
+	mov.l	@(16,r14),r2
+	add	r12,r1
+	cmp/gt	r2,r1
+	bf.s	.L_txt_02DC
+	tst	r13,r13
+	mov	#14,r3
+	add	r14,r3
+	mov.w	@r3,r1
+	sub	r8,r1
+	extu.w	r1,r12
+.L_txt_02DC:
+	bt.s	.L_txt_035E
+	tst	r12,r12
+	bt	.L_txt_035E
+	mov.l	.L_pool_0374,r0
+	jsr	@r0
+	mov.l	@(4,r14),r4
+	extu.w	r0,r0
+	mov.l	r0,@(20,r14)
+	mov	r0,r2
+	mov.l	@(4,r14),r1
+	shlr2	r2
+	shlr	r2
+	mov.l	@(4,r14),r3
+	mov.l	r2,@(20,r14)
+	mov.l	@(4,r14),r2
+	add	#22,r1
+	mov.w	@r1,r1
+	add	#16,r3
+	mov.w	@r3,r7
+	extu.w	r1,r1
+	add	r8,r1
+	mul.l	r7,r1
+	mov.l	@(4,r2),r5
+	sts	macl,r1
+	add	r1,r5
+	mov	r2,r1
+	add	#20,r1
+	mov.w	@r1,r1
+	mov.l	@(20,r14),r3
+	extu.w	r1,r1
+	add	r9,r1
+	mul.l	r3,r1
+	mov.l	@r14,r2
+	sts	macl,r1
+	add	r1,r5
+	mov.l	@r14,r1
+	add	#16,r2
+	mov.w	@r2,r3
+	add	#22,r1
+	mov.w	@r1,r1
+	mov.l	@r14,r2
+	extu.w	r1,r1
+	add	r10,r1
+	mul.l	r3,r1
+	mov	r13,r6
+	mov.l	@(4,r2),r4
+	sts	macl,r1
+	add	r1,r4
+	mov	r2,r1
+	add	#20,r1
+	mov.w	@r1,r1
+	mov.l	r3,@(24,r14)
+	mov.l	@(20,r14),r3
+	extu.w	r1,r1
+	add	r11,r1
+.L_pool_034A:
+	.short	0x2F36
+	mov.l	r7,@-r15
+	mul.l	r3,r1
+	mov.l	@(24,r14),r2
+	mov	r12,r7
+	sts	macl,r1
+	add	r1,r4
+	mov.l	.L_pool_0378,r1
+	jsr	@r1
+	mov.l	r2,@-r15
+.L_txt_035E:
+	add	#28,r14
+	mov	r14,r15
+	lds.l	@r15+,pr
+	mov.l	@r15+,r14
+	mov.l	@r15+,r13
+	mov.l	@r15+,r12
+	mov.l	@r15+,r11
+	mov.l	@r15+,r10
+	mov.l	@r15+,r9
+	rts
+	mov.l	@r15+,r8
+.L_pool_0374:
+	.long	BrPixelmapPixelSize
+.L_pool_0378:
+	.long	_MemRectCopy_A
+

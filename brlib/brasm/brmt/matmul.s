@@ -1,0 +1,870 @@
+! ==========================================================
+! Modulo: matmul.s (Libreria: brmt)
+! ==========================================================
+
+	.global	BrMatrix34Apply
+	.global	BrMatrix34ApplyP
+	.global	BrMatrix34ApplyV
+	.global	BrMatrix34Mul
+	.global	BrMatrix34TApply
+	.global	BrMatrix34TApplyP
+	.global	BrMatrix4Apply
+	.global	BrMatrix4ApplyP
+	.global	BrMatrix4ApplyV
+	.global	BrMatrix4Mul
+	.global	BrMatrix4TApply
+	.global	BrMatrix4TApplyP
+	.global	BrMatrix4TApplyV
+
+	.section .text
+	.align 1
+BrMatrix34Mul:
+	mov	#1,r2
+	shll16	r2
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-12,r5
+	add	#-24,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-12,r5
+	add	#-24,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(8,r4)
+	add	#0,r5
+	add	#-36,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(12,r4)
+	add	#-12,r5
+	add	#-24,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(16,r4)
+	add	#-12,r5
+	add	#-24,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(20,r4)
+	add	#0,r5
+	add	#-36,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(24,r4)
+	add	#-12,r5
+	add	#-24,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(28,r4)
+	add	#-12,r5
+	add	#-24,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(32,r4)
+	add	#0,r5
+	add	#-36,r6
+	mov.l	@(36,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(36,r4)
+	add	#-12,r5
+	add	#-24,r6
+	mov.l	@(36,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(40,r4)
+	add	#-12,r5
+	add	#-24,r6
+	mov.l	@(36,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(44,r4)
+BrMatrix4Mul:
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(8,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(12,r4)
+	add	#0,r5
+	add	#-64,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(16,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(20,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(24,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(28,r4)
+	add	#0,r5
+	add	#-64,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(32,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(36,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(40,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(44,r4)
+	add	#0,r5
+	add	#-64,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(48,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(52,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(56,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(60,r4)
+	.short	0x0000	! raw: .word 0x0000
+BrMatrix34ApplyV:
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-12,r5
+	add	#-24,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-12,r5
+	add	#-24,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(8,r4)
+BrMatrix34ApplyP:
+	mov	#1,r2
+	shll16	r2
+	mov.l	@(36,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-12,r5
+	add	#-24,r6
+	mov.l	@(36,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-12,r5
+	add	#-24,r6
+	mov.l	@(36,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(8,r4)
+BrMatrix34Apply:
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-16,r5
+	add	#-36,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-16,r5
+	add	#-36,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	add	#8,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(8,r4)
+BrMatrix4ApplyV:
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-12,r5
+	add	#-32,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-12,r5
+	add	#-32,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(8,r4)
+	add	#-12,r5
+	add	#-32,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(12,r4)
+BrMatrix4ApplyP:
+	mov	#1,r2
+	shll16	r2
+	mov.l	@(48,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-12,r5
+	add	#-32,r6
+	mov.l	@(48,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-12,r5
+	add	#-32,r6
+	mov.l	@(48,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(8,r4)
+	add	#-12,r5
+	add	#-32,r6
+	mov.l	@(48,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(12,r4)
+BrMatrix4Apply:
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(8,r4)
+	add	#-16,r5
+	add	#-48,r6
+	clrmac
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	add	#12,r6
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(12,r4)
+	.short	0x0000	! raw: .word 0x0000
+BrMatrix34TApplyP:
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-12,r5
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-12,r5
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(8,r4)
+BrMatrix34TApply:
+	mov	#1,r2
+	shll16	r2
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-12,r5
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-12,r5
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(8,r4)
+	add	#-12,r5
+	mov.l	@(12,r5),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(12,r4)
+BrMatrix4TApplyV:
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	add	#4,r6
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-12,r5
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	add	#4,r6
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-12,r5
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	add	#4,r6
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(8,r4)
+	add	#-12,r5
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	add	#0,r6
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(12,r4)
+BrMatrix4TApplyP:
+	mov	#1,r2
+	shll16	r2
+	mov.l	@(12,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	add	#4,r6
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-12,r5
+	mov.l	@(12,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	add	#4,r6
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-12,r5
+	mov.l	@(12,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	add	#4,r6
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(8,r4)
+	add	#-12,r5
+	mov.l	@(12,r6),r0
+	dmuls.l	r0,r2
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	add	#0,r6
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(12,r4)
+BrMatrix4TApply:
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(0,r4)
+	add	#-16,r5
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(4,r4)
+	add	#-16,r5
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	mov.l	r0,@(8,r4)
+	add	#-16,r5
+	clrmac
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	mac.l	@r5+,@r6+
+	sts	macl,r0
+	sts	mach,r1
+	xtrct	r1,r0
+	rts
+	mov.l	r0,@(12,r4)
+
