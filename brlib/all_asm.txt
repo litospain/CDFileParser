@@ -5068,45 +5068,45 @@ _L_datafile_txt_0F64:
 _L_datafile_txt_0FA8:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F42
-	.short	0x4752
-	.short	0x5F38
-	.short	0x3838
-	.short	0x0000
+	.short	0x4D54	! raw: .word 0x4d54
+	mov.l	@(8,r4),r15
+	sts.l	fpul,@-r7
+	mov.l	@(32,r3),r15
+	sub	r3,r8
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_0FB8:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F42
-	.short	0x4752
-	.short	0x5F35
-	.short	0x3535
-	.short	0x0000
+	.short	0x4D54	! raw: .word 0x4d54
+	mov.l	@(8,r4),r15
+	sts.l	fpul,@-r7
+	mov.l	@(20,r3),r15
+	dmulu.l	r3,r5
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_0FC8:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F4E
-	.short	0x4F52
-	.short	0x4D41
-	.short	0x4C5F
-	.short	0x5859
-	.short	0x5A00
-	.short	0x0000
+	.short	0x4D54	! raw: .word 0x4d54
+	mov.l	@(56,r4),r15
+	sts.l	fpul,@-r15
+	.short	0x4D41	! raw: .word 0x4d41
+	mac.w	@r5+,@r12+
+	mov.l	@(36,r5),r8
+	mov.l	@(0,r0),r10
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_0FDC:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F4E
-	.short	0x4F52
-	.short	0x4D41
-	.short	0x4C5F
-	.short	0x494E
-	.short	0x4445
-	.short	0x585F
-	.short	0x3800
-	.short	0x0000
+	.short	0x4D54	! raw: .word 0x4d54
+	mov.l	@(56,r4),r15
+	sts.l	fpul,@-r15
+	.short	0x4D41	! raw: .word 0x4d41
+	mac.w	@r5+,@r12+
+	ldc	r9,spc
+	.short	0x4445	! raw: .word 0x4445
+	mov.l	@(60,r5),r8
+	cmp/eq	r0,r8
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_0FF4:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
@@ -5130,41 +5130,41 @@ _L_datafile_txt_1008:
 _L_datafile_txt_1018:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F44
-	.short	0x4550
-	.short	0x5448
-	.short	0x5F33
-	.short	0x3200
+	.short	0x4D54	! raw: .word 0x4d54
+	mov.l	@(16,r4),r15
+	.short	0x4550	! raw: .word 0x4550
+	mov.l	@(32,r4),r4
+	mov.l	@(12,r3),r15
+	cmp/eq	r0,r2
 _L_datafile_txt_1028:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F44
-	.short	0x4550
-	.short	0x5448
-	.short	0x5F31
-	.short	0x3600
+	.short	0x4D54	! raw: .word 0x4d54
+	mov.l	@(16,r4),r15
+	.short	0x4550	! raw: .word 0x4550
+	mov.l	@(32,r4),r4
+	mov.l	@(4,r3),r15
+	cmp/eq	r0,r6
 _L_datafile_txt_1038:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F59
-	.short	0x5556
-	.short	0x5F38
-	.short	0x3838
-	.short	0x0000
+	.short	0x4D54	! raw: .word 0x4d54
+	mov.l	@(36,r5),r15
+	mov.l	@(24,r5),r5
+	mov.l	@(32,r3),r15
+	sub	r3,r8
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_1048:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F59
-	.short	0x5559
-	.short	0x565F
-	.short	0x3838
-	.short	0x3838
-	.short	0x0000
-	.short	0x0000
+	.short	0x4D54	! raw: .word 0x4d54
+	mov.l	@(36,r5),r15
+	mov.l	@(36,r5),r5
+	mov.l	@(60,r5),r6
+	sub	r3,r8
+	sub	r3,r8
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_datafile_txt_105C:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
@@ -5179,12 +5179,12 @@ _L_datafile_txt_105C:
 _L_datafile_txt_1070:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F52
-	.short	0x4742
-	.short	0x585F
-	.short	0x3838
-	.short	0x3800
+	.short	0x4D54	! raw: .word 0x4d54
+	mov.l	@(8,r5),r15
+	.short	0x4742	! raw: .word 0x4742
+	mov.l	@(60,r5),r8
+	sub	r3,r8
+	cmp/eq	r0,r8
 _L_datafile_txt_1080:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
@@ -5569,27 +5569,27 @@ _L_datafile_txt_1320:
 _L_datafile_txt_1350:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F43
-	.short	0x4C49
-	.short	0x505F
-	.short	0x504C
-	.short	0x414E
-	.short	0x4500
+	.short	0x4354	! raw: .word 0x4354
+	sts.l	fpul,@-r15
+	mov.l	@(12,r4),r15
+	.short	0x4C49	! raw: .word 0x4c49
+	mov.l	@(60,r5),r0
+	mov.l	@(48,r4),r0
+	ldc	r1,spc
+	shll	r5
 _L_datafile_txt_1364:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F42
-	.short	0x4F55
-	.short	0x4E44
-	.short	0x535F
-	.short	0x434F
-	.short	0x5252
-	.short	0x4543
-	.short	0x5400
+	.short	0x4354	! raw: .word 0x4354
+	sts.l	fpul,@-r15
+	mov.l	@(8,r4),r15
+	.short	0x4F55	! raw: .word 0x4f55
+	.short	0x4E44	! raw: .word 0x4e44
+	mov.l	@(60,r5),r3
+	mac.w	@r4+,@r3+
+	mov.l	@(8,r5),r2
+	stc.l	spc,@-r5
+	mov.l	@(0,r0),r4
 _L_datafile_txt_137C:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
@@ -5613,12 +5613,12 @@ _L_datafile_txt_138C:
 _L_datafile_txt_13A0:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F43
-	.short	0x414D
-	.short	0x4552
-	.short	0x4100
+	.short	0x4354	! raw: .word 0x4354
+	sts.l	fpul,@-r15
+	mov.l	@(12,r4),r15
+	.short	0x414D	! raw: shld	r4,r1
+	sts.l	fpul,@-r5
+	shll	r1
 _L_datafile_txt_13B0:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
@@ -5640,12 +5640,12 @@ _L_datafile_txt_13C0:
 _L_datafile_txt_13D0:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F4E
-	.short	0x4F4E
-	.short	0x4500
-	.short	0x0000
+	.short	0x4354	! raw: .word 0x4354
+	sts.l	fpul,@-r15
+	mov.l	@(56,r4),r15
+	ldc	r15,spc
+	shll	r5
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_13E0:
 	sts.l	fpul,@-r2
 	mov.l	@(8,r5),r15
@@ -5654,13 +5654,13 @@ _L_datafile_txt_13E0:
 	mac.w	@r5+,@r5+
 	mac.w	@r4+,@r2+
 	mov.l	@(56,r4),r5
-	.short	0x4449
-	.short	0x4E47
-	.short	0x5F46
-	.short	0x4143
-	.short	0x4553
-	.short	0x0000
-	.short	0x0000
+	.short	0x4449	! raw: .word 0x4449
+	ldc.l	@r14+,spc
+	mov.l	@(24,r4),r15
+	stc.l	spc,@-r1
+	stc.l	r5_bank,@-r5
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_datafile_txt_13FC:
 	sts.l	fpul,@-r2
 	mov.l	@(8,r5),r15
@@ -5669,13 +5669,13 @@ _L_datafile_txt_13FC:
 	mac.w	@r5+,@r5+
 	mac.w	@r4+,@r2+
 	mov.l	@(56,r4),r5
-	.short	0x4449
-	.short	0x4E47
-	.short	0x5F45
-	.short	0x4447
-	.short	0x4553
-	.short	0x0000
-	.short	0x0000
+	.short	0x4449	! raw: .word 0x4449
+	ldc.l	@r14+,spc
+	mov.l	@(20,r4),r15
+	ldc.l	@r4+,spc
+	stc.l	r5_bank,@-r5
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_datafile_txt_1418:
 	sts.l	fpul,@-r2
 	mov.l	@(8,r5),r15
@@ -7013,34 +7013,34 @@ _L_datafile_txt_1DC8:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
 	ldc.l	@r9+,spc
-	.short	0x4854
-	.short	0x5F56
-	.short	0x4945
-	.short	0x577C
-	.short	0x4252
-	.short	0x5F4C
-	.short	0x4947
-	.short	0x4854
-	.short	0x5F53
-	.short	0x504F
-	.short	0x5400
+	.short	0x4854	! raw: .word 0x4854
+	mov.l	@(24,r5),r15
+	.short	0x4945	! raw: .word 0x4945
+	mov.l	@(48,r7),r7
+	sts.l	fpul,@-r2
+	mov.l	@(48,r4),r15
+	ldc.l	@r9+,spc
+	.short	0x4854	! raw: .word 0x4854
+	mov.l	@(12,r5),r15
+	mov.l	@(60,r4),r0
+	mov.l	@(0,r0),r4
 _L_datafile_txt_1DE4:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
 	ldc.l	@r9+,spc
-	.short	0x4854
-	.short	0x5F56
-	.short	0x4945
-	.short	0x577C
-	.short	0x4252
-	.short	0x5F4C
-	.short	0x4947
-	.short	0x4854
-	.short	0x5F44
-	.short	0x4952
-	.short	0x4543
-	.short	0x5400
-	.short	0x0000
+	.short	0x4854	! raw: .word 0x4854
+	mov.l	@(24,r5),r15
+	.short	0x4945	! raw: .word 0x4945
+	mov.l	@(48,r7),r7
+	sts.l	fpul,@-r2
+	mov.l	@(48,r4),r15
+	ldc.l	@r9+,spc
+	.short	0x4854	! raw: .word 0x4854
+	mov.l	@(16,r4),r15
+	sts.l	fpul,@-r9
+	stc.l	spc,@-r5
+	mov.l	@(0,r0),r4
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_1E04:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
@@ -7062,20 +7062,20 @@ _L_datafile_txt_1E24:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
 	ldc.l	@r9+,spc
-	.short	0x4854
-	.short	0x5F53
-	.short	0x504F
-	.short	0x5400
-	.short	0x0000
+	.short	0x4854	! raw: .word 0x4854
+	mov.l	@(12,r5),r15
+	mov.l	@(60,r4),r0
+	mov.l	@(0,r0),r4
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_1E34:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
 	ldc.l	@r9+,spc
-	.short	0x4854
-	.short	0x5F44
-	.short	0x4952
-	.short	0x4543
-	.short	0x5400
+	.short	0x4854	! raw: .word 0x4854
+	mov.l	@(16,r4),r15
+	sts.l	fpul,@-r9
+	stc.l	spc,@-r5
+	mov.l	@(0,r0),r4
 _L_datafile_txt_1E44:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
@@ -7218,16 +7218,16 @@ _L_datafile_txt_1EF4:
 _L_datafile_txt_1F48:
 	sts.l	fpul,@-r2
 	mov.l	@(12,r4),r15
-	.short	0x414D
-	.short	0x4552
-	.short	0x415F
-	.short	0x5045
-	.short	0x5253
-	.short	0x5045
-	.short	0x4354
-	.short	0x4956
-	.short	0x4500
-	.short	0x0000
+	.short	0x414D	! raw: shld	r4,r1
+	sts.l	fpul,@-r5
+	mac.w	@r5+,@r1+
+	mov.l	@(20,r4),r0
+	mov.l	@(12,r5),r2
+	mov.l	@(20,r4),r0
+	.short	0x4354	! raw: .word 0x4354
+	lds.l	@r9+,fpul
+	shll	r5
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_1F60:
 	sts.l	fpul,@-r2
 	mov.l	@(12,r4),r15
@@ -13275,11 +13275,11 @@ _L_dfops_txt_19E4:
 	mov.l	@(24,r4),r3
 	sts.l	fpul,@-r15
 	mac.w	@r5+,@r13+
-	.short	0x4944
-	.short	0x454E
-	.short	0x5449
-	.short	0x5459
-	.short	0x0000
+	.short	0x4944	! raw: .word 0x4944
+	ldc	r5,spc
+	mov.l	@(36,r4),r4
+	mov.l	@(36,r5),r4
+	.short	0x0000	! raw: .word 0x0000
 _L_dfops_txt_19F8:
 	mov.l	@(8,r5),r4
 	ldc	r1,spc
@@ -13328,13 +13328,13 @@ _L_dfops_txt_1A44:
 	mov.l	@(24,r4),r3
 	sts.l	fpul,@-r15
 	mac.w	@r5+,@r13+
-	.short	0x4D41
-	.short	0x5452
-	.short	0x4958
-	.short	0x3334
-	.short	0x5F4C
-	.short	0x5000
-	.short	0x0000
+	.short	0x4D41	! raw: .word 0x4d41
+	mov.l	@(8,r5),r4
+	.short	0x4958	! raw: .word 0x4958
+	div1	r3,r3
+	mov.l	@(48,r4),r15
+	mov.l	@(0,r0),r0
+	.short	0x0000	! raw: .word 0x0000
 _L_dfops_txt_1A5C:
 	mov.l	@(8,r5),r4
 	ldc	r1,spc
@@ -13428,22 +13428,22 @@ _L_dfops_txt_1AF0:
 	.short	0x0000
 _L_dfops_txt_1B00:
 	ldc	r9,spc
-	.short	0x4445
-	.short	0x585F
-	.short	0x5348
-	.short	0x4144
-	.short	0x455F
-	.short	0x5245
-	.short	0x4600
+	.short	0x4445	! raw: .word 0x4445
+	mov.l	@(60,r5),r8
+	mov.l	@(32,r4),r3
+	.short	0x4144	! raw: .word 0x4144
+	mac.w	@r5+,@r5+
+	mov.l	@(20,r4),r2
+	shll	r6
 _L_dfops_txt_1B10:
 	ldc	r9,spc
-	.short	0x4445
-	.short	0x585F
-	.short	0x424C
-	.short	0x454E
-	.short	0x445F
-	.short	0x5245
-	.short	0x4600
+	.short	0x4445	! raw: .word 0x4445
+	mov.l	@(60,r5),r8
+	.short	0x424C	! raw: shad	r4,r2
+	ldc	r5,spc
+	mac.w	@r5+,@r4+
+	mov.l	@(20,r4),r2
+	shll	r6
 _L_dfops_txt_1B20:
 	.asciz	"OPACITY_MAP_REF"
 _L_dfops_txt_1B30:
@@ -13505,13 +13505,13 @@ _L_dfops_txt_1BBC:
 	.short	0x0000
 _L_dfops_txt_1BC8:
 	ldc	r1,spc
-	.short	0x494D
-	.short	0x5F54
-	.short	0x5241
-	.short	0x4E53
-	.short	0x464F
-	.short	0x524D
-	.short	0x0000
+	.short	0x494D	! raw: shld	r4,r9
+	mov.l	@(16,r5),r15
+	mov.l	@(4,r4),r2
+	stc.l	r5_bank,@-r14
+	mac.w	@r4+,@r6+
+	mov.l	@(52,r4),r2
+	.short	0x0000	! raw: .word 0x0000
 _L_dfops_txt_1BD8:
 	ldc	r1,spc
 	.short	0x494D
@@ -13569,12 +13569,12 @@ _L_dfops_txt_1C80:
 _L_dfops_txt_1C8C:
 	mov.l	@(48,r4),r2
 	mac.w	@r5+,@r5+
-	.short	0x494D
-	.short	0x4147
-	.short	0x455F
-	.short	0x504C
-	.short	0x414E
-	.short	0x4500
+	.short	0x494D	! raw: shld	r4,r9
+	ldc.l	@r1+,spc
+	mac.w	@r5+,@r5+
+	mov.l	@(48,r4),r0
+	ldc	r1,spc
+	shll	r5
 _L_dfops_txt_1C9C:
 	.asciz	"IMAGE_PLANE"
 _L_dfops_txt_1CA8:
@@ -40796,34 +40796,34 @@ _MemCopyBits_A:
 	rts
 	nop
 _L_memloops_txt_01EC:
-	.short	0x0602
-	.short	0xA380
-	.short	0x0602
-	.short	0xA3A2
-	.short	0x0602
-	.short	0xA3C4
-	.short	0x0602
-	.short	0xA3EC
-	.short	0x0602
-	.short	0xA40E
-	.short	0x0602
-	.short	0xA448
-	.short	0x0602
-	.short	0xA482
-	.short	0x0602
-	.short	0xA4C2
+	stc	sr,r6
+	.short	0xA380	! raw: bra	000008f2	(slot stc	sr,r6)
+	stc	sr,r6
+	.short	0xA3A2	! raw: bra	0000093a	(slot stc	sr,r6)
+	stc	sr,r6
+	.short	0xA3C4	! raw: bra	00000982	(slot stc	sr,r6)
+	stc	sr,r6
+	.short	0xA3EC	! raw: bra	000009d6	(slot stc	sr,r6)
+	stc	sr,r6
+	.short	0xA40E	! raw: bra	00000a1e	(slot stc	sr,r6)
+	stc	sr,r6
+	.short	0xA448	! raw: bra	00000a96	(slot stc	sr,r6)
+	stc	sr,r6
+	.short	0xA482	! raw: bra	00000b0e	(slot stc	sr,r6)
+	stc	sr,r6
+	.short	0xA4C2	! raw: bra	00000b92	(slot .word 0xff7f)
 _L_memloops_txt_020C:
-	.short	0xFF7F
-	.short	0x3F1F
-	.short	0x0F07
-	.short	0x0301
+	.short	0xFF7F	! raw: (slot .word 0xff7f)
+	addv	r1,r15
+	mul.l	r0,r15
+	.short	0x0301	! raw: .word 0x0301
 _L_memloops_txt_0214:
-	.short	0x0080
-	.short	0xC0E0
-	.short	0xF0F8
-	.short	0xFCFE
-	.short	0xFF00
-	.short	0x0000
+	.short	0x0080	! raw: .word 0x0080
+	mov.b	r0,@(224,gbr)
+	.short	0xF0F8	! raw: fmov.s	@r15,fr0
+	.short	0xFCFE	! raw: fmac	fr0,fr15,fr12
+	.short	0xFF00	! raw: fadd	fr0,fr15
+	.short	0x0000	! raw: .word 0x0000
 _MemRectFill_A:
 	mov.l	r8,@-r15
 	mov.l	r9,@-r15
@@ -40851,16 +40851,16 @@ _MemRectFill_A:
 	rts
 	mov.l	@r15+,r8
 _L_memloops_txt_0250:
-	.short	0x0000
-	.short	0x0000
-	.short	0x0602
-	.short	0xA58E
-	.short	0x0602
-	.short	0xA59C
-	.short	0x0602
-	.short	0xA5B2
-	.short	0x0602
-	.short	0xA5C8
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
+	stc	sr,r6
+	.short	0xA58E	! raw: bra	00000d76	(slot stc	sr,r6)
+	stc	sr,r6
+	.short	0xA59C	! raw: bra	00000d96	(slot stc	sr,r6)
+	stc	sr,r6
+	.short	0xA5B2	! raw: bra	00000dc6	(slot stc	sr,r6)
+	stc	sr,r6
+	.short	0xA5C8	! raw: bra	00000df6	(slot mov	r7,r3)
 _MemFill_A:
 	mov	r7,r3
 	mov	r6,r0
@@ -40974,38 +40974,38 @@ _MemCopy_A:
 	jmp	@r2
 	sts	macl,r0
 _L_memloops_txt_032C:
-	.short	0x0038
-	.short	0x006C
-	.short	0x0056
-	.short	0x006C
-	.short	0x006C
-	.short	0x0020
-	.short	0x006C
-	.short	0x004E
-	.short	0x0056
-	.short	0x006C
-	.short	0x0028
-	.short	0x006C
-	.short	0x006C
-	.short	0x004E
-	.short	0x006C
-	.short	0x0030
-	.short	0x6354
-	.short	0x70FF
-	.short	0x2430
-	.short	0x7401
-	.short	0x6354
-	.short	0x70FF
-	.short	0x2430
-	.short	0x7401
-	.short	0x6354
-	.short	0x70FF
-	.short	0x2430
-	.short	0x7401
-	.short	0x6103
-	.short	0x4109
-	.short	0x2118
-	.short	0x8915
+	.short	0x0038	! raw: ldtlb
+	mov.b	@(r0,r6),r0
+	mov.l	r5,@(r0,r0)
+	mov.b	@(r0,r6),r0
+	mov.b	@(r0,r6),r0
+	.short	0x0020	! raw: .word 0x0020
+	mov.b	@(r0,r6),r0
+	mov.l	@(r0,r4),r0
+	mov.l	r5,@(r0,r0)
+	mov.b	@(r0,r6),r0
+	clrmac
+	mov.b	@(r0,r6),r0
+	mov.b	@(r0,r6),r0
+	mov.l	@(r0,r4),r0
+	mov.b	@(r0,r6),r0
+	.short	0x0030	! raw: .word 0x0030
+	mov.b	@r5+,r3
+	add	#-1,r0
+	mov.b	r3,@r4
+	add	#1,r4
+	mov.b	@r5+,r3
+	add	#-1,r0
+	mov.b	r3,@r4
+	add	#1,r4
+	mov.b	@r5+,r3
+	add	#-1,r0
+	mov.b	r3,@r4
+	add	#1,r4
+	mov	r0,r1
+	shlr2	r1
+	tst	r1,r1
+	bt	.L_txt_0398
 .L_txt_036C:
 	mov.l	@r5+,r3
 	dt	r1
@@ -41210,6 +41210,7 @@ _BrPmMemCopyBits:
 
 	.section .text
 	.align 1
+_L_pmfont_txt_0000:
 	.short	0x0000
 	.short	0x0000
 	.short	0x0000
@@ -41535,6 +41536,7 @@ _BrPmMemCopyBits:
 	.short	0xA040
 	.short	0x4040
 	.short	0x40A0
+_L_pmfont_txt_0270:
 	.short	0x0000
 	.short	0x0000
 	.short	0x0000
@@ -41793,6 +41795,7 @@ _BrPmMemCopyBits:
 	.short	0x0000
 	.short	0x0000
 	.short	0x0000
+_L_pmfont_txt_0470:
 	.short	0x0202
 	.short	0x0202
 	.short	0x0202
@@ -41928,12 +41931,10 @@ _FontProp4x6:
 	.short	0x0006
 	.short	0x0005
 	.short	0x0007
-	.short	0x0602
-	.short	0x76C4
-	.short	0x0602
-	.short	0x74C4
-	.short	0x0602
-	.short	0x7254
+	.long	_L_pmfont_txt_0470
+	.long	_L_pmfont_txt_0270
+	.long	_L_pmfont_txt_0000
+_L_pmfont_txt_0588:
 	.short	0x0000
 	.short	0x0000
 	.short	0x0000
@@ -42413,6 +42414,7 @@ _FontProp4x6:
 	.short	0x4040
 	.short	0xA000
 	.short	0x0000
+_L_pmfont_txt_093C:
 	.short	0x0000
 	.short	0x0000
 	.short	0x0000
@@ -42673,6 +42675,7 @@ _FontProp4x6:
 	.short	0x0000
 	.short	0x0000
 	.short	0x0000
+_L_pmfont_txt_0B3C:
 	.short	0x0303
 	.short	0x0303
 	.short	0x0303
@@ -42808,12 +42811,10 @@ _FontProp7x9:
 	.short	0x0009
 	.short	0x0008
 	.short	0x000A
-	.short	0x0602
-	.short	0x7D90
-	.short	0x0602
-	.short	0x7B90
-	.short	0x0602
-	.short	0x77DC
+	.long	_L_pmfont_txt_0B3C
+	.long	_L_pmfont_txt_093C
+	.long	_L_pmfont_txt_0588
+_L_pmfont_txt_0C54:
 	.short	0x0000
 	.short	0x0000
 	.short	0x0040
@@ -43165,6 +43166,7 @@ _FontProp7x9:
 	.short	0x40F8
 	.short	0xF0F0
 	.short	0xC884
+_L_pmfont_txt_0F10:
 	.short	0x0000
 	.short	0x0000
 	.short	0x0000
@@ -43431,10 +43433,8 @@ _FontFixed3x5:
 	.short	0x0006
 	.short	0x0000
 	.short	0x0000
-	.short	0x0602
-	.short	0x8164
-	.short	0x0602
-	.short	0x7EA8
+	.long	_L_pmfont_txt_0F10
+	.long	_L_pmfont_txt_0C54
 
 	.section .rodata
 	.align 2
