@@ -1733,32 +1733,6 @@ BrBoundsToMatrix34:
 	.global	BrDiagHandlerSet
 	.global	BrEnd
 	.global	BrFilesystemSet
-	.global	_L_brbegin_rod2_0000
-	.global	_L_brbegin_rod2_000C
-	.global	_L_brbegin_rod2_0018
-	.global	_L_brbegin_rod2_0028
-	.global	_L_brbegin_rod2_0030
-	.global	_L_brbegin_rod2_0038
-	.global	_L_brbegin_rod2_0044
-	.global	_L_brbegin_rod2_004C
-	.global	_L_brbegin_rod2_0058
-	.global	_L_brbegin_rod2_0060
-	.global	_L_brbegin_rod2_0068
-	.global	_L_brbegin_rod2_0070
-	.global	_L_brbegin_rod2_0080
-	.global	_L_brbegin_rod2_0094
-	.global	_L_brbegin_rod2_009C
-	.global	_L_brbegin_rod2_00AC
-	.global	_L_brbegin_rod2_00B8
-	.global	_L_brbegin_rod2_00C0
-	.global	_L_brbegin_rod2_00C8
-	.global	_L_brbegin_rod2_00D0
-	.global	_L_brbegin_rod2_00DC
-	.global	_L_brbegin_rod2_00E4
-	.global	_L_brbegin_rod2_00F0
-	.global	_L_brbegin_rod2_00FC
-	.global	_L_brbegin_rod2_010C
-	.global	_L_brbegin_rod2_0114
 	.global	_L_brbegin_txt_01D4
 	.global	_L_brbegin_txt_0204
 	.global	_L_brbegin_txt_0228
@@ -2695,7 +2669,6 @@ fw:
 	.global	_L_brbegin_txt_01D4
 	.global	_L_brbegin_txt_0204
 	.global	_L_brbegin_txt_0228
-	.global	_L_datafile_rod_0000
 	.global	_L_datafile_txt_0000
 	.global	_L_datafile_txt_0028
 	.global	_L_datafile_txt_0038
@@ -43565,51 +43538,6 @@ BrPixelmapRectangleCopy:
 	.global	_L_dfops_txt_289C
 	.global	_L_dfops_txt_28AC
 	.global	_L_dfops_txt_28B8
-	.global	_L_pmmem_dat_0034
-	.global	_L_pmmem_dat_007C
-	.global	_L_pmmem_dat_0084
-	.global	_L_pmmem_dat_00B4
-	.global	_L_pmmem_dat_00F4
-	.global	_L_pmmem_dat_0124
-	.global	_L_pmmem_dat_0184
-	.global	_L_pmmem_dat_0204
-	.global	_L_pmmem_dat_0264
-	.global	_L_pmmem_dat_02C4
-	.global	_L_pmmem_dat_02F4
-	.global	_L_pmmem_dat_0314
-	.global	_L_pmmem_dat_0354
-	.global	_L_pmmem_dat_0464
-	.global	_L_pmmem_dat_04FC
-	.global	_L_pmmem_dat_0504
-	.global	_L_pmmem_dat_0584
-	.global	_L_pmmem_dat_05C4
-	.global	_L_pmmem_dat_05CC
-	.global	_L_pmmem_dat_060C
-	.global	_L_pmmem_dat_0614
-	.global	_L_pmmem_dat_0654
-	.global	_L_pmmem_dat_0694
-	.global	_L_pmmem_dat_06A4
-	.global	_L_pmmem_dat_06F4
-	.global	_L_pmmem_dat_0704
-	.global	_L_pmmem_dat_07C4
-	.global	_L_pmmem_dat_07CC
-	.global	_L_pmmem_dat_081C
-	.global	_L_pmmem_dat_082C
-	.global	_L_pmmem_dat_085C
-	.global	_L_pmmem_dat_086C
-	.global	_L_pmmem_dat_087C
-	.global	_L_pmmem_dat_08C4
-	.global	_L_pmmem_dat_08F4
-	.global	_L_pmmem_dat_0914
-	.global	_L_pmmem_dat_0944
-	.global	_L_pmmem_dat_094C
-	.global	_L_pmmem_dat_09DC
-	.global	_L_pmmem_dat_09EC
-	.global	_L_pmmem_dat_09F4
-	.global	_L_pmmem_dat_0A64
-	.global	_L_pmmem_dat_0B20
-	.global	_L_pmmem_dat_0C24
-	.global	_L_pmmem_dat_0C74
 
 	.section .text
 	.align 1
