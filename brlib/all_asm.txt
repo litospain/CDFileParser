@@ -1733,6 +1733,32 @@ BrBoundsToMatrix34:
 	.global	BrDiagHandlerSet
 	.global	BrEnd
 	.global	BrFilesystemSet
+	.global	_L_brbegin_rod2_0000
+	.global	_L_brbegin_rod2_000C
+	.global	_L_brbegin_rod2_0018
+	.global	_L_brbegin_rod2_0028
+	.global	_L_brbegin_rod2_0030
+	.global	_L_brbegin_rod2_0038
+	.global	_L_brbegin_rod2_0044
+	.global	_L_brbegin_rod2_004C
+	.global	_L_brbegin_rod2_0058
+	.global	_L_brbegin_rod2_0060
+	.global	_L_brbegin_rod2_0068
+	.global	_L_brbegin_rod2_0070
+	.global	_L_brbegin_rod2_0080
+	.global	_L_brbegin_rod2_0094
+	.global	_L_brbegin_rod2_009C
+	.global	_L_brbegin_rod2_00AC
+	.global	_L_brbegin_rod2_00B8
+	.global	_L_brbegin_rod2_00C0
+	.global	_L_brbegin_rod2_00C8
+	.global	_L_brbegin_rod2_00D0
+	.global	_L_brbegin_rod2_00DC
+	.global	_L_brbegin_rod2_00E4
+	.global	_L_brbegin_rod2_00F0
+	.global	_L_brbegin_rod2_00FC
+	.global	_L_brbegin_rod2_010C
+	.global	_L_brbegin_rod2_0114
 	.global	_L_brbegin_txt_01D4
 	.global	_L_brbegin_txt_0204
 	.global	_L_brbegin_txt_0228
@@ -2037,8 +2063,7 @@ _L_brbegin_txt_0204:
 .L_pool_0224:
 	.long	0x02069067
 _L_brbegin_txt_0228:
-	.asciz	"uNllF lisesyet"
-	.byte	0x6D
+	.asciz	"Null Filesystem"
 
 	.section .rodata
 	.align 2
@@ -2669,6 +2694,7 @@ fw:
 	.global	_L_brbegin_txt_01D4
 	.global	_L_brbegin_txt_0204
 	.global	_L_brbegin_txt_0228
+	.global	_L_datafile_rod_0000
 	.global	_L_datafile_txt_0000
 	.global	_L_datafile_txt_0028
 	.global	_L_datafile_txt_0038
@@ -2891,41 +2917,37 @@ _L_datafile_txt_0000:
 	mov	#0,r0
 	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_0028:
-	.asciz	"IFELT_PY_ERTEE"
+	.asciz	"FILE_TYPE_TREE"
 	.byte	0x00
 _L_datafile_txt_0038:
-	.asciz	"IFELT_PY_ENAMITAOI"
-	.byte	0x4E
+	.asciz	"FILE_TYPE_ANIMATION"
 _L_datafile_txt_004C:
-	.asciz	"IFELT_PY_EOMED"
-	.byte	0x4C
+	.asciz	"FILE_TYPE_MODEL"
 _L_datafile_txt_005C:
-	.asciz	"IFELT_PY_EAMETIRLA"
+	.asciz	"FILE_TYPE_MATERIAL"
 	.byte	0x00
 _L_datafile_txt_0070:
-	.asciz	"IFELT_PY_EACEMAR"
+	.asciz	"FILE_TYPE_CAMERA"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_0084:
-	.asciz	"IFELT_PY_EILHG"
-	.byte	0x54
+	.asciz	"FILE_TYPE_LIGHT"
 _L_datafile_txt_0094:
-	.asciz	"IFELT_PY_EIPEXMLPA"
+	.asciz	"FILE_TYPE_PIXELMAP"
 	.byte	0x00
 _L_datafile_txt_00A8:
-	.asciz	"IFELT_PY_ECAOTSR"
+	.asciz	"FILE_TYPE_ACTORS"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_00BC:
-	.asciz	"IFELT_PY_EONEN"
+	.asciz	"FILE_TYPE_NONE"
 	.byte	0x00
 _L_datafile_txt_00CC:
-	.asciz	"evsroi"
-	.byte	0x6E
+	.asciz	"version"
 _L_datafile_txt_00D4:
-	.asciz	"ytep"
+	.asciz	"type"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
@@ -2977,13 +2999,13 @@ _L_datafile_txt_00DC:
 .L_pool_0134:
 	.long	0x030664F6
 _L_datafile_txt_0138:
-	.asciz	".p[v]Z"
+	.asciz	"p.v[Z]"
 	.byte	0x00
 _L_datafile_txt_0140:
-	.asciz	".p[v]Y"
+	.asciz	"p.v[Y]"
 	.byte	0x00
 _L_datafile_txt_0148:
-	.asciz	".p[v]X"
+	.asciz	"p.v[X]"
 	.byte	0x00
 _L_datafile_txt_0150:
 	mov.l	@r7,r2
@@ -3167,12 +3189,12 @@ _L_datafile_txt_0230:
 .L_pool_02B0:
 	.long	0x02066C1D
 _L_datafile_txt_02B4:
-	.asciz	"am.p[v]1"
+	.asciz	"map.v[1]"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_02C0:
-	.asciz	"am.p[v]0"
+	.asciz	"map.v[0]"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
@@ -3308,7 +3330,7 @@ _L_datafile_txt_036C:
 .L_pool_03C8:
 	.long	0x02067836
 _L_datafile_txt_03CC:
-	.asciz	"rbo_dlv_reet_xvu"
+	.asciz	"br_old_vertex_uv"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
@@ -3653,31 +3675,25 @@ _L_datafile_txt_059C:
 .L_pool_0660:
 	.long	0x02066C1D
 _L_datafile_txt_0664:
-	.asciz	"lfga"
-	.asciz	"s"
+	.asciz	"flags"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_066C:
-	.asciz	"ettxru"
-	.byte	0x65
+	.asciz	"texture"
 _L_datafile_txt_0674:
-	.asciz	"msoohtni"
-	.asciz	"g"
+	.asciz	"smoothing"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_0680:
-	.asciz	"evtrcise3["
-	.byte	0x5D
+	.asciz	"vertices[3]"
 _L_datafile_txt_068C:
-	.asciz	"evtrcise2["
-	.byte	0x5D
+	.asciz	"vertices[2]"
 _L_datafile_txt_0698:
-	.asciz	"evtrcise1["
-	.byte	0x5D
+	.asciz	"vertices[1]"
 _L_datafile_txt_06A4:
-	.asciz	"evtrcise0["
-	.byte	0x5D
+	.asciz	"vertices[0]"
 _L_datafile_txt_06B0:
-	.asciz	"rbf_ca"
-	.byte	0x65
+	.asciz	"br_face"
 _L_datafile_txt_06B8:
 	mov.l	r8,@-r15
 	mov.l	r9,@-r15
@@ -3816,8 +3832,8 @@ _L_datafile_txt_06B8:
 .L_pool_07BC:
 	.long	0x02063036
 _L_datafile_txt_07C0:
-	.asciz	"rbo_dlf_ca_e"
-	.asciz	"1"
+	.asciz	"br_old_face_1"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_07D0:
 	mov.l	r8,@-r15
@@ -3925,13 +3941,12 @@ _L_datafile_txt_07D0:
 .L_pool_0890:
 	.long	0x03062479
 _L_datafile_txt_0894:
-	.asciz	"ametirla"
+	.asciz	"material"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_08A0:
-	.asciz	"rbo_dlf_ca"
-	.byte	0x65
+	.asciz	"br_old_face"
 _L_datafile_txt_08AC:
 	mov.l	r8,@-r15
 	mov.l	r9,@-r15
@@ -4293,10 +4308,10 @@ _L_datafile_txt_0A88:
 .L_pool_0B58:
 	.long	0x0206F448
 _L_datafile_txt_0B5C:
-	.asciz	"dineitifre"
+	.asciz	"identifier"
 	.byte	0x00
 _L_datafile_txt_0B68:
-	.asciz	"rbm_dole"
+	.asciz	"br_model"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
@@ -4408,7 +4423,7 @@ _L_datafile_txt_0B74:
 .L_pool_0C3C:
 	.long	0x0306A4F8
 _L_datafile_txt_0C40:
-	.asciz	"rbo_dlm_dole1_"
+	.asciz	"br_old_model_1"
 	.byte	0x00
 _L_datafile_txt_0C50:
 	mov.l	r8,@-r15
@@ -4522,16 +4537,16 @@ _L_datafile_txt_0CA0:
 .L_pool_0D24:
 	.long	0x02066C1D
 _L_datafile_txt_0D28:
-	.asciz	"ipov.t[v]Z"
+	.asciz	"pivot.v[Z]"
 	.byte	0x00
 _L_datafile_txt_0D34:
-	.asciz	"ipov.t[v]Y"
+	.asciz	"pivot.v[Y]"
 	.byte	0x00
 _L_datafile_txt_0D40:
-	.asciz	"ipov.t[v]X"
+	.asciz	"pivot.v[X]"
 	.byte	0x00
 _L_datafile_txt_0D4C:
-	.asciz	"rbp_vito"
+	.asciz	"br_pivot"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
@@ -4575,42 +4590,39 @@ _L_datafile_txt_0D58:
 .L_pool_0DA0:
 	.long	0x02066C1D
 _L_datafile_txt_0DA4:
-	.asciz	"nied_xargn"
-	.byte	0x65
+	.asciz	"index_range"
 _L_datafile_txt_0DB0:
-	.asciz	"nied_xabes"
+	.asciz	"index_base"
 	.byte	0x00
 _L_datafile_txt_0DBC:
-	.asciz	"am_prtnafsro.m[m]2"
+	.asciz	"map_transform.m[2]"
 	.byte	0x00
 _L_datafile_txt_0DD0:
-	.asciz	"am_prtnafsro.m[m]1"
+	.asciz	"map_transform.m[1]"
 	.byte	0x00
 _L_datafile_txt_0DE4:
-	.asciz	"am_prtnafsro.m[m]0"
+	.asciz	"map_transform.m[0]"
 	.byte	0x00
 _L_datafile_txt_0DF8:
-	.asciz	"opew"
-	.asciz	"r"
+	.asciz	"power"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_0E00:
-	.asciz	"sk"
+	.asciz	"ks"
 	.byte	0x00
 _L_datafile_txt_0E04:
-	.asciz	"dk"
+	.asciz	"kd"
 	.byte	0x00
 _L_datafile_txt_0E08:
-	.asciz	"ak"
+	.asciz	"ka"
 	.byte	0x00
 _L_datafile_txt_0E0C:
-	.asciz	"pocati"
-	.byte	0x79
+	.asciz	"opacity"
 _L_datafile_txt_0E14:
-	.asciz	"ocolru"
+	.asciz	"colour"
 	.byte	0x00
 _L_datafile_txt_0E1C:
-	.asciz	"rbm_tareai"
-	.byte	0x6C
+	.asciz	"br_material"
 _L_datafile_txt_0E28:
 	mov.l	r8,@-r15
 	mov.l	r9,@-r15
@@ -4812,90 +4824,87 @@ _L_datafile_txt_0EC0:
 	rts
 	mov	#0,r0
 _L_datafile_txt_0FA8:
-	.asciz	"RBP_TMB_RG8_88"
+	.asciz	"BR_PMT_BGR_888"
 	.byte	0x00
 _L_datafile_txt_0FB8:
-	.asciz	"RBP_TMB_RG5_55"
+	.asciz	"BR_PMT_BGR_555"
 	.byte	0x00
 _L_datafile_txt_0FC8:
-	.asciz	"RBP_TMN_ROAM_LYX"
-	.asciz	"Z"
+	.asciz	"BR_PMT_NORMAL_XYZ"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_0FDC:
-	.asciz	"RBP_TMN_ROAM_LNIED_X"
-	.asciz	"8"
+	.asciz	"BR_PMT_NORMAL_INDEX_8"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_0FF4:
-	.asciz	"RBP_TMI_DNXE_A88"
+	.asciz	"BR_PMT_INDEXA_88"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1008:
-	.asciz	"RBP_TMA_PLAH8_"
+	.asciz	"BR_PMT_ALPHA_8"
 	.byte	0x00
 _L_datafile_txt_1018:
-	.asciz	"RBP_TMD_PEHT3_"
-	.byte	0x32
+	.asciz	"BR_PMT_DEPTH_32"
 _L_datafile_txt_1028:
-	.asciz	"RBP_TMD_PEHT1_"
-	.byte	0x36
+	.asciz	"BR_PMT_DEPTH_16"
 _L_datafile_txt_1038:
-	.asciz	"RBP_TMY_VU8_88"
+	.asciz	"BR_PMT_YUV_888"
 	.byte	0x00
 _L_datafile_txt_1048:
-	.asciz	"RBP_TMY_YU_V8888"
+	.asciz	"BR_PMT_YUYV_8888"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_105C:
-	.asciz	"RBP_TMR_BG_A8888"
+	.asciz	"BR_PMT_RGBA_8888"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1070:
-	.asciz	"RBP_TMR_BG_X88"
-	.byte	0x38
+	.asciz	"BR_PMT_RGBX_888"
 _L_datafile_txt_1080:
-	.asciz	"RBP_TMR_BG8_88"
+	.asciz	"BR_PMT_RGB_888"
 	.byte	0x00
 _L_datafile_txt_1090:
-	.asciz	"RBP_TMR_BG5_56"
+	.asciz	"BR_PMT_RGB_565"
 	.byte	0x00
 _L_datafile_txt_10A0:
-	.asciz	"RBP_TMR_BG5_55"
+	.asciz	"BR_PMT_RGB_555"
 	.byte	0x00
 _L_datafile_txt_10B0:
-	.asciz	"RBP_TMI_DNXE8_"
+	.asciz	"BR_PMT_INDEX_8"
 	.byte	0x00
 _L_datafile_txt_10C0:
-	.asciz	"RBP_TMI_DNXE4_"
+	.asciz	"BR_PMT_INDEX_4"
 	.byte	0x00
 _L_datafile_txt_10D0:
-	.asciz	"RBP_TMI_DNXE2_"
+	.asciz	"BR_PMT_INDEX_2"
 	.byte	0x00
 _L_datafile_txt_10E0:
-	.asciz	"RBP_TMI_DNXE1_"
+	.asciz	"BR_PMT_INDEX_1"
 	.byte	0x00
 _L_datafile_txt_10F0:
-	.asciz	"roginiy_"
+	.asciz	"origin_y"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_10FC:
-	.asciz	"roginix_"
+	.asciz	"origin_x"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1108:
-	.asciz	"ehgith"
+	.asciz	"height"
 	.byte	0x00
 _L_datafile_txt_1110:
-	.asciz	"iwtd"
-	.asciz	"h"
+	.asciz	"width"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1118:
-	.asciz	"or_wybet"
-	.asciz	"s"
+	.asciz	"row_bytes"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1124:
 	mov.l	@r7,r2
@@ -5182,71 +5191,65 @@ _L_datafile_txt_1320:
 .L_pool_134C:
 	.long	0x0206A41E
 _L_datafile_txt_1350:
-	.asciz	"RBA_TCROC_IL_PLPNA"
-	.byte	0x45
+	.asciz	"BR_ACTOR_CLIP_PLANE"
 _L_datafile_txt_1364:
-	.asciz	"RBA_TCROB_UODN_SOCRRCE"
-	.byte	0x54
+	.asciz	"BR_ACTOR_BOUNDS_CORRECT"
 _L_datafile_txt_137C:
-	.asciz	"RBA_TCROB_UODN"
-	.byte	0x53
+	.asciz	"BR_ACTOR_BOUNDS"
 _L_datafile_txt_138C:
-	.asciz	"B__RCAOT_RERESVRDE"
+	.asciz	"_BR_ACTOR_RESERVED"
 	.byte	0x00
 _L_datafile_txt_13A0:
-	.asciz	"RBA_TCROC_MARE"
-	.byte	0x41
+	.asciz	"BR_ACTOR_CAMERA"
 _L_datafile_txt_13B0:
-	.asciz	"RBA_TCROL_GITH"
+	.asciz	"BR_ACTOR_LIGHT"
 	.byte	0x00
 _L_datafile_txt_13C0:
-	.asciz	"RBA_TCROM_DOLE"
+	.asciz	"BR_ACTOR_MODEL"
 	.byte	0x00
 _L_datafile_txt_13D0:
-	.asciz	"RBA_TCRON_NO"
-	.asciz	"E"
+	.asciz	"BR_ACTOR_NONE"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_13E0:
-	.asciz	"RBR_TSLY_EOBNUIDGNF_CASE"
+	.asciz	"BR_RSTYLE_BOUNDING_FACES"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_13FC:
-	.asciz	"RBR_TSLY_EOBNUIDGNE_GDSE"
+	.asciz	"BR_RSTYLE_BOUNDING_EDGES"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1418:
-	.asciz	"RBR_TSLY_EOBNUIDGNP_IOTN"
-	.asciz	"S"
+	.asciz	"BR_RSTYLE_BOUNDING_POINTS"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1434:
-	.asciz	"RBR_TSLY_EAFEC"
-	.byte	0x53
+	.asciz	"BR_RSTYLE_FACES"
 _L_datafile_txt_1444:
-	.asciz	"RBR_TSLY_EDEEG"
-	.byte	0x53
+	.asciz	"BR_RSTYLE_EDGES"
 _L_datafile_txt_1454:
-	.byte	0x52
 	.byte	0x42
 	.byte	0x52
 	.byte	0x5F
-	.byte	0x54
+	.byte	0x52
 	.byte	0x53
+	.byte	0x54
 .L_pool_145A:
-	.asciz	"LY_EOPNIST"
+	.asciz	"YLE_POINTS"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1468:
-	.asciz	"RBR_TSLY_EONEN"
+	.asciz	"BR_RSTYLE_NONE"
 	.byte	0x00
 _L_datafile_txt_1478:
-	.asciz	"RBR_TSLY_EEDAFLU"
-	.asciz	"T"
+	.asciz	"BR_RSTYLE_DEFAULT"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_148C:
-	.asciz	"erdnres_ytel"
+	.asciz	"render_style"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
@@ -5781,152 +5784,147 @@ _L_datafile_txt_1864:
 .L_pool_189C:
 	.long	0x0206C00C
 _L_datafile_txt_18A0:
-	.asciz	".tam.t[m]3"
+	.asciz	"t.mat.m[3]"
 	.byte	0x00
 _L_datafile_txt_18AC:
-	.asciz	".tam.t[m]2"
+	.asciz	"t.mat.m[2]"
 	.byte	0x00
 _L_datafile_txt_18B8:
-	.asciz	".tam.t[m]1"
+	.asciz	"t.mat.m[1]"
 	.byte	0x00
 _L_datafile_txt_18C4:
-	.asciz	".tam.t[m]0"
+	.asciz	"t.mat.m[0]"
 	.byte	0x00
 _L_datafile_txt_18D0:
-	.asciz	"rbt_arsnofmrm_tair3x"
-	.asciz	"4"
+	.asciz	"br_transform_matrix34"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_18E8:
-	.asciz	".tuqtat."
+	.asciz	"t.quat.t"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_18F4:
-	.asciz	".tuqtaq.w."
+	.asciz	"t.quat.q.w"
 	.byte	0x00
 _L_datafile_txt_1900:
-	.asciz	".tuqtaq.z."
+	.asciz	"t.quat.q.z"
 	.byte	0x00
 _L_datafile_txt_190C:
-	.asciz	".tuqtaq.y."
+	.asciz	"t.quat.q.y"
 	.byte	0x00
 _L_datafile_txt_1918:
-	.asciz	".tuqtaq.x."
+	.asciz	"t.quat.q.x"
 	.byte	0x00
 _L_datafile_txt_1924:
-	.asciz	"rbt_arsnofmrq_au"
-	.asciz	"t"
+	.asciz	"br_transform_quat"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1938:
-	.asciz	"RBE_LUREZ_ZYR_"
+	.asciz	"BR_EULER_ZYZ_R"
 	.byte	0x00
 _L_datafile_txt_1948:
-	.asciz	"RBE_LUREX_ZYR_"
+	.asciz	"BR_EULER_XYZ_R"
 	.byte	0x00
 _L_datafile_txt_1958:
-	.asciz	"RBE_LUREZ_ZXR_"
+	.asciz	"BR_EULER_ZXZ_R"
 	.byte	0x00
 _L_datafile_txt_1968:
-	.asciz	"RBE_LUREY_ZXR_"
+	.asciz	"BR_EULER_YXZ_R"
 	.byte	0x00
 _L_datafile_txt_1978:
-	.asciz	"RBE_LUREY_YXR_"
+	.asciz	"BR_EULER_YXY_R"
 	.byte	0x00
 _L_datafile_txt_1988:
-	.asciz	"RBE_LUREZ_YXR_"
+	.asciz	"BR_EULER_ZXY_R"
 	.byte	0x00
 _L_datafile_txt_1998:
-	.asciz	"RBE_LUREY_YZR_"
+	.asciz	"BR_EULER_YZY_R"
 	.byte	0x00
 _L_datafile_txt_19A8:
-	.asciz	"RBE_LUREX_YZR_"
+	.asciz	"BR_EULER_XZY_R"
 	.byte	0x00
 _L_datafile_txt_19B8:
-	.asciz	"RBE_LUREX_XZR_"
+	.asciz	"BR_EULER_XZX_R"
 	.byte	0x00
 _L_datafile_txt_19C8:
-	.asciz	"RBE_LUREY_XZR_"
+	.asciz	"BR_EULER_YZX_R"
 	.byte	0x00
 _L_datafile_txt_19D8:
-	.asciz	"RBE_LUREX_XYR_"
+	.asciz	"BR_EULER_XYX_R"
 	.byte	0x00
 _L_datafile_txt_19E8:
-	.asciz	"RBE_LUREZ_XYR_"
+	.asciz	"BR_EULER_ZYX_R"
 	.byte	0x00
 _L_datafile_txt_19F8:
-	.asciz	"RBE_LUREZ_ZYS_"
+	.asciz	"BR_EULER_ZYZ_S"
 	.byte	0x00
 _L_datafile_txt_1A08:
-	.asciz	"RBE_LUREZ_XYS_"
+	.asciz	"BR_EULER_ZYX_S"
 	.byte	0x00
 _L_datafile_txt_1A18:
-	.asciz	"RBE_LUREZ_ZXS_"
+	.asciz	"BR_EULER_ZXZ_S"
 	.byte	0x00
 _L_datafile_txt_1A28:
-	.asciz	"RBE_LUREZ_YXS_"
+	.asciz	"BR_EULER_ZXY_S"
 	.byte	0x00
 _L_datafile_txt_1A38:
-	.asciz	"RBE_LUREY_YXS_"
+	.asciz	"BR_EULER_YXY_S"
 	.byte	0x00
 _L_datafile_txt_1A48:
-	.asciz	"RBE_LUREY_ZXS_"
+	.asciz	"BR_EULER_YXZ_S"
 	.byte	0x00
 _L_datafile_txt_1A58:
-	.asciz	"RBE_LUREY_YZS_"
+	.asciz	"BR_EULER_YZY_S"
 	.byte	0x00
 _L_datafile_txt_1A68:
-	.asciz	"RBE_LUREY_XZS_"
+	.asciz	"BR_EULER_YZX_S"
 	.byte	0x00
 _L_datafile_txt_1A78:
-	.asciz	"RBE_LUREX_XZS_"
+	.asciz	"BR_EULER_XZX_S"
 	.byte	0x00
 _L_datafile_txt_1A88:
-	.asciz	"RBE_LUREX_YZS_"
+	.asciz	"BR_EULER_XZY_S"
 	.byte	0x00
 _L_datafile_txt_1A98:
-	.asciz	"RBE_LUREX_XYS_"
+	.asciz	"BR_EULER_XYX_S"
 	.byte	0x00
 _L_datafile_txt_1AA8:
-	.asciz	"RBE_LUREX_ZYS_"
+	.asciz	"BR_EULER_XYZ_S"
 	.byte	0x00
 _L_datafile_txt_1AB8:
-	.asciz	".tueel.r"
-	.asciz	"t"
+	.asciz	"t.euler.t"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1AC4:
-	.asciz	".tueel.r.e"
-	.byte	0x63
+	.asciz	"t.euler.e.c"
 _L_datafile_txt_1AD0:
-	.asciz	".tueel.r.e"
-	.byte	0x62
+	.asciz	"t.euler.e.b"
 _L_datafile_txt_1ADC:
-	.asciz	".tueel.r.e"
-	.byte	0x61
+	.asciz	"t.euler.e.a"
 _L_datafile_txt_1AE8:
-	.asciz	".tueel.r.eroed"
-	.byte	0x72
+	.asciz	"t.euler.e.order"
 _L_datafile_txt_1AF8:
-	.asciz	"rbt_arsnofmre_lure"
+	.asciz	"br_transform_euler"
 	.byte	0x00
 _L_datafile_txt_1B0C:
-	.asciz	".tolkou_.p"
-	.byte	0x74
+	.asciz	"t.look_up.t"
 _L_datafile_txt_1B18:
-	.asciz	".tolkou_.ppu"
+	.asciz	"t.look_up.up"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1B28:
-	.asciz	".tolkou_.polko"
+	.asciz	"t.look_up.look"
 	.byte	0x00
 _L_datafile_txt_1B38:
-	.asciz	"rbt_arsnofmrl_oo_kpu"
+	.asciz	"br_transform_look_up"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1B50:
-	.asciz	".trtnalsta.e"
-	.asciz	"t"
+	.asciz	"t.translate.t"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1B60:
 	mov.l	@r7,r2
@@ -6066,11 +6064,9 @@ _L_datafile_txt_1BE4:
 .L_pool_1C60:
 	.long	0x02066C1D
 _L_datafile_txt_1C64:
-	.asciz	"am"
-	.byte	0x78
+	.asciz	"max"
 _L_datafile_txt_1C68:
-	.asciz	"im"
-	.byte	0x6E
+	.asciz	"min"
 _L_datafile_txt_1C6C:
 	mov.l	@r7,r2
 	mov.l	@(8,r6),r15
@@ -6160,8 +6156,7 @@ FopRead_BOUNDS:
 .L_pool_1D14:
 	.long	0x02066C1D
 _L_datafile_txt_1D18:
-	.asciz	"qe"
-	.byte	0x6E
+	.asciz	"eqn"
 _L_datafile_txt_1D1C:
 	mov.l	@r7,r2
 	mov.l	@(0,r7),r15
@@ -6251,44 +6246,42 @@ _L_datafile_txt_1D74:
 .L_pool_1DC4:
 	.long	0x02066C1D
 _L_datafile_txt_1DC8:
-	.asciz	"RBL_GITHV_EI|WRBL_GITHS_OP"
-	.byte	0x54
+	.asciz	"BR_LIGHT_VIEW|BR_LIGHT_SPOT"
 _L_datafile_txt_1DE4:
-	.asciz	"RBL_GITHV_EI|WRBL_GITHD_RICE"
-	.asciz	"T"
+	.asciz	"BR_LIGHT_VIEW|BR_LIGHT_DIRECT"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1E04:
-	.asciz	"RBL_GITHV_EI|WRBL_GITHP_IOTN"
+	.asciz	"BR_LIGHT_VIEW|BR_LIGHT_POINT"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1E24:
-	.asciz	"RBL_GITHS_OP"
-	.asciz	"T"
+	.asciz	"BR_LIGHT_SPOT"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1E34:
-	.asciz	"RBL_GITHD_RICE"
-	.byte	0x54
+	.asciz	"BR_LIGHT_DIRECT"
 _L_datafile_txt_1E44:
-	.asciz	"RBL_GITHP_IOTN"
+	.asciz	"BR_LIGHT_POINT"
 	.byte	0x00
 _L_datafile_txt_1E54:
-	.asciz	"oceno_ture"
+	.asciz	"cone_outer"
 	.byte	0x00
 _L_datafile_txt_1E60:
-	.asciz	"oceni_nnre"
+	.asciz	"cone_inner"
 	.byte	0x00
 _L_datafile_txt_1E6C:
-	.asciz	"taetuntaoi_n"
-	.asciz	"q"
+	.asciz	"attenuation_q"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1E7C:
-	.asciz	"taetuntaoi_n"
-	.asciz	"l"
+	.asciz	"attenuation_l"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1E8C:
-	.asciz	"taetuntaoi_n"
-	.asciz	"c"
+	.asciz	"attenuation_c"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1E9C:
 	mov.l	@r7,r2
@@ -6379,27 +6372,27 @@ _L_datafile_txt_1EF4:
 .L_pool_1F44:
 	.long	0x02066C1D
 _L_datafile_txt_1F48:
-	.asciz	"RBC_MARE_AEPSREPTCVI"
-	.asciz	"E"
+	.asciz	"BR_CAMERA_PERSPECTIVE"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1F60:
-	.asciz	"RBC_MARE_AAPARLLLE"
+	.asciz	"BR_CAMERA_PARALLEL"
 	.byte	0x00
 _L_datafile_txt_1F74:
-	.asciz	"saeptc"
+	.asciz	"aspect"
 	.byte	0x00
 _L_datafile_txt_1F7C:
-	.asciz	"oy_n"
-	.asciz	"z"
+	.asciz	"yon_z"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1F84:
-	.asciz	"ihhtrez_"
+	.asciz	"hither_z"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1F90:
-	.asciz	"ifle_dfov_ei"
-	.asciz	"w"
+	.asciz	"field_of_view"
+	.byte	0x00
 	.byte	0x00
 _L_datafile_txt_1FA0:
 	mov.l	@r7,r2
@@ -9311,74 +9304,67 @@ DfTopType:
 .L_pool_02E8:
 	.long	0x0406E42B
 _L_dfops_txt_02EC:
-	.asciz	"evtcro"
-	.byte	0x34
+	.asciz	"vector4"
 _L_dfops_txt_02F4:
-	.asciz	"evtcro"
-	.byte	0x33
+	.asciz	"vector3"
 _L_dfops_txt_02FC:
-	.asciz	"evtcro"
-	.byte	0x32
+	.asciz	"vector2"
 _L_dfops_txt_0304:
-	.asciz	"ocolru"
+	.asciz	"colour"
 	.byte	0x00
 _L_dfops_txt_030C:
-	.asciz	"saic"
-	.asciz	"z"
+	.asciz	"asciz"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_0314:
-	.asciz	"tsurtc"
+	.asciz	"struct"
 	.byte	0x00
 _L_dfops_txt_031C:
-	.asciz	"nemu3_"
-	.byte	0x32
+	.asciz	"enum_32"
 _L_dfops_txt_0324:
-	.asciz	"nemu1_"
-	.byte	0x36
+	.asciz	"enum_16"
 _L_dfops_txt_032C:
-	.asciz	"nemu8_"
+	.asciz	"enum_8"
 	.byte	0x00
 _L_dfops_txt_0334:
-	.asciz	"fuartcoi"
-	.asciz	"n"
+	.asciz	"ufraction"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_0340:
-	.asciz	"rfcaitno"
+	.asciz	"fraction"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_034C:
-	.asciz	"cslara"
+	.asciz	"scalar"
 	.byte	0x00
 _L_dfops_txt_0354:
-	.asciz	"odbuel"
+	.asciz	"double"
 	.byte	0x00
 _L_dfops_txt_035C:
-	.asciz	"lfao"
-	.asciz	"t"
+	.asciz	"float"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_0364:
-	.asciz	"nalg"
-	.asciz	"e"
+	.asciz	"angle"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_036C:
-	.asciz	"ifex"
-	.asciz	"d"
+	.asciz	"fixed"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_0374:
-	.asciz	"iutn3_"
-	.byte	0x32
+	.asciz	"uint_32"
 _L_dfops_txt_037C:
-	.asciz	"ni_t23"
+	.asciz	"int_32"
 	.byte	0x00
 _L_dfops_txt_0384:
-	.asciz	"iutn1_"
-	.byte	0x36
+	.asciz	"uint_16"
 _L_dfops_txt_038C:
-	.asciz	"ni_t61"
+	.asciz	"int_16"
 	.byte	0x00
 _L_dfops_txt_0394:
-	.asciz	"iutn8_"
+	.asciz	"uint_8"
 	.byte	0x00
 _L_dfops_txt_039C:
 	exts.b	r6,r9
@@ -12300,226 +12286,210 @@ DfStructReadArray:
 .L_pool_197C:
 	.long	0x050618E6
 _L_dfops_txt_1980:
-	.asciz	"ASUTNRM_DOLE"
+	.asciz	"SATURN_MODEL"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1990:
-	.asciz	"ASUTNRF_CASE"
+	.asciz	"SATURN_FACES"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_19A0:
-	.asciz	"LPNA"
-	.asciz	"E"
+	.asciz	"PLANE"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_19A8:
-	.asciz	"CAOT_RLCPIP_ALEN"
+	.asciz	"ACTOR_CLIP_PLANE"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_19BC:
-	.asciz	"OMED"
-	.asciz	"L"
+	.asciz	"MODEL"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_19C4:
-	.asciz	"AFEC"
-	.asciz	"S"
+	.asciz	"FACES"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_19CC:
-	.asciz	"ACEMAR"
+	.asciz	"CAMERA"
 	.byte	0x00
 _L_dfops_txt_19D4:
-	.asciz	"ILHG"
-	.asciz	"T"
+	.asciz	"LIGHT"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_19DC:
-	.asciz	"OBNUSD"
+	.asciz	"BOUNDS"
 	.byte	0x00
 _L_dfops_txt_19E4:
-	.asciz	"RTNAFSRO_MDINEITYT"
+	.asciz	"TRANSFORM_IDENTITY"
 	.byte	0x00
 _L_dfops_txt_19F8:
-	.asciz	"RTNAFSRO_MRTNALSTAOI"
-	.asciz	"N"
+	.asciz	"TRANSFORM_TRANSLATION"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1A10:
-	.asciz	"RTNAFSRO_MOLKOU_"
-	.asciz	"P"
+	.asciz	"TRANSFORM_LOOK_UP"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1A24:
-	.asciz	"RTNAFSRO_MUEEL"
-	.byte	0x52
+	.asciz	"TRANSFORM_EULER"
 _L_dfops_txt_1A34:
-	.asciz	"RTNAFSRO_MUQTA"
+	.asciz	"TRANSFORM_QUAT"
 	.byte	0x00
 _L_dfops_txt_1A44:
-	.asciz	"RTNAFSRO_MAMRTXI43L_"
-	.asciz	"P"
+	.asciz	"TRANSFORM_MATRIX34_LP"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1A5C:
-	.asciz	"RTNAFSRO_MAMRTXI43"
+	.asciz	"TRANSFORM_MATRIX34"
 	.byte	0x00
 _L_dfops_txt_1A70:
-	.asciz	"CAOT_RDA_DHCLI"
-	.byte	0x44
+	.asciz	"ACTOR_ADD_CHILD"
 _L_dfops_txt_1A80:
-	.asciz	"CAOT_ROBNUSD"
+	.asciz	"ACTOR_BOUNDS"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1A90:
-	.asciz	"CAOT_RACEMAR"
+	.asciz	"ACTOR_CAMERA"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1AA0:
-	.asciz	"CAOT_RILHG"
-	.byte	0x54
+	.asciz	"ACTOR_LIGHT"
 _L_dfops_txt_1AAC:
-	.asciz	"CAOT_RAMETIRLA"
+	.asciz	"ACTOR_MATERIAL"
 	.byte	0x00
 _L_dfops_txt_1ABC:
-	.asciz	"CAOT_RRTNAFSRO"
-	.byte	0x4D
+	.asciz	"ACTOR_TRANSFORM"
 _L_dfops_txt_1ACC:
-	.asciz	"CAOT_ROMED"
-	.byte	0x4C
+	.asciz	"ACTOR_MODEL"
 _L_dfops_txt_1AD8:
-	.asciz	"CAOT"
-	.asciz	"R"
+	.asciz	"ACTOR"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1AE0:
-	.asciz	"DA_DAM"
-	.byte	0x50
+	.asciz	"ADD_MAP"
 _L_dfops_txt_1AE8:
-	.asciz	"IPEXSL"
+	.asciz	"PIXELS"
 	.byte	0x00
 _L_dfops_txt_1AF0:
-	.asciz	"CSERNEODROR_FE"
+	.asciz	"SCREENDOOR_REF"
 	.byte	0x00
 _L_dfops_txt_1B00:
-	.asciz	"NIED_XHSDA_EER"
-	.byte	0x46
+	.asciz	"INDEX_SHADE_REF"
 _L_dfops_txt_1B10:
-	.asciz	"NIED_XLBNE_DER"
-	.byte	0x46
+	.asciz	"INDEX_BLEND_REF"
 _L_dfops_txt_1B20:
-	.asciz	"POCATI_YAM_PER"
-	.byte	0x46
+	.asciz	"OPACITY_MAP_REF"
 _L_dfops_txt_1B30:
-	.asciz	"OCOLRUM_PAR_FE"
+	.asciz	"COLOUR_MAP_REF"
 	.byte	0x00
 _L_dfops_txt_1B40:
-	.asciz	"LO_DOMED_L"
-	.byte	0x31
+	.asciz	"OLD_MODEL_1"
 _L_dfops_txt_1B4C:
-	.asciz	"AFECM_TAREAI"
-	.asciz	"L"
+	.asciz	"FACE_MATERIAL"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1B5C:
-	.asciz	"LO_DAFEC_S"
-	.byte	0x31
+	.asciz	"OLD_FACES_1"
 _L_dfops_txt_1B68:
-	.asciz	"EVTRXEU_"
-	.asciz	"V"
+	.asciz	"VERTEX_UV"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1B74:
-	.asciz	"EVTRCISE"
+	.asciz	"VERTICES"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1B80:
-	.asciz	"AMETIRLAI_DNXE"
+	.asciz	"MATERIAL_INDEX"
 	.byte	0x00
 _L_dfops_txt_1B90:
-	.asciz	"IPOV"
-	.asciz	"T"
+	.asciz	"PIVOT"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1B98:
-	.asciz	"LO_DACEMAR"
+	.asciz	"OLD_CAMERA"
 	.byte	0x00
 _L_dfops_txt_1BA4:
-	.asciz	"LO_DILHG"
-	.asciz	"T"
+	.asciz	"OLD_LIGHT"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1BB0:
-	.asciz	"IFELI_FN"
-	.asciz	"O"
+	.asciz	"FILE_INFO"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1BBC:
-	.asciz	"NAMIR_TA"
-	.asciz	"E"
+	.asciz	"ANIM_RATE"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1BC8:
-	.asciz	"NAMIT_ARSNOFMR"
+	.asciz	"ANIM_TRANSFORM"
 	.byte	0x00
 _L_dfops_txt_1BD8:
-	.asciz	"NAMI"
+	.asciz	"ANIM"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1BE0:
-	.asciz	"DA_DOMED"
-	.asciz	"L"
+	.asciz	"ADD_MODEL"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1BEC:
-	.asciz	"LO_DOMED"
-	.asciz	"L"
+	.asciz	"OLD_MODEL"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1BF8:
-	.asciz	"LO_DAFEC"
-	.asciz	"S"
+	.asciz	"OLD_FACES"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1C04:
-	.asciz	"LO_DEVTRCISEU_"
-	.byte	0x56
+	.asciz	"OLD_VERTICES_UV"
 _L_dfops_txt_1C14:
-	.asciz	"LO_DEVTRCISE"
+	.asciz	"OLD_VERTICES"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1C24:
-	.asciz	"LO_DAMETIRLAI_DNXE"
+	.asciz	"OLD_MATERIAL_INDEX"
 	.byte	0x00
 _L_dfops_txt_1C38:
-	.asciz	"LO_DDA_DHCLI"
-	.asciz	"D"
+	.asciz	"OLD_ADD_CHILD"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1C48:
-	.asciz	"LO_DDA_DISLBNI"
-	.byte	0x47
+	.asciz	"OLD_ADD_SIBLING"
 _L_dfops_txt_1C58:
-	.asciz	"LO_DCAOT"
-	.asciz	"R"
+	.asciz	"OLD_ACTOR"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1C64:
-	.asciz	"DA_DAMETIRLA"
+	.asciz	"ADD_MATERIAL"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1C74:
-	.asciz	"AMETIRLA"
+	.asciz	"MATERIAL"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1C80:
-	.asciz	"IPEXMLPA"
+	.asciz	"PIXELMAP"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_1C8C:
-	.asciz	"LR_EMIGA_ELPNA"
-	.byte	0x45
+	.asciz	"RLE_IMAGE_PLANE"
 _L_dfops_txt_1C9C:
-	.asciz	"MIGA_ELPNA"
-	.byte	0x45
+	.asciz	"IMAGE_PLANE"
 _L_dfops_txt_1CA8:
-	.asciz	"NE"
-	.asciz	"D%*1-s6% \nd"
+	.asciz	"END"
+	.asciz	"*%-16s %d\n"
 	.byte	0x00
-	.asciz	"0*%x80 xd%"
-	.byte	0x0A
+	.asciz	"*0x%08x %d\n"
 _L_dfops_txt_1CC4:
 	mov.l	r14,@-r15
 	sts.l	pr,@-r15
@@ -14126,16 +14096,15 @@ _L_dfops_txt_2868:
 .L_pool_288C:
 	.long	0x02069067
 _L_dfops_txt_2890:
-	.asciz	"eRdaB nira"
-	.byte	0x79
+	.asciz	"Read Binary"
 _L_dfops_txt_289C:
-	.asciz	"rWti eiBanyr"
+	.asciz	"Write Binary"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_28AC:
-	.asciz	"eRdaT xe"
-	.asciz	"t"
+	.asciz	"Read Text"
+	.byte	0x00
 	.byte	0x00
 _L_dfops_txt_28B8:
 	mov.l	@(8,r7),r7
@@ -22857,7 +22826,7 @@ _L_angles_txt_041C:
 	nop
 	.short	0x0000	! raw: .word 0x0000
 _L_angles_txt_0428:
-	.asciz	"uNllD aiHgnaldre"
+	.asciz	"Null DiagHandler"
 
 
 ! ==========================================================
@@ -24595,8 +24564,7 @@ BrFixedPow:
 .L_pool_0108:
 	.long	0x0306285F
 _L_fxdmath_txt_010C:
-	.asciz	"edaflu"
-	.byte	0x74
+	.asciz	"default"
 
 	.section .data
 	.align 2
@@ -38552,17 +38520,16 @@ BrMatrix4ToQuat:
 .L_pool_0794:
 	.long	0x020684B0
 _L_quat_txt_0798:
-	.asciz	"dineftiire"
+	.asciz	"identfiier"
 	.byte	0x00
 _L_quat_txt_07A4:
-	.asciz	"tsirgn"
+	.asciz	"string"
 	.byte	0x00
 _L_quat_txt_07AC:
-	.asciz	"cslara"
+	.asciz	"scalar"
 	.byte	0x00
 _L_quat_txt_07B4:
-	.asciz	"ne dfof li"
-	.byte	0x65
+	.asciz	"end of file"
 
 
 ! ==========================================================
@@ -43538,6 +43505,51 @@ BrPixelmapRectangleCopy:
 	.global	_L_dfops_txt_289C
 	.global	_L_dfops_txt_28AC
 	.global	_L_dfops_txt_28B8
+	.global	_L_pmmem_dat_0034
+	.global	_L_pmmem_dat_007C
+	.global	_L_pmmem_dat_0084
+	.global	_L_pmmem_dat_00B4
+	.global	_L_pmmem_dat_00F4
+	.global	_L_pmmem_dat_0124
+	.global	_L_pmmem_dat_0184
+	.global	_L_pmmem_dat_0204
+	.global	_L_pmmem_dat_0264
+	.global	_L_pmmem_dat_02C4
+	.global	_L_pmmem_dat_02F4
+	.global	_L_pmmem_dat_0314
+	.global	_L_pmmem_dat_0354
+	.global	_L_pmmem_dat_0464
+	.global	_L_pmmem_dat_04FC
+	.global	_L_pmmem_dat_0504
+	.global	_L_pmmem_dat_0584
+	.global	_L_pmmem_dat_05C4
+	.global	_L_pmmem_dat_05CC
+	.global	_L_pmmem_dat_060C
+	.global	_L_pmmem_dat_0614
+	.global	_L_pmmem_dat_0654
+	.global	_L_pmmem_dat_0694
+	.global	_L_pmmem_dat_06A4
+	.global	_L_pmmem_dat_06F4
+	.global	_L_pmmem_dat_0704
+	.global	_L_pmmem_dat_07C4
+	.global	_L_pmmem_dat_07CC
+	.global	_L_pmmem_dat_081C
+	.global	_L_pmmem_dat_082C
+	.global	_L_pmmem_dat_085C
+	.global	_L_pmmem_dat_086C
+	.global	_L_pmmem_dat_087C
+	.global	_L_pmmem_dat_08C4
+	.global	_L_pmmem_dat_08F4
+	.global	_L_pmmem_dat_0914
+	.global	_L_pmmem_dat_0944
+	.global	_L_pmmem_dat_094C
+	.global	_L_pmmem_dat_09DC
+	.global	_L_pmmem_dat_09EC
+	.global	_L_pmmem_dat_09F4
+	.global	_L_pmmem_dat_0A64
+	.global	_L_pmmem_dat_0B20
+	.global	_L_pmmem_dat_0C24
+	.global	_L_pmmem_dat_0C74
 
 	.section .text
 	.align 1
@@ -48311,8 +48323,8 @@ BrPixelmapTextHeight:
 .L_pool_0308:
 	.long	0x0406CC2E
 _L_pmtext_txt_030C:
-	.asciz	"edaflu_tomed"
-	.asciz	"l"
+	.asciz	"default_model"
+	.byte	0x00
 	.byte	0x00
 
 
@@ -48390,179 +48402,163 @@ _L_pmtext_txt_030C:
 	.section .text
 	.align 1
 _L_scrptmat_txt_0000:
-	.asciz	"gb_r55"
-	.byte	0x35
+	.asciz	"bgr_555"
 _L_scrptmat_txt_0008:
-	.asciz	"abkn8_"
+	.asciz	"bank_8"
 	.byte	0x00
 _L_scrptmat_txt_0010:
-	.asciz	"abkn7_"
+	.asciz	"bank_7"
 	.byte	0x00
 _L_scrptmat_txt_0018:
-	.asciz	"abkn6_"
+	.asciz	"bank_6"
 	.byte	0x00
 _L_scrptmat_txt_0020:
-	.asciz	"lctu4_"
+	.asciz	"clut_4"
 	.byte	0x00
 _L_scrptmat_txt_0028:
-	.asciz	"abkn4_"
+	.asciz	"bank_4"
 	.byte	0x00
 _L_scrptmat_txt_0030:
-	.asciz	"ne_docedd_sibael"
+	.asciz	"end_code_disable"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_0044:
-	.asciz	"ettxru"
-	.byte	0x65
+	.asciz	"texture"
 _L_scrptmat_txt_004C:
-	.asciz	"surec_il_puo"
-	.asciz	"t"
+	.asciz	"user_clip_out"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_005C:
-	.asciz	"surec_il_pni"
+	.asciz	"user_clip_in"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_006C:
-	.asciz	"ahflt_arsnapercn"
-	.asciz	"y"
+	.asciz	"half_transparency"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_0080:
-	.asciz	"ahfll_muninaec"
+	.asciz	"half_luminance"
 	.byte	0x00
 _L_scrptmat_txt_0090:
-	.asciz	"ts_pidaslb"
-	.byte	0x65
+	.asciz	"stp_disable"
 _L_scrptmat_txt_009C:
-	.asciz	"emhs"
+	.asciz	"mesh"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_00A4:
-	.asciz	"hsdawo"
+	.asciz	"shadow"
 	.byte	0x00
 _L_scrptmat_txt_00AC:
-	.asciz	"ofcr_e_z"
-	.asciz	"0"
+	.asciz	"force_z_0"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_00B8:
-	.asciz	"wt_oised"
-	.asciz	"d"
+	.asciz	"two_sided"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_00C4:
-	.asciz	"laawsyv_sibiel"
+	.asciz	"always_visible"
 	.byte	0x00
 _L_scrptmat_txt_00D4:
-	.asciz	"edac"
-	.asciz	"l"
+	.asciz	"decal"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_00DC:
-	.asciz	"epsreptcvi"
-	.byte	0x65
+	.asciz	"perspective"
 _L_scrptmat_txt_00E8:
-	.asciz	"neivormnne_t"
-	.asciz	"l"
+	.asciz	"environment_l"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_00F8:
-	.asciz	"neivormnne_tolac"
-	.asciz	"l"
+	.asciz	"environment_local"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_010C:
-	.asciz	"neivormnne_t"
-	.asciz	"i"
+	.asciz	"environment_i"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_011C:
-	.asciz	"neivormnne"
-	.byte	0x74
+	.asciz	"environment"
 _L_scrptmat_txt_0128:
-	.asciz	"ogruua"
-	.byte	0x64
+	.asciz	"gouraud"
 _L_scrptmat_txt_0130:
-	.asciz	"msooht"
+	.asciz	"smooth"
 	.byte	0x00
 _L_scrptmat_txt_0138:
-	.asciz	"rpleti"
+	.asciz	"prelit"
 	.byte	0x00
 _L_scrptmat_txt_0140:
-	.asciz	"ilhg"
-	.asciz	"t"
+	.asciz	"light"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_0148:
-	.asciz	"nied_xlbne"
-	.byte	0x64
+	.asciz	"index_blend"
 _L_scrptmat_txt_0154:
-	.asciz	"nied_xhsda"
-	.byte	0x65
+	.asciz	"index_shade"
 _L_scrptmat_txt_0160:
-	.asciz	"cserned_oo"
-	.byte	0x72
+	.asciz	"screen_door"
 _L_scrptmat_txt_016C:
-	.asciz	"ocolrub_na"
-	.byte	0x6B
+	.asciz	"colour_bank"
 _L_scrptmat_txt_0178:
-	.asciz	"lctuo_ffes"
-	.byte	0x74
+	.asciz	"clut_offset"
 _L_scrptmat_txt_0184:
-	.asciz	"ocolrum_do"
-	.byte	0x65
+	.asciz	"colour_mode"
 _L_scrptmat_txt_0190:
-	.asciz	"ettxru_efosfte"
+	.asciz	"texture_offset"
 	.byte	0x00
 _L_scrptmat_txt_01A0:
-	.asciz	"ocolrum_pa"
+	.asciz	"colour_map"
 	.byte	0x00
 _L_scrptmat_txt_01AC:
-	.asciz	"nied_xargn"
-	.byte	0x65
+	.asciz	"index_range"
 _L_scrptmat_txt_01B8:
-	.asciz	"nied_xabes"
+	.asciz	"index_base"
 	.byte	0x00
 _L_scrptmat_txt_01C4:
-	.asciz	"am_prtnafsro"
-	.asciz	"m"
+	.asciz	"map_transform"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_01D4:
-	.asciz	"opew"
-	.asciz	"r"
+	.asciz	"power"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_01DC:
-	.asciz	"sk"
+	.asciz	"ks"
 	.byte	0x00
 _L_scrptmat_txt_01E0:
-	.asciz	"pscelura"
+	.asciz	"specular"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_01EC:
-	.asciz	"dk"
+	.asciz	"kd"
 	.byte	0x00
 _L_scrptmat_txt_01F0:
-	.asciz	"idffsu"
-	.byte	0x65
+	.asciz	"diffuse"
 _L_scrptmat_txt_01F8:
-	.asciz	"ak"
+	.asciz	"ka"
 	.byte	0x00
 _L_scrptmat_txt_01FC:
-	.asciz	"maibne"
-	.byte	0x74
+	.asciz	"ambient"
 _L_scrptmat_txt_0204:
-	.asciz	"pocati"
-	.byte	0x79
+	.asciz	"opacity"
 _L_scrptmat_txt_020C:
-	.asciz	"ocolru"
+	.asciz	"colour"
 	.byte	0x00
 _L_scrptmat_txt_0214:
-	.asciz	"lfga"
-	.asciz	"s"
+	.asciz	"flags"
+	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_021C:
-	.asciz	"anem"
+	.asciz	"name"
 	.byte	0x00
 	.byte	0x00
 	.byte	0x00
 _L_scrptmat_txt_0224:
-	.asciz	"dineitifre"
+	.asciz	"identifier"
 	.byte	0x00
 _L_scrptmat_txt_0230:
 	mov.w	@r6,r13
