@@ -40573,6 +40573,7 @@ _MemCopyBits_A:
 	mov.l	@r15+,r9
 	rts
 	mov.l	@r15+,r8
+_L_memloops_txt_0070:
 	and	r10,r11
 .L_txt_0072:
 	mov.b	@r6,r8
@@ -40593,6 +40594,7 @@ _MemCopyBits_A:
 	add	r7,r6
 	rts
 	nop
+_L_memloops_txt_0092:
 	and	r10,r11
 .L_txt_0094:
 	mov.b	@r6,r8
@@ -40613,6 +40615,7 @@ _MemCopyBits_A:
 	add	r7,r6
 	rts
 	nop
+_L_memloops_txt_00B4:
 	and	r10,r11
 .L_txt_00B6:
 	mov.b	@r6,r8
@@ -40636,6 +40639,7 @@ _MemCopyBits_A:
 	add	r7,r6
 	rts
 	nop
+_L_memloops_txt_00DC:
 	and	r10,r11
 .L_txt_00DE:
 	mov.b	@r6,r8
@@ -40656,7 +40660,7 @@ _MemCopyBits_A:
 	add	r7,r6
 	rts
 	nop
-.L_txt_00FE:
+_L_memloops_txt_00FE:
 	mov.b	@r6,r8
 	and	r10,r8
 	add	#8,r4
@@ -40686,11 +40690,11 @@ _MemCopyBits_A:
 	sub	r13,r6
 	add	r7,r6
 	dt	r9
-	bf.s	.L_txt_00FE
+	bf.s	_L_memloops_txt_00FE
 	mov	r13,r12
 	rts
 	nop
-.L_txt_0138:
+_L_memloops_txt_0138:
 	mov.b	@r6,r8
 	and	r10,r8
 	add	#16,r4
@@ -40720,11 +40724,11 @@ _MemCopyBits_A:
 	sub	r13,r6
 	add	r7,r6
 	dt	r9
-	bf.s	.L_txt_0138
+	bf.s	_L_memloops_txt_0138
 	mov	r13,r12
 	rts
 	nop
-.L_txt_0172:
+_L_memloops_txt_0172:
 	mov.b	@r6,r8
 	and	r10,r8
 	add	#24,r4
@@ -40757,11 +40761,11 @@ _MemCopyBits_A:
 	sub	r13,r6
 	add	r7,r6
 	dt	r9
-	bf.s	.L_txt_0172
+	bf.s	_L_memloops_txt_0172
 	mov	r13,r12
 	rts
 	nop
-.L_txt_01B2:
+_L_memloops_txt_01B2:
 	mov.b	@r6,r8
 	and	r10,r8
 	add	#32,r4
@@ -40791,39 +40795,31 @@ _MemCopyBits_A:
 	sub	r13,r6
 	add	r7,r6
 	dt	r9
-	bf.s	.L_txt_01B2
+	bf.s	_L_memloops_txt_01B2
 	mov	r13,r12
 	rts
 	nop
 _L_memloops_txt_01EC:
-	stc	sr,r6
-	.short	0xA380	! raw: bra	000008f2	(slot stc	sr,r6)
-	stc	sr,r6
-	.short	0xA3A2	! raw: bra	0000093a	(slot stc	sr,r6)
-	stc	sr,r6
-	.short	0xA3C4	! raw: bra	00000982	(slot stc	sr,r6)
-	stc	sr,r6
-	.short	0xA3EC	! raw: bra	000009d6	(slot stc	sr,r6)
-	stc	sr,r6
-	.short	0xA40E	! raw: bra	00000a1e	(slot stc	sr,r6)
-	stc	sr,r6
-	.short	0xA448	! raw: bra	00000a96	(slot stc	sr,r6)
-	stc	sr,r6
-	.short	0xA482	! raw: bra	00000b0e	(slot stc	sr,r6)
-	stc	sr,r6
-	.short	0xA4C2	! raw: bra	00000b92	(slot .word 0xff7f)
+	.long	_L_memloops_txt_0070
+	.long	_L_memloops_txt_0092
+	.long	_L_memloops_txt_00B4
+	.long	_L_memloops_txt_00DC
+	.long	_L_memloops_txt_00FE
+	.long	_L_memloops_txt_0138
+	.long	_L_memloops_txt_0172
+	.long	_L_memloops_txt_01B2
 _L_memloops_txt_020C:
-	.short	0xFF7F	! raw: (slot .word 0xff7f)
-	addv	r1,r15
-	mul.l	r0,r15
-	.short	0x0301	! raw: .word 0x0301
+	.short	0xFF7F
+	.short	0x3F1F
+	.short	0x0F07
+	.short	0x0301
 _L_memloops_txt_0214:
-	.short	0x0080	! raw: .word 0x0080
-	mov.b	r0,@(224,gbr)
-	.short	0xF0F8	! raw: fmov.s	@r15,fr0
-	.short	0xFCFE	! raw: fmac	fr0,fr15,fr12
-	.short	0xFF00	! raw: fadd	fr0,fr15
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0080
+	.short	0xC0E0
+	.short	0xF0F8
+	.short	0xFCFE
+	.short	0xFF00
+	.short	0x0000
 _MemRectFill_A:
 	mov.l	r8,@-r15
 	mov.l	r9,@-r15
@@ -40851,16 +40847,11 @@ _MemRectFill_A:
 	rts
 	mov.l	@r15+,r8
 _L_memloops_txt_0250:
-	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
-	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
-	stc	sr,r6
-	.short	0xA58E	! raw: bra	00000d76	(slot stc	sr,r6)
-	stc	sr,r6
-	.short	0xA59C	! raw: bra	00000d96	(slot stc	sr,r6)
-	stc	sr,r6
-	.short	0xA5B2	! raw: bra	00000dc6	(slot stc	sr,r6)
-	stc	sr,r6
-	.short	0xA5C8	! raw: bra	00000df6	(slot mov	r7,r3)
+	.long	0x00000000
+	.long	_L_memloops_txt_027E
+	.long	_L_memloops_txt_028C
+	.long	_L_memloops_txt_02A2
+	.long	_L_memloops_txt_02B8
 _MemFill_A:
 	mov	r7,r3
 	mov	r6,r0
@@ -40876,19 +40867,19 @@ _MemFill_A:
 	nop
 .L_txt_027C:
 	mov	r5,r0
-.L_txt_027E:
+_L_memloops_txt_027E:
 	mov.b	r3,@r4
 	dt	r0
-	bf.s	.L_txt_027E
+	bf.s	_L_memloops_txt_027E
 	add	#1,r4
 	rts
 	nop
 .L_txt_028A:
 	mov	r5,r0
-.L_txt_028C:
+_L_memloops_txt_028C:
 	mov.w	r3,@r4
 	dt	r0
-	bf.s	.L_txt_028C
+	bf.s	_L_memloops_txt_028C
 	add	#2,r4
 	rts
 	nop
@@ -40898,23 +40889,23 @@ _MemFill_A:
 	mov	r3,r1
 	shlr16	r1
 	mov	r5,r0
-.L_txt_02A2:
+_L_memloops_txt_02A2:
 	mov.b	r1,@r4
 	add	#1,r4
 	mov.b	r2,@r4
 	add	#1,r4
 	mov.b	r3,@r4
 	dt	r0
-	bf.s	.L_txt_02A2
+	bf.s	_L_memloops_txt_02A2
 	add	#1,r4
 	rts
 	nop
 .L_txt_02B6:
 	mov	r5,r0
-.L_txt_02B8:
+_L_memloops_txt_02B8:
 	mov.l	r3,@r4
 	dt	r0
-	bf.s	.L_txt_02B8
+	bf.s	_L_memloops_txt_02B8
 	add	#4,r4
 	rts
 	nop
@@ -41935,10 +41926,8 @@ _FontProp4x6:
 	.long	_L_pmfont_txt_0270
 	.long	_L_pmfont_txt_0000
 _L_pmfont_txt_0588:
-	.short	0x0000
-	.short	0x0000
-	.short	0x0000
-	.short	0x0000
+	.long	0x00000000
+	.long	0x00000000
 	.short	0x0080
 	.short	0x8080
 	.short	0x8080
@@ -42708,10 +42697,8 @@ _L_pmfont_txt_0B3C:
 	.short	0x0202
 	.short	0x0405
 	.short	0x0405
-	.short	0x0605
-	.short	0x0506
-	.short	0x0605
-	.short	0x0506
+	.long	0x06050506
+	.long	0x06050506
 	.short	0x0601
 	.short	0x0505
 	.short	0x0507
