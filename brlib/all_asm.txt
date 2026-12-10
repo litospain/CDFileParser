@@ -5068,186 +5068,98 @@ _L_datafile_txt_0F64:
 _L_datafile_txt_0FA8:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F42
-	.short	0x4752
-	.short	0x5F38
-	.short	0x3838
-	.short	0x0000
+	.asciz	"MT_BGR_888"
+	.byte	0x00
 _L_datafile_txt_0FB8:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F42
-	.short	0x4752
-	.short	0x5F35
-	.short	0x3535
-	.short	0x0000
+	.asciz	"MT_BGR_555"
+	.byte	0x00
 _L_datafile_txt_0FC8:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F4E
-	.short	0x4F52
-	.short	0x4D41
-	.short	0x4C5F
-	.short	0x5859
-	.short	0x5A00
-	.short	0x0000
+	.asciz	"MT_NORMAL_XYZ"
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_0FDC:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F4E
-	.short	0x4F52
-	.short	0x4D41
-	.short	0x4C5F
-	.short	0x494E
-	.short	0x4445
-	.short	0x585F
-	.short	0x3800
-	.short	0x0000
+	.asciz	"MT_NORMAL_INDEX_8"
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_0FF4:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F49
-	.short	0x4E44
-	.short	0x4558
-	.short	0x415F
-	.short	0x3838
-	.short	0x0000
-	.short	0x0000
+	.asciz	"MT_INDEXA_88"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_datafile_txt_1008:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F41
-	.short	0x4C50
-	.short	0x4841
-	.short	0x5F38
-	.short	0x0000
+	.asciz	"MT_ALPHA_8"
+	.byte	0x00
 _L_datafile_txt_1018:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F44
-	.short	0x4550
-	.short	0x5448
-	.short	0x5F33
-	.short	0x3200
+	.asciz	"MT_DEPTH_32"
 _L_datafile_txt_1028:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F44
-	.short	0x4550
-	.short	0x5448
-	.short	0x5F31
-	.short	0x3600
+	.asciz	"MT_DEPTH_16"
 _L_datafile_txt_1038:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F59
-	.short	0x5556
-	.short	0x5F38
-	.short	0x3838
-	.short	0x0000
+	.asciz	"MT_YUV_888"
+	.byte	0x00
 _L_datafile_txt_1048:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F59
-	.short	0x5559
-	.short	0x565F
-	.short	0x3838
-	.short	0x3838
-	.short	0x0000
-	.short	0x0000
+	.asciz	"MT_YUYV_8888"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_datafile_txt_105C:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F52
-	.short	0x4742
-	.short	0x415F
-	.short	0x3838
-	.short	0x3838
-	.short	0x0000
-	.short	0x0000
+	.asciz	"MT_RGBA_8888"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_datafile_txt_1070:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F52
-	.short	0x4742
-	.short	0x585F
-	.short	0x3838
-	.short	0x3800
+	.asciz	"MT_RGBX_888"
 _L_datafile_txt_1080:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F52
-	.short	0x4742
-	.short	0x5F38
-	.short	0x3838
-	.short	0x0000
+	.asciz	"MT_RGB_888"
+	.byte	0x00
 _L_datafile_txt_1090:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F52
-	.short	0x4742
-	.short	0x5F35
-	.short	0x3635
-	.short	0x0000
+	.asciz	"MT_RGB_565"
+	.byte	0x00
 _L_datafile_txt_10A0:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F52
-	.short	0x4742
-	.short	0x5F35
-	.short	0x3535
-	.short	0x0000
+	.asciz	"MT_RGB_555"
+	.byte	0x00
 _L_datafile_txt_10B0:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F49
-	.short	0x4E44
-	.short	0x4558
-	.short	0x5F38
-	.short	0x0000
+	.asciz	"MT_INDEX_8"
+	.byte	0x00
 _L_datafile_txt_10C0:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F49
-	.short	0x4E44
-	.short	0x4558
-	.short	0x5F34
-	.short	0x0000
+	.asciz	"MT_INDEX_4"
+	.byte	0x00
 _L_datafile_txt_10D0:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F49
-	.short	0x4E44
-	.short	0x4558
-	.short	0x5F32
-	.short	0x0000
+	.asciz	"MT_INDEX_2"
+	.byte	0x00
 _L_datafile_txt_10E0:
 	sts.l	fpul,@-r2
 	mov.l	@(0,r5),r15
-	.short	0x4D54
-	.short	0x5F49
-	.short	0x4E44
-	.short	0x4558
-	.short	0x5F31
-	.short	0x0000
+	.asciz	"MT_INDEX_1"
+	.byte	0x00
 _L_datafile_txt_10F0:
 	mov.l	@r7,r15
 	not	r6,r9
@@ -5569,36 +5481,15 @@ _L_datafile_txt_1320:
 _L_datafile_txt_1350:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F43
-	.short	0x4C49
-	.short	0x505F
-	.short	0x504C
-	.short	0x414E
-	.short	0x4500
+	.asciz	"CTOR_CLIP_PLANE"
 _L_datafile_txt_1364:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F42
-	.short	0x4F55
-	.short	0x4E44
-	.short	0x535F
-	.short	0x434F
-	.short	0x5252
-	.short	0x4543
-	.short	0x5400
+	.asciz	"CTOR_BOUNDS_CORRECT"
 _L_datafile_txt_137C:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F42
-	.short	0x4F55
-	.short	0x4E44
-	.short	0x5300
+	.asciz	"CTOR_BOUNDS"
 _L_datafile_txt_138C:
 	mov.l	@(8,r4),r15
 	mov.l	@(60,r5),r2
@@ -5613,39 +5504,22 @@ _L_datafile_txt_138C:
 _L_datafile_txt_13A0:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F43
-	.short	0x414D
-	.short	0x4552
-	.short	0x4100
+	.asciz	"CTOR_CAMERA"
 _L_datafile_txt_13B0:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F4C
-	.short	0x4947
-	.short	0x4854
-	.short	0x0000
+	.asciz	"CTOR_LIGHT"
+	.byte	0x00
 _L_datafile_txt_13C0:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F4D
-	.short	0x4F44
-	.short	0x454C
-	.short	0x0000
+	.asciz	"CTOR_MODEL"
+	.byte	0x00
 _L_datafile_txt_13D0:
 	sts.l	fpul,@-r2
 	mov.l	@(4,r4),r15
-	.short	0x4354
-	.short	0x4F52
-	.short	0x5F4E
-	.short	0x4F4E
-	.short	0x4500
-	.short	0x0000
+	.asciz	"CTOR_NONE"
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_13E0:
 	sts.l	fpul,@-r2
 	mov.l	@(8,r5),r15
@@ -5654,13 +5528,9 @@ _L_datafile_txt_13E0:
 	mac.w	@r5+,@r5+
 	mac.w	@r4+,@r2+
 	mov.l	@(56,r4),r5
-	.short	0x4449
-	.short	0x4E47
-	.short	0x5F46
-	.short	0x4143
-	.short	0x4553
-	.short	0x0000
-	.short	0x0000
+	.asciz	"DING_FACES"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_datafile_txt_13FC:
 	sts.l	fpul,@-r2
 	mov.l	@(8,r5),r15
@@ -5669,13 +5539,9 @@ _L_datafile_txt_13FC:
 	mac.w	@r5+,@r5+
 	mac.w	@r4+,@r2+
 	mov.l	@(56,r4),r5
-	.short	0x4449
-	.short	0x4E47
-	.short	0x5F45
-	.short	0x4447
-	.short	0x4553
-	.short	0x0000
-	.short	0x0000
+	.asciz	"DING_EDGES"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_datafile_txt_1418:
 	sts.l	fpul,@-r2
 	mov.l	@(8,r5),r15
@@ -5684,31 +5550,22 @@ _L_datafile_txt_1418:
 	mac.w	@r5+,@r5+
 	mac.w	@r4+,@r2+
 	mov.l	@(56,r4),r5
-	.short	0x4449
-	.short	0x4E47
-	.short	0x5F50
-	.short	0x4F49
-	.short	0x4E54
-	.short	0x5300
-	.short	0x0000
+	.asciz	"DING_POINTS"
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_1434:
 	sts.l	fpul,@-r2
 	mov.l	@(8,r5),r15
 	mov.l	@(16,r5),r3
 	mov.l	@(48,r4),r9
 	mac.w	@r5+,@r5+
-	.short	0x4641
-	.short	0x4345
-	.short	0x5300
+	.asciz	"FACES"
 _L_datafile_txt_1444:
 	sts.l	fpul,@-r2
 	mov.l	@(8,r5),r15
 	mov.l	@(16,r5),r3
 	mov.l	@(48,r4),r9
 	mac.w	@r5+,@r5+
-	.short	0x4544
-	.short	0x4745
-	.short	0x5300
+	.asciz	"EDGES"
 _L_datafile_txt_1454:
 	sts.l	fpul,@-r2
 	mov.l	@(8,r5),r15
@@ -5735,11 +5592,8 @@ _L_datafile_txt_1478:
 	mov.l	@(16,r5),r3
 	mov.l	@(48,r4),r9
 	mac.w	@r5+,@r5+
-	.short	0x4445
-	.short	0x4641
-	.short	0x554C
-	.short	0x5400
-	.short	0x0000
+	.asciz	"DEFAULT"
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_148C:
 	add	#101,r2
 	mov.b	@r6+,r14
@@ -7013,78 +6867,37 @@ _L_datafile_txt_1DC8:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
 	ldc.l	@r9+,spc
-	.short	0x4854
-	.short	0x5F56
-	.short	0x4945
-	.short	0x577C
-	.short	0x4252
-	.short	0x5F4C
-	.short	0x4947
-	.short	0x4854
-	.short	0x5F53
-	.short	0x504F
-	.short	0x5400
+	.asciz	"HT_VIEW|BR_LIGHT_SPOT"
 _L_datafile_txt_1DE4:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
 	ldc.l	@r9+,spc
-	.short	0x4854
-	.short	0x5F56
-	.short	0x4945
-	.short	0x577C
-	.short	0x4252
-	.short	0x5F4C
-	.short	0x4947
-	.short	0x4854
-	.short	0x5F44
-	.short	0x4952
-	.short	0x4543
-	.short	0x5400
-	.short	0x0000
+	.asciz	"HT_VIEW|BR_LIGHT_DIRECT"
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_1E04:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
 	ldc.l	@r9+,spc
-	.short	0x4854
-	.short	0x5F56
-	.short	0x4945
-	.short	0x577C
-	.short	0x4252
-	.short	0x5F4C
-	.short	0x4947
-	.short	0x4854
-	.short	0x5F50
-	.short	0x4F49
-	.short	0x4E54
-	.short	0x0000
-	.short	0x0000
+	.asciz	"HT_VIEW|BR_LIGHT_POINT"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_datafile_txt_1E24:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
 	ldc.l	@r9+,spc
-	.short	0x4854
-	.short	0x5F53
-	.short	0x504F
-	.short	0x5400
-	.short	0x0000
+	.asciz	"HT_SPOT"
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_1E34:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
 	ldc.l	@r9+,spc
-	.short	0x4854
-	.short	0x5F44
-	.short	0x4952
-	.short	0x4543
-	.short	0x5400
+	.asciz	"HT_DIRECT"
 _L_datafile_txt_1E44:
 	sts.l	fpul,@-r2
 	mov.l	@(48,r4),r15
 	ldc.l	@r9+,spc
-	.short	0x4854
-	.short	0x5F50
-	.short	0x4F49
-	.short	0x4E54
-	.short	0x0000
+	.asciz	"HT_POINT"
+	.byte	0x00
 _L_datafile_txt_1E54:
 	exts.w	r6,r3
 	mov.w	@r6+,r14
@@ -7218,27 +7031,13 @@ _L_datafile_txt_1EF4:
 _L_datafile_txt_1F48:
 	sts.l	fpul,@-r2
 	mov.l	@(12,r4),r15
-	.short	0x414D
-	.short	0x4552
-	.short	0x415F
-	.short	0x5045
-	.short	0x5253
-	.short	0x5045
-	.short	0x4354
-	.short	0x4956
-	.short	0x4500
-	.short	0x0000
+	.asciz	"AMERA_PERSPECTIVE"
+	.short	0x0000	! raw: .word 0x0000
 _L_datafile_txt_1F60:
 	sts.l	fpul,@-r2
 	mov.l	@(12,r4),r15
-	.short	0x414D
-	.short	0x4552
-	.short	0x415F
-	.short	0x5041
-	.short	0x5241
-	.short	0x4C4C
-	.short	0x454C
-	.short	0x0000
+	.asciz	"AMERA_PARALLEL"
+	.byte	0x00
 _L_datafile_txt_1F74:
 	mov	r7,r1
 	add	#101,r0
@@ -13219,10 +13018,9 @@ _L_dfops_txt_1980:
 	mov.l	@(20,r5),r4
 	mov.l	@(56,r4),r2
 	mov.l	@(52,r4),r15
-	.short	0x4F44
-	.short	0x454C
-	.short	0x0000
-	.short	0x0000
+	.asciz	"ODEL"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_dfops_txt_1990:
 	mov.l	@(4,r4),r3
 	mov.l	@(20,r5),r4
@@ -13241,13 +13039,9 @@ _L_dfops_txt_19A8:
 	stc.l	spc,@-r1
 	mov.l	@(60,r4),r4
 	mov.l	@(60,r5),r2
-	.short	0x434C
-	.short	0x4950
-	.short	0x5F50
-	.short	0x4C41
-	.short	0x4E45
-	.short	0x0000
-	.short	0x0000
+	.asciz	"CLIP_PLANE"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_dfops_txt_19BC:
 	mac.w	@r4+,@r13+
 	.short	0x4445
@@ -13275,11 +13069,8 @@ _L_dfops_txt_19E4:
 	mov.l	@(24,r4),r3
 	sts.l	fpul,@-r15
 	mac.w	@r5+,@r13+
-	.short	0x4944
-	.short	0x454E
-	.short	0x5449
-	.short	0x5459
-	.short	0x0000
+	.asciz	"IDENTITY"
+	.byte	0x00
 _L_dfops_txt_19F8:
 	mov.l	@(8,r5),r4
 	ldc	r1,spc
@@ -13289,10 +13080,8 @@ _L_dfops_txt_19F8:
 	mov.l	@(8,r5),r4
 	ldc	r1,spc
 	mov.l	@(48,r4),r3
-	.short	0x4154
-	.short	0x494F
-	.short	0x4E00
-	.short	0x0000
+	.asciz	"ATION"
+	.short	0x0000	! raw: .word 0x0000
 _L_dfops_txt_1A10:
 	mov.l	@(8,r5),r4
 	ldc	r1,spc
@@ -13300,19 +13089,15 @@ _L_dfops_txt_1A10:
 	sts.l	fpul,@-r15
 	mac.w	@r5+,@r13+
 	mac.w	@r4+,@r12+
-	.short	0x4F4B
-	.short	0x5F55
-	.short	0x5000
-	.short	0x0000
+	.asciz	"OK_UP"
+	.short	0x0000	! raw: .word 0x0000
 _L_dfops_txt_1A24:
 	mov.l	@(8,r5),r4
 	ldc	r1,spc
 	mov.l	@(24,r4),r3
 	sts.l	fpul,@-r15
 	mac.w	@r5+,@r13+
-	.short	0x4555
-	.short	0x4C45
-	.short	0x5200
+	.asciz	"EULER"
 _L_dfops_txt_1A34:
 	mov.l	@(8,r5),r4
 	ldc	r1,spc
@@ -13328,33 +13113,21 @@ _L_dfops_txt_1A44:
 	mov.l	@(24,r4),r3
 	sts.l	fpul,@-r15
 	mac.w	@r5+,@r13+
-	.short	0x4D41
-	.short	0x5452
-	.short	0x4958
-	.short	0x3334
-	.short	0x5F4C
-	.short	0x5000
-	.short	0x0000
+	.asciz	"MATRIX34_LP"
+	.short	0x0000	! raw: .word 0x0000
 _L_dfops_txt_1A5C:
 	mov.l	@(8,r5),r4
 	ldc	r1,spc
 	mov.l	@(24,r4),r3
 	sts.l	fpul,@-r15
 	mac.w	@r5+,@r13+
-	.short	0x4D41
-	.short	0x5452
-	.short	0x4958
-	.short	0x3334
-	.short	0x0000
+	.asciz	"MATRIX34"
+	.byte	0x00
 _L_dfops_txt_1A70:
 	stc.l	spc,@-r1
 	mov.l	@(60,r4),r4
 	mov.l	@(60,r5),r2
-	.short	0x4144
-	.short	0x445F
-	.short	0x4348
-	.short	0x494C
-	.short	0x4400
+	.asciz	"ADD_CHILD"
 _L_dfops_txt_1A80:
 	stc.l	spc,@-r1
 	mov.l	@(60,r4),r4
@@ -13368,27 +13141,20 @@ _L_dfops_txt_1A90:
 	stc.l	spc,@-r1
 	mov.l	@(60,r4),r4
 	mov.l	@(60,r5),r2
-	.short	0x4341
-	.short	0x4D45
-	.short	0x5241
-	.short	0x0000
-	.short	0x0000
+	.asciz	"CAMERA"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_dfops_txt_1AA0:
 	stc.l	spc,@-r1
 	mov.l	@(60,r4),r4
 	mov.l	@(60,r5),r2
-	.short	0x4C49
-	.short	0x4748
-	.short	0x5400
+	.asciz	"LIGHT"
 _L_dfops_txt_1AAC:
 	stc.l	spc,@-r1
 	mov.l	@(60,r4),r4
 	mov.l	@(60,r5),r2
-	.short	0x4D41
-	.short	0x5445
-	.short	0x5249
-	.short	0x414C
-	.short	0x0000
+	.asciz	"MATERIAL"
+	.byte	0x00
 _L_dfops_txt_1ABC:
 	stc.l	spc,@-r1
 	mov.l	@(60,r4),r4
@@ -13428,22 +13194,10 @@ _L_dfops_txt_1AF0:
 	.short	0x0000
 _L_dfops_txt_1B00:
 	ldc	r9,spc
-	.short	0x4445
-	.short	0x585F
-	.short	0x5348
-	.short	0x4144
-	.short	0x455F
-	.short	0x5245
-	.short	0x4600
+	.asciz	"DEX_SHADE_REF"
 _L_dfops_txt_1B10:
 	ldc	r9,spc
-	.short	0x4445
-	.short	0x585F
-	.short	0x424C
-	.short	0x454E
-	.short	0x445F
-	.short	0x5245
-	.short	0x4600
+	.asciz	"DEX_BLEND_REF"
 _L_dfops_txt_1B20:
 	.asciz	"OPACITY_MAP_REF"
 _L_dfops_txt_1B30:
@@ -13451,10 +13205,8 @@ _L_dfops_txt_1B30:
 	mac.w	@r4+,@r12+
 	mov.l	@(8,r5),r5
 	mov.l	@(52,r4),r15
-	.short	0x4150
-	.short	0x5F52
-	.short	0x4546
-	.short	0x0000
+	.asciz	"AP_REF"
+	.byte	0x00
 _L_dfops_txt_1B40:
 	.asciz	"OLD_MODEL_1"
 _L_dfops_txt_1B4C:
@@ -13466,10 +13218,8 @@ _L_dfops_txt_1B5C:
 _L_dfops_txt_1B68:
 	mov.l	@(20,r4),r6
 	mov.l	@(16,r5),r2
-	.short	0x4558
-	.short	0x5F55
-	.short	0x5600
-	.short	0x0000
+	.asciz	"EX_UV"
+	.short	0x0000	! raw: .word 0x0000
 _L_dfops_txt_1B74:
 	mov.l	@(20,r4),r6
 	mov.l	@(16,r5),r2
@@ -13498,20 +13248,12 @@ _L_dfops_txt_1BB0:
 	.byte	0x00
 _L_dfops_txt_1BBC:
 	ldc	r1,spc
-	.short	0x494D
-	.short	0x5F52
-	.short	0x4154
-	.short	0x4500
-	.short	0x0000
+	.asciz	"IM_RATE"
+	.short	0x0000	! raw: .word 0x0000
 _L_dfops_txt_1BC8:
 	ldc	r1,spc
-	.short	0x494D
-	.short	0x5F54
-	.short	0x5241
-	.short	0x4E53
-	.short	0x464F
-	.short	0x524D
-	.short	0x0000
+	.asciz	"IM_TRANSFORM"
+	.byte	0x00
 _L_dfops_txt_1BD8:
 	ldc	r1,spc
 	.short	0x494D
@@ -13562,19 +13304,13 @@ _L_dfops_txt_1C74:
 _L_dfops_txt_1C80:
 	mov.l	@(36,r4),r0
 	mov.l	@(20,r4),r8
-	.short	0x4C4D
-	.short	0x4150
-	.short	0x0000
-	.short	0x0000
+	.asciz	"LMAP"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_dfops_txt_1C8C:
 	mov.l	@(48,r4),r2
 	mac.w	@r5+,@r5+
-	.short	0x494D
-	.short	0x4147
-	.short	0x455F
-	.short	0x504C
-	.short	0x414E
-	.short	0x4500
+	.asciz	"IMAGE_PLANE"
 _L_dfops_txt_1C9C:
 	.asciz	"IMAGE_PLANE"
 _L_dfops_txt_1CA8:
@@ -15091,11 +14827,9 @@ _L_dfops_txt_289C:
 	mov.l	@(8,r7),r7
 	mov.b	@r7+,r9
 	mov.b	@r2,r5
-	.short	0x4269
-	.short	0x6E61
-	.short	0x7279
-	.short	0x0000
-	.short	0x0000
+	.asciz	"Binary"
+	.byte	0x00
+	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
 _L_dfops_txt_28AC:
 	mov.l	@(20,r6),r2
 	mov.b	@r6+,r1
@@ -15306,7 +15040,7 @@ BrWriteModeSet:
 	mov.l	r4,@r1
 	rts
 	mov.l	@r15+,r14
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 .L_pool_2A30:
 	.long	_L_brbegin_bss_0AC0
 
@@ -16141,7 +15875,7 @@ BrModelSaveMany:
 .L_pool_02A4:
 	.long	DfOpen
 .L_pool_02A8:
-	.long	0x0000FACE
+	.long	0x0000FACE	! BOOT_ROM_0x0000FACE
 .L_pool_02AC:
 	.long	_L_datafile_txt_00E8
 .L_pool_02B0:
@@ -17231,9 +16965,7 @@ BrSimpleRemove:
 	rts
 	mov	#0,r0
 	.short	0x0000
-	.short	0x4E75
-	.short	0x6C6C
-	.byte	0x00
+	.asciz	"Null"
 
 
 ! ==========================================================
@@ -17430,7 +17162,7 @@ BrMemStrDup:
 	mov.l	@r15+,r9
 	rts
 	mov.l	@r15+,r8
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 .L_pool_00E4:
 	.long	strlen
 .L_pool_00E8:
@@ -17865,7 +17597,7 @@ BrMaterialFree:
 	lds.l	@r15+,pr
 	rts
 	mov.l	@r15+,r14
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 .L_pool_02FC:
 	.long	BrResFree
 
@@ -19667,7 +19399,7 @@ BrModelApplyMap:
 	.short	0x0088
 .L_pool_09B8:
 	.short	0x008C
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 .L_pool_09BC:
 	.long	0x01680000
 .L_pool_09C0:
@@ -20243,7 +19975,7 @@ RegistryEnum:
 	mov.l	@r15+,r9
 	rts
 	mov.l	@r15+,r8
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 .L_pool_03D0:
 	.long	NamePatternMatch
 
@@ -22495,9 +22227,9 @@ _L_v1db_txt_0524:
 .L_pool_070C:
 	.long	0x04000000
 .L_pool_0710:
-	.long	0x00020000
+	.long	0x00020000	! BOOT_ROM_0x00020000
 .L_pool_0714:
-	.long	0x00040000
+	.long	0x00040000	! BOOT_ROM_0x00040000
 .L_pool_0718:
 	.long	0x00080000
 .L_pool_071C:
@@ -22580,7 +22312,7 @@ _L_v1db_txt_0524:
 .L_pool_07AC:
 	.long	0xC0000004
 .L_pool_07B0:
-	.long	0x00040002
+	.long	0x00040002	! BOOT_ROM_0x00040002
 BrModelUpdate:
 	mov.l	r8,@-r15
 	mov.l	r9,@-r15
@@ -22946,7 +22678,7 @@ BrModelUpdate:
 	mov.l	@r15+,r9
 	rts
 	mov.l	@r15+,r8
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 .L_pool_0A64:
 	.long	BrResFree
 .L_pool_0A68:
@@ -23959,7 +23691,7 @@ _L_angles_txt_041C:
 	mov.l	@r15+,r14
 	rts
 	nop
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 _L_angles_txt_0428:
 	.asciz	"Null DiagHandler"
 
@@ -25119,7 +24851,7 @@ BrQuatToEuler:
 	mov.l	@r15+,r14
 	rts
 	mov.l	@r15+,r8
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 .L_pool_08A0:
 	.long	BrQuatToMatrix34
 .L_pool_08A4:
@@ -25553,7 +25285,7 @@ BrFixedRLength4:
 	sts	macl,r4
 	.short	0xA001	! raw: bra	000002d0	(slot sts	mach,r5)
 	sts	mach,r5
-	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0000
 
 
 ! ==========================================================
@@ -37364,8 +37096,6 @@ mattmp2:
 ! Modulo: matrix4.s (Libreria: brmt)
 ! ==========================================================
 
-	.global	BrFixedCos
-	.global	BrFixedSin
 	.global	BrMatrix4Adjoint
 	.global	BrMatrix4Copy
 	.global	BrMatrix4Copy34
@@ -37375,7 +37105,6 @@ mattmp2:
 	.global	BrMatrix4Perspective
 	.global	BrMatrix4Pre34
 	.global	BrMatrix4Scale
-	.global	__movstr
 
 	.section .text
 	.align 1
@@ -37589,1077 +37318,1066 @@ _L_matrix4_txt_0130:
 	mov.l	@(24,r14),r13
 	dmuls.l	r10,r2
 	sts	macl,r12
-	sts	mach,r13
-	dmuls.l	r6,r3
-	clrt
-	sts	macl,r10
-	sts	mach,r11
-	addc	r12,r10
-	addc	r13,r11
-	xtrct	r11,r10
-	mov	r10,r2
-	mov.l	@(28,r14),r10
-	mov.l	r5,@(4,r14)
-	mov.l	@(32,r14),r11
-	mov	r5,r1
-	mov.l	@(36,r14),r12
-	dmuls.l	r1,r0
-	sts	macl,r11
-	sts	mach,r12
-	dmuls.l	r6,r8
-	clrt
-	sts	macl,r1
-	sts	mach,r10
-	addc	r11,r1
-	addc	r12,r10
-	xtrct	r10,r1
-	mov.l	@(12,r14),r0
-	mov.l	r5,@(8,r14)
-	mov.l	@(40,r14),r13
-	dmuls.l	r0,r4
-	mov.l	r7,@-r15
-	mov.l	r2,@-r15
-	mov.l	r9,@-r15
-	mov.l	r1,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r0
-	sts	mach,r13
-	xtrct	r13,r0
-	add	#56,r14
-	mov	r14,r15
-	mov.l	@r15+,r14
-	mov.l	@r15+,r13
-	mov.l	@r15+,r12
-	mov.l	@r15+,r11
-	mov.l	@r15+,r10
-	mov.l	@r15+,r9
-	rts
-	mov.l	@r15+,r8
-BrMatrix4Determinant:
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	r10,@-r15
-	mov.l	r11,@-r15
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mov.l	r14,@-r15
-	sts.l	pr,@-r15
-	mov.l	@r4,r1
-	mov.l	@(4,r4),r2
-	mov.l	@(8,r4),r3
-	mov.l	@(12,r4),r10
-	mov.l	@(16,r4),r11
-	mov.l	@(20,r4),r12
-	add	#-68,r15
-	mov.l	@(44,r4),r9
-	mov	r15,r14
-	mov.l	@(52,r4),r13
-	mov.l	r1,@r14
-	mov.l	@(24,r4),r1
-	mov.l	r2,@(16,r14)
-	mov.l	@(28,r4),r2
-	mov.l	r3,@(28,r14)
-	mov.l	@(32,r4),r3
-	mov.l	r10,@(36,r14)
-	mov.l	@(36,r4),r10
-	mov.l	r11,@(4,r14)
-	mov.l	@(40,r4),r11
-	mov.l	r12,@(20,r14)
-	mov.l	@(48,r4),r12
-	mov.l	r1,@(32,r14)
-	mov.l	r2,@(60,r14)
-	mov.l	r3,@(8,r14)
-	mov.l	r10,@(24,r14)
-	mov.l	r11,@(56,r14)
-	mov.l	r12,@(12,r14)
-	mov	#64,r1
-	add	r14,r1
-	mov.l	@(56,r4),r2
-	mov	#64,r10
-	mov.l	r2,@r1
-	mov.l	@(60,r4),r8
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	@(60,r14),r3
-	add	r14,r10
-	mov.l	r3,@-r15
-	mov.l	@r10,r10
-	mov.l	r10,@-r15
-	mov.l	r11,@-r15
-	mov.l	@(32,r14),r7
-	mov.l	@(24,r14),r5
-	mov	r13,r6
-	mov.l	.L_pool_030C,r11
-	jsr	@r11
-	mov.l	@(20,r14),r4
-	add	#20,r15
-	mov.l	r0,@(44,r14)
-	mov.l	@(16,r14),r12
-	mov	#64,r2
-	neg	r12,r12
-	mov.l	r12,@(48,r14)
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	@(60,r14),r1
-	add	r14,r2
-	mov.l	r1,@-r15
-	mov.l	@r2,r2
-	mov.l	r2,@-r15
-	mov.l	@(56,r14),r3
-	mov.l	r3,@-r15
-	mov.l	@(32,r14),r7
-	mov.l	@(12,r14),r6
-	mov.l	@(8,r14),r5
-	jsr	@r11
-	mov.l	@(4,r14),r4
-	add	#20,r15
-	mov.l	r0,@(52,r14)
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	@(60,r14),r10
-	mov.l	r10,@-r15
-	mov.l	r13,@-r15
-	mov.l	@(24,r14),r11
-	mov.l	r11,@-r15
-	mov.l	@(20,r14),r7
-	mov.l	@(12,r14),r6
-	mov.l	@(8,r14),r5
-	mov.l	.L_pool_030C,r12
-	jsr	@r12
-	mov.l	@(4,r14),r4
-	add	#20,r15
-	mov	#64,r2
-	mov.l	@(36,r14),r1
-	add	r14,r2
-	mov.l	@r2,r2
-	neg	r1,r8
-	mov.l	r2,@-r15
-	mov.l	@(56,r14),r3
-	mov.l	r3,@-r15
-	mov.l	@(32,r14),r10
-	mov.l	r10,@-r15
-	mov.l	r13,@-r15
-	mov.l	r11,@-r15
-	mov.l	@(20,r14),r7
-	mov.l	@(12,r14),r6
-	mov.l	@(8,r14),r5
-	mov.l	@(4,r14),r4
-	jsr	@r12
-	mov	r0,r9
-	mov.l	@r14,r11
-	mov.l	@(44,r14),r12
-	mov.l	@(48,r14),r1
-	mov.l	@(52,r14),r2
-	mov.l	@(28,r14),r3
-	mov.l	@(40,r14),r10
-	dmuls.l	r11,r12
-	mov.l	r1,@-r15
-	mov.l	r2,@-r15
-	mov.l	r3,@-r15
-	mov.l	r9,@-r15
-	mov.l	r8,@-r15
-	mov.l	r0,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r11
-	sts	mach,r10
-	xtrct	r10,r11
-	add	#68,r14
-	mov	r14,r15
-	lds.l	@r15+,pr
-	mov.l	@r15+,r14
-	mov.l	@r15+,r13
-	mov.l	@r15+,r12
-	mov	r11,r0
-	mov.l	@r15+,r11
-	mov.l	@r15+,r10
-	mov.l	@r15+,r9
-	rts
-	mov.l	@r15+,r8
-	.short	0x0000	! raw: .word 0x0000
-.L_pool_030C:
-	.long	_L_matrix4_txt_0130
-BrMatrix4Adjoint:
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	r10,@-r15
-	mov.l	r11,@-r15
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mov.l	r14,@-r15
-	sts.l	pr,@-r15
-	add	#-44,r15
-	mov.l	@r5,r2
-	mov	r15,r14
-	mov.l	r2,@r14
-	mov.l	@(4,r5),r2
-	mov.l	r2,@(12,r14)
-	mov.l	@(8,r5),r2
-	mov.l	r2,@(24,r14)
-	mov.l	@(12,r5),r2
-	mov.l	r2,@(36,r14)
-	mov.l	@(16,r5),r2
-	mov.l	r2,@(4,r14)
-	mov.l	@(20,r5),r2
-	mov.l	r2,@(16,r14)
-	mov.l	@(24,r5),r2
-	mov.l	@(44,r5),r8
-	mov.l	r2,@(28,r14)
-	mov.l	@(28,r5),r2
-	mov.l	@(48,r5),r13
-	mov.l	r2,@(40,r14)
-	mov.l	@(32,r5),r2
-	mov.l	@(52,r5),r12
-	mov.l	r2,@(8,r14)
-	mov.l	@(36,r5),r2
-	mov.l	@(56,r5),r11
-	mov.l	r2,@(20,r14)
-	mov.l	@(40,r5),r2
-	mov.l	@(60,r5),r10
-	mov.l	r2,@(32,r14)
-	mov.l	r10,@-r15
-	mov.l	r8,@-r15
-	mov.l	@(40,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r11,@-r15
-	mov.l	@(32,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(28,r14),r7
-	mov	r4,r9
-	mov.l	@(20,r14),r5
-	mov	r12,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@(16,r14),r4
-	mov.l	r0,@r9
-	mov.l	r10,@-r15
-	mov.l	r8,@-r15
-	mov.l	@(40,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r11,@-r15
-	mov.l	@(32,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(28,r14),r7
-	mov.l	@(8,r14),r5
-	mov	r13,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@(4,r14),r4
-	neg	r0,r1
-	mov.l	r1,@(16,r9)
-	add	#40,r15
-	mov.l	r10,@-r15
-	mov.l	r8,@-r15
-	mov.l	@(40,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r12,@-r15
-	mov.l	@(20,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(16,r14),r7
-	mov.l	@(8,r14),r5
-	mov	r13,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@(4,r14),r4
-	mov.l	r0,@(32,r9)
-	mov.l	r11,@-r15
-	mov.l	@(32,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(28,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r12,@-r15
-	mov.l	@(20,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(16,r14),r7
-	mov.l	@(8,r14),r5
-	mov	r13,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@(4,r14),r4
-	neg	r0,r1
-	mov.l	r1,@(48,r9)
-	add	#40,r15
-	mov.l	r10,@-r15
-	mov.l	r8,@-r15
-	mov.l	@(36,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r11,@-r15
-	mov.l	@(32,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(24,r14),r7
-	mov.l	@(20,r14),r5
-	mov	r12,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@(12,r14),r4
-	neg	r0,r1
-	mov.l	r1,@(4,r9)
-	mov.l	r10,@-r15
-	mov.l	r8,@-r15
-	mov.l	@(36,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r11,@-r15
-	mov.l	@(32,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(24,r14),r7
-	mov.l	@(8,r14),r5
-	mov	r13,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@r14,r4
-	mov.l	r0,@(20,r9)
-	add	#40,r15
-	mov.l	r10,@-r15
-	mov.l	r8,@-r15
-	mov.l	@(36,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r12,@-r15
-	mov.l	@(20,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(12,r14),r7
-	mov.l	@(8,r14),r5
-	mov	r13,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@r14,r4
-	neg	r0,r1
-	mov.l	r1,@(36,r9)
-	mov.l	r11,@-r15
-	mov.l	@(32,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(24,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r12,@-r15
-	mov.l	@(20,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(12,r14),r7
-	mov.l	@(8,r14),r5
-	mov	r13,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@r14,r4
-	mov.l	r0,@(52,r9)
-	add	#40,r15
-	mov.l	r10,@-r15
-	mov.l	@(40,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(36,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r11,@-r15
-	mov.l	@(28,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(24,r14),r7
-	mov.l	@(16,r14),r5
-	mov	r12,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@(12,r14),r4
-	mov.l	r0,@(8,r9)
-	mov.l	r10,@-r15
-	mov.l	@(40,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(36,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r11,@-r15
-	mov.l	@(28,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(24,r14),r7
-	mov.l	@(4,r14),r5
-	mov	r13,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@r14,r4
-	neg	r0,r1
-	mov.l	r1,@(24,r9)
-	add	#40,r15
-	mov.l	r10,@-r15
-	mov.l	@(40,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(36,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r12,@-r15
-	mov.l	@(16,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(12,r14),r7
-	mov.l	@(4,r14),r5
-	mov	r13,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@r14,r4
-	mov.l	r0,@(40,r9)
-	mov.l	r11,@-r15
-	mov.l	@(28,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(24,r14),r2
-	mov.l	r2,@-r15
-	mov.l	r12,@-r15
-	mov.l	@(16,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(12,r14),r7
-	mov.l	@(4,r14),r5
-	mov	r13,r6
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@r14,r4
-	neg	r0,r1
-	mov.l	r1,@(56,r9)
-	add	#40,r15
-	mov.l	r8,@-r15
-	mov.l	@(40,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(36,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(32,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(28,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(24,r14),r7
-	mov.l	@(20,r14),r6
-	mov.l	@(16,r14),r5
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@(12,r14),r4
-	neg	r0,r1
-	mov.l	r1,@(12,r9)
-	mov.l	r8,@-r15
-	mov.l	@(40,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(36,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(32,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(28,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(24,r14),r7
-	mov.l	@(8,r14),r6
-	mov.l	@(4,r14),r5
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@r14,r4
-	mov.l	r0,@(28,r9)
-	add	#40,r15
-	mov.l	r8,@-r15
-	mov.l	@(40,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(36,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(20,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(16,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(12,r14),r7
-	mov.l	@(8,r14),r6
-	mov.l	@(4,r14),r5
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@r14,r4
-	neg	r0,r1
-	mov.l	@(32,r14),r2
-	mov.l	r1,@(44,r9)
-	mov.l	r2,@-r15
-	mov.l	@(28,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(24,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(20,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(16,r14),r2
-	mov.l	r2,@-r15
-	mov.l	@(12,r14),r7
-	mov.l	@(8,r14),r6
-	mov.l	@(4,r14),r5
-	mov.l	.L_pool_0570,r2
-	jsr	@r2
-	mov.l	@r14,r4
-	mov.l	r0,@(60,r9)
-	add	#44,r14
-	mov	r14,r15
-	lds.l	@r15+,pr
-	mov.l	@r15+,r14
-	mov.l	@r15+,r13
-	mov.l	@r15+,r12
-	mov.l	@r15+,r11
-	mov.l	@r15+,r10
-	mov.l	@r15+,r9
-	rts
-	mov.l	@r15+,r8
-	.short	0x0000	! raw: .word 0x0000
-.L_pool_0570:
-	.long	_L_matrix4_txt_0130
-BrMatrix4Perspective:
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	r10,@-r15
-	mov.l	r11,@-r15
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mov.l	r14,@-r15
-	sts.l	pr,@-r15
-	add	#-36,r15
-	mov	r15,r14
-	mov	r4,r8
-	mov	r5,r9
-	mov	r6,r12
-	mov	r7,r11
-	mov	#68,r3
-	add	r14,r3
-	extu.w	r9,r9
-	shlr	r9
-	mov.l	.L_pool_0654,r0
-	mov.l	@r3,r10
-	jsr	@r0
-	mov	r9,r4
-	mov.l	r0,@r14
-	mov.l	.L_pool_0658,r0
-	jsr	@r0
-	mov	r9,r4
-	mov.l	@r14,r2
-	mov.l	@(32,r14),r13
-	mov.l	@(4,r14),r3
-	mov	#-1,r3
-	shll8	r3
-	mov.l	r0,@r3
-	swap.w	r2,r13
-	exts.w	r13,r13
-	mov.l	r13,@(16,r3)
-	shll16	r2
-	mov.l	r2,@(20,r3)
-	mov.l	@(20,r3),r2
-	mov	r2,r1
-	mov.l	r2,@(20,r8)
-	mov.l	@(8,r14),r13
-	mov.l	r2,@r14
-	mov.l	@(12,r14),r3
-	mov	#-1,r3
-	shll8	r3
-	mov.l	r12,@r3
-	swap.w	r1,r13
-	exts.w	r13,r13
-	mov.l	r13,@(16,r3)
-	shll16	r1
-	mov.l	r1,@(20,r3)
-	mov.l	@(20,r3),r1
-	mov.l	r1,@r8
-	mov	r10,r1
-	add	r11,r1
-	mov.l	r1,@r14
-	mov	r10,r2
-	sub	r11,r2
-	mov.l	@(16,r14),r13
-	mov.l	r10,@r14
-	mov.l	@(20,r14),r3
-	mov	#-1,r3
-	shll8	r3
-	mov.l	r2,@r3
-	swap.w	r1,r13
-	exts.w	r13,r13
-	mov.l	r13,@(16,r3)
-	shll16	r1
-	mov.l	r1,@(20,r3)
-	mov.l	@(20,r3),r1
-	mov.l	r1,@(40,r8)
-	mov.l	@(24,r14),r13
-	mov	r10,r1
-	mov.l	@(28,r14),r3
-	dmuls.l	r1,r11
-	mov	#-1,r3
-	shll8	r3
-	mov.l	r2,@r3
-	sts	mach,r13
-	mov.l	r13,@(16,r3)
-	sts	macl,r1
-	mov.l	r1,@(20,r3)
-	mov.l	@(20,r3),r1
-	add	r1,r1
-	neg	r1,r1
-	mov.l	r1,@(56,r8)
-	mov	#0,r1
-	mov.l	r1,@(4,r8)
-	mov.l	r1,@(8,r8)
-	mov.l	r1,@(12,r8)
-	mov.l	r1,@(16,r8)
-	mov.l	r1,@(24,r8)
-	mov.l	r1,@(28,r8)
-	mov.l	r1,@(32,r8)
-	mov.l	r1,@(36,r8)
-	mov.l	.L_pool_065C,r2
-	mov.l	r2,@(44,r8)
-	mov.l	r1,@(48,r8)
-	mov.l	r1,@(52,r8)
-	mov.l	r1,@(60,r8)
-	add	#36,r14
-	mov	r14,r15
-	lds.l	@r15+,pr
-	mov.l	@r15+,r14
-	mov.l	@r15+,r13
-	mov.l	@r15+,r12
-	mov.l	@r15+,r11
-	mov.l	@r15+,r10
-	mov.l	@r15+,r9
-	rts
-	mov.l	@r15+,r8
-	.short	0x0000	! raw: .word 0x0000
-.L_pool_0654:
-	.long	BrFixedCos
-.L_pool_0658:
-	.long	BrFixedSin
-.L_pool_065C:
-	.long	0xFFFF0000
-BrMatrix4Copy34:
-	mov.l	r14,@-r15
-	mov.l	@r5,r1
-	mov.l	r1,@r4
-	mov.l	@(4,r5),r1
-	mov.l	r1,@(4,r4)
-	mov.l	@(8,r5),r1
-	mov.l	r1,@(8,r4)
-	mov.l	@(12,r5),r1
-	mov.l	r1,@(16,r4)
-	mov.l	@(16,r5),r1
-	mov.l	r1,@(20,r4)
-	mov.l	@(20,r5),r1
-	mov.l	r1,@(24,r4)
-	mov.l	@(24,r5),r1
-	mov.l	r1,@(32,r4)
-	mov.l	@(28,r5),r1
-	mov.l	r1,@(36,r4)
-	mov.l	@(32,r5),r1
-	mov.l	r1,@(40,r4)
-	mov.l	@(36,r5),r1
-	mov.l	r1,@(48,r4)
-	mov.l	@(40,r5),r1
-	mov	r15,r14
-	mov.l	r1,@(52,r4)
-	mov.l	@(44,r5),r1
-	mov.l	r1,@(56,r4)
-	mov	#0,r1
-	mov.l	r1,@(12,r4)
-	mov.l	r1,@(28,r4)
-	mov.l	r1,@(44,r4)
-	mov.l	.L_pool_06A4,r1
-	mov.l	r1,@(60,r4)
-	rts
-	mov.l	@r15+,r14
-.L_pool_06A4:
-	.long	0x00010000
-BrMatrix4Pre34:
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	r10,@-r15
-	mov.l	r11,@-r15
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mov.l	r14,@-r15
-	sts.l	pr,@-r15
-	mov.w	.L_pool_08A4,r3
-	add	r3,r15
-	mov	r15,r14
-	mov.w	.L_pool_08A6,r3
-	add	r14,r3
-	mov.l	r4,@r3
-	mov	r5,r1
-	mov.l	.L_pool_08A8,r2
-	mov	r14,r4
-	mov.w	.L_pool_08A6,r7
-	add	r14,r7
-	mov.l	@r7,r5
-	jsr	@r2
-	mov	#16,r6
-	mov.l	@r1,r2
-	mov.l	@r14,r9
-	mov.l	@(4,r1),r10
-	mov.l	@(16,r14),r11
-	mov.l	@(8,r1),r12
-	mov	#124,r8
-	mov.l	@(32,r14),r13
-	add	r14,r8
-	mov.l	@r8,r8
-	dmuls.l	r2,r9
-	mov.l	r10,@-r15
-	mov.l	r11,@-r15
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r8
-	xtrct	r8,r2
-	mov.w	.L_pool_08A6,r9
-	add	r14,r9
-	mov.l	@r9,r10
-	mov.l	r2,@r10
-	mov.l	@r1,r2
-	mov.l	@(4,r14),r12
-	mov.l	@(4,r1),r13
-	mov.l	@(20,r14),r3
-	mov.l	@(8,r1),r7
-	mov	#100,r11
-	mov.l	@(36,r14),r8
-	add	r14,r11
-	mov.l	@r11,r11
-	dmuls.l	r2,r12
-	mov.l	r13,@-r15
-	mov.l	r3,@-r15
-	mov.l	r7,@-r15
-	mov.l	r8,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r11
-	xtrct	r11,r2
-	mov.l	r2,@(4,r10)
-	mov.l	@r1,r2
-	mov.l	@(8,r14),r3
-	mov.l	@(4,r1),r7
-	mov.l	@(24,r14),r8
-	mov.l	@(8,r1),r9
-	mov	#104,r13
-	mov.l	@(40,r14),r10
-	add	r14,r13
-	mov.l	@r13,r13
-	dmuls.l	r2,r3
-	mov.l	r7,@-r15
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	r10,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r13
-	xtrct	r13,r2
-	mov.w	.L_pool_08A6,r3
-	add	r14,r3
-	mov.l	@r3,r7
-	mov.l	r2,@(8,r7)
-	mov.l	@r1,r2
-	mov.l	@(12,r14),r9
-	mov.l	@(4,r1),r10
-	mov.w	.L_pool_08A6,r12
-	mov.l	@(28,r14),r11
-	add	r14,r12
-	mov.l	@(8,r1),r12
-	mov	#108,r8
-	mov.l	@(44,r14),r13
-	add	r14,r8
-	mov.l	@r8,r8
-	dmuls.l	r2,r9
-	mov.l	r10,@-r15
-	mov.l	r11,@-r15
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r8
-	xtrct	r8,r2
-	mov.l	r2,@(12,r7)
-	mov.l	@(12,r1),r2
-	mov.l	@r14,r11
-	mov.l	@(16,r1),r12
-	mov.l	@(16,r14),r13
-	mov.l	@(20,r1),r3
-	mov	#112,r10
-	mov.l	@(32,r14),r7
-	add	r14,r10
-	mov.l	@r10,r10
-	dmuls.l	r2,r11
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mov.l	r3,@-r15
-	mov.l	r7,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r10
-	xtrct	r10,r2
-	mov.w	.L_pool_08A6,r11
-	add	r14,r11
-	mov.l	@r11,r12
-	mov.l	r2,@(16,r12)
-	mov.l	@(12,r1),r2
-	mov.l	@(4,r14),r3
-	mov.l	@(16,r1),r7
-	mov.w	.L_pool_08A6,r9
-	mov.l	@(20,r14),r8
-	add	r14,r9
-	mov.l	@(20,r1),r9
-	mov	#116,r13
-	mov.l	@(36,r14),r10
-	add	r14,r13
-	mov.l	@r13,r13
-	dmuls.l	r2,r3
-	mov.l	r7,@-r15
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	r10,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r13
-	xtrct	r13,r2
-	mov.l	r2,@(20,r12)
-	mov.l	@(12,r1),r2
-	mov.l	@(8,r14),r8
-	mov.l	@(16,r1),r9
-	mov.l	@(24,r14),r10
-	mov.l	@(20,r1),r11
-	mov	#120,r7
-	mov.l	@(40,r14),r12
-	add	r14,r7
-	mov.l	@r7,r7
-	dmuls.l	r2,r8
-	mov.l	r9,@-r15
-	mov.l	r10,@-r15
-	mov.l	r11,@-r15
-	mov.l	r12,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r7
-	xtrct	r7,r2
-	mov.w	.L_pool_08A6,r8
-	add	r14,r8
-	mov.l	@r8,r9
-	mov.l	r2,@(24,r9)
-	mov.l	@(12,r1),r2
-	mov.l	@(12,r14),r11
-	mov.l	@(16,r1),r12
-	mov.w	.L_pool_08A6,r3
-	mov.l	@(28,r14),r13
-	add	r14,r3
-	mov.l	@(20,r1),r3
-	mov	#64,r10
-	mov.l	@(44,r14),r7
-	add	r14,r10
-	mov.l	@r10,r10
-	dmuls.l	r2,r11
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mov.l	r3,@-r15
-	mov.l	r7,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r10
-	xtrct	r10,r2
-	mov.l	r2,@(28,r9)
-	mov.l	@(24,r1),r2
-	mov.l	@r14,r13
-	mov.l	@(28,r1),r3
-	mov.l	@(16,r14),r7
-	mov.l	@(32,r1),r8
-	mov	#68,r12
-	mov.l	@(32,r14),r9
-	add	r14,r12
-	mov.l	@r12,r12
-	dmuls.l	r2,r13
-	mov.l	r3,@-r15
-	mov.l	r7,@-r15
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r12
-	xtrct	r12,r2
-	mov.w	.L_pool_08A6,r13
-	add	r14,r13
-	mov.l	@r13,r3
-	mov.l	r2,@(32,r3)
-	mov.l	@(24,r1),r2
-	mov.l	@(4,r14),r8
-	mov.l	@(28,r1),r9
-	mov.w	.L_pool_08A6,r11
-	mov.l	@(20,r14),r10
-	add	r14,r11
-	mov.l	@(32,r1),r11
-	mov	#72,r7
-	mov.l	@(36,r14),r12
-	add	r14,r7
-	mov.l	@r7,r7
-	dmuls.l	r2,r8
-	mov.l	r9,@-r15
-	mov.l	r10,@-r15
-	mov.l	r11,@-r15
-	mov.l	r12,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r7
-	xtrct	r7,r2
-	mov.l	r2,@(36,r3)
-	mov.l	@(24,r1),r2
-	mov.l	@(8,r14),r10
-	mov.l	@(28,r1),r11
-	mov.l	@(24,r14),r12
-	mov.l	@(32,r1),r13
-	mov	#76,r9
-	mov.l	@(40,r14),r3
-	bra	.L_txt_08AC
-	add	r14,r9
-.L_pool_08A4:
-	.short	0xFF7C
-.L_pool_08A6:
-	.short	0x0080
-.L_pool_08A8:
-	.long	__movstr
-.L_txt_08AC:
-	mov.l	@r9,r9
-	dmuls.l	r2,r10
-	mov.l	r11,@-r15
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mov.l	r3,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r9
-	xtrct	r9,r2
-	mov.w	.L_pool_09D8,r10
-	add	r14,r10
-	mov.l	@r10,r11
-	mov.l	r2,@(40,r11)
-	mov.l	@(24,r1),r2
-	mov.l	@(12,r14),r13
-	mov.l	@(28,r1),r3
-	mov.w	.L_pool_09D8,r8
-	mov.l	@(28,r14),r7
-	add	r14,r8
-	mov.l	@(32,r1),r8
-	mov	#80,r12
-	mov.l	@(44,r14),r9
-	add	r14,r12
-	mov.l	@r12,r12
-	dmuls.l	r2,r13
-	mov.l	r3,@-r15
-	mov.l	r7,@-r15
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r12
-	xtrct	r12,r2
-	mov.l	r2,@(44,r11)
-	mov.l	@(36,r1),r2
-	mov.l	@r14,r7
-	mov.l	@(40,r1),r8
-	mov.l	@(16,r14),r9
-	mov.l	@(44,r1),r10
-	mov	#84,r3
-	mov.l	@(32,r14),r11
-	add	r14,r3
-	mov.l	@r3,r3
-	dmuls.l	r2,r7
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	r10,@-r15
-	mov.l	r11,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r3
-	xtrct	r3,r2
-	mov.w	.L_pool_09D8,r8
-	mov.l	@(48,r14),r7
-	add	r14,r8
-	mov.l	@r8,r9
-	add	r7,r2
-	mov.l	r2,@(48,r9)
-	mov.l	@(36,r1),r2
-	mov.l	@(4,r14),r11
-	mov.w	.L_pool_09D8,r13
-	mov.l	@(40,r1),r12
-	add	r14,r13
-	mov.l	@(20,r14),r13
-	mov.l	@(44,r1),r3
-	mov	#88,r10
-	mov.l	@(36,r14),r7
-	add	r14,r10
-	mov.l	@r10,r10
-	dmuls.l	r2,r11
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mov.l	r3,@-r15
-	mov.l	r7,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r10
-	xtrct	r10,r2
-	mov.l	@(52,r14),r11
-	add	r11,r2
-	mov.l	r2,@(52,r9)
-	mov.l	@(36,r1),r2
-	mov.l	@(8,r14),r3
-	mov.l	@(40,r1),r7
-	mov.l	@(24,r14),r8
-	mov.l	@(44,r1),r9
-	mov	#92,r13
-	mov.l	@(40,r14),r10
-	add	r14,r13
-	mov.l	@r13,r13
-	dmuls.l	r2,r3
-	mov.l	r7,@-r15
-	mov.l	r8,@-r15
-	mov.l	r9,@-r15
-	mov.l	r10,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r2
-	sts	mach,r13
-	xtrct	r13,r2
-	mov.w	.L_pool_09D8,r7
-	mov.l	@(56,r14),r3
-	add	r14,r7
-	mov.l	@r7,r8
-	add	r3,r2
-	mov.l	r2,@(56,r8)
-	mov.l	@(36,r1),r10
-	mov.w	.L_pool_09D8,r12
-	mov.l	@(12,r14),r11
-	add	r14,r12
-	mov.l	@(40,r1),r12
-	mov.l	@(28,r14),r13
-	mov.l	@(44,r1),r3
-	mov	#96,r9
-	mov.l	@(44,r14),r7
-	add	r14,r9
-	mov.l	@r9,r9
-	dmuls.l	r10,r11
-	mov.l	r12,@-r15
-	mov.l	r13,@-r15
-	mov.l	r3,@-r15
-	mov.l	r7,@-r15
-	mac.l	@r15+,@r15+
-	mac.l	@r15+,@r15+
-	sts	macl,r10
-	sts	mach,r9
-	xtrct	r9,r10
-	mov.l	@(60,r14),r2
-	mov	r10,r1
-	add	r2,r1
-	mov.w	.L_pool_09D8,r10
-	add	r14,r10
-	mov.l	r1,@(60,r8)
-	mov.w	.L_pool_09DA,r3
-	add	r3,r14
-	mov	r14,r15
-	lds.l	@r15+,pr
-	mov.l	@r15+,r14
-	mov.l	@r15+,r13
-	mov.l	@r15+,r12
-	mov.l	@r15+,r11
-	mov.l	@r15+,r10
-	mov.l	@r15+,r9
-	rts
-	mov.l	@r15+,r8
-.L_pool_09D8:
-	.short	0x0080
-.L_pool_09DA:
-	.short	0x0084
+	.asciz	"\r\n3m"
+	.short	0x080A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A3A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xCE3B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xDE2A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xBD62	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA35A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE71E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x515B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE861	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x535C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE930	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1D0B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A38	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x6D00	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0801	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A31	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xBE3A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xCE21	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xAD50	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE31E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x525D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA34	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x762F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x160F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF00	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A20	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xDD7E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x386F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE36E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF669	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF600	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B68	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE64F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2261	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4252	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4153	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x425A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x435B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x445C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x457F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xBC59	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4B6E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF35D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4D2E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1251	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x461E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2452	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x471E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3753	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x481E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA95A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x491E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB15B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4A1E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC55C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4C1E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x181E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2F1E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x321E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA61E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xBE1E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC3E1	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4031	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC52	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4EEA	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4021	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2258	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4F2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x9653	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEF3A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x366A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA22F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE855	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE666	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD3DB	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2C4B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B54	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE57F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x141E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B5C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE4E2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x406C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xCB1E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xCC2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x9651	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEF32	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1662	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x222F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2653	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEE2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE856	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE355	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE24B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B54	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE17F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x141E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x965A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEF2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD65B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE556	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE355	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE2DC	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A4C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B54	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE17F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x14E2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4051	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE932	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC62	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2268	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1B2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2653	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEE2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x365A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE82F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE556	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE355	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE254	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE14C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B69	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x036B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE25C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEB51	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC52	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xED53	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE75A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA3C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xBD2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x162F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x362F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x060F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A2B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xAD7E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x446F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE34F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x266E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF660	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB36B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF669	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF600	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B68	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF600	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0006	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0284	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xAC2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE64F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x227F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD462	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x526E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF32E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2252	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x511E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2352	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x521E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x531E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2952	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x541E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2152	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x551E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2452	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5658	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5B1E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2752	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x575D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5C1E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2A52	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x585C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5D1E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2252	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x595B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5E1E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2552	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5A5A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5F1E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x282F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE82F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE769	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4355	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE566	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7F42	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B54	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE429	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x022F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE82F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE755	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE266	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7842	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B54	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE161	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B19	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x147F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x282F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE52F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE455	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE266	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7042	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B54	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE119	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x082F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE82F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE72F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE52F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE455	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE266	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x6942	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B54	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE161	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B19	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1C7F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x282F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE92F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE82F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE655	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE566	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x6142	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B54	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE361	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B19	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x112F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE92F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE82F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE655	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE266	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5942	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE219	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x057F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x282F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE92F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE52F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE355	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE266	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5242	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE261	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B19	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x192F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE82F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE52F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE355	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE266	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4A42	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE219	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0D7F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x282F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE92F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE72F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE655	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE466	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4242	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B54	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE319	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x022F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE92F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE72F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE655	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE166	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3A42	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE261	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B19	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x167F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x282F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE92F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE42F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE355	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE166	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3242	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE219	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE72F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x262F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE42F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE355	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE166	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD3D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2A42	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE261	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B19	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1E7F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x282F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE92F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE82F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE72F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE656	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE555	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE4D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2142	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B54	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE361	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B19	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x132F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE92F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE82F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE72F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE656	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE255	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE1D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1942	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE219	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x077F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x282F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE92F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE52F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE42F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE356	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE255	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE1D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1042	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE261	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B52	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE819	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1B2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE72F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE52F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE42F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2657	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE356	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE255	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE1D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0742	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE219	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0F7E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2C6F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE34F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x266E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF669	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF600	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B68	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF600	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0006	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0284	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xAC2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE64F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x227F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xDC6E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF368	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4369	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x536C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x636B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x73E3	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4433	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC69	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x9D49	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x01D0	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2E6A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3240	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x932E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x02D0	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D40	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B64	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x9362	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE25D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE853	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE1E3	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF43	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1823	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x026D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x296D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xDF13	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD442	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2813	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2552	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3561	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2318	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x255D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE22E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2253	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE3E3	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF43	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1823	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC26D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x196D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xDF13	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD441	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2813	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1551	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3528	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1261	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA331	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xBC2E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1262	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA332	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB85D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE42E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA253	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE5E3	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF43	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1823	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x226D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x196D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xDF13	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD441	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2813	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1551	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3518	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A5D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE661	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA353	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE73B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1DE3	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF43	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1823	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x220D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A13	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD401	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A13	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1551	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3531	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1C61	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1B18	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1EE1	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0018	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1118	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1218	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1318	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1418	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1618	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1718	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1818	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x19D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A18	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2B18	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1C18	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1D18	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1F7E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x246F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE34F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x266E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF669	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF600	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B68	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF600	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0006	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x01CB	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x6806	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x01CB	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x48FF	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF00	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x002F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE661	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5224	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1251	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5114	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1151	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5214	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1251	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5314	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1451	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5414	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1551	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5514	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1651	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5614	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1851	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5714	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1951	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5814	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A51	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5914	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1C51	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5A6E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF314	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1D51	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5B14	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1EE1	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0014	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1314	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1714	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1BD1	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0114	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1F00	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B6E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF600	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0100	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x002F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE64F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2293	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF43F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3C6E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF393	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF233	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC23	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4261	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x53D2	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7864	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE397	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC37	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC65	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7242	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0BE6	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1062	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1269	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE25A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x115B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE45C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x12E8	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7C5D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE838	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC68	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8239	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD60F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A08	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8D99	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD439	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x922A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2262	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x125C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE15D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1153	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE557	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x12EB	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x6458	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE93B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB23C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x362F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x762F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x860F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xBD1A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2162	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1253	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE257	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1158	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE659	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x12ED	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x685A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA3D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD233	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x762F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA60F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xDD93	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA933	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC67	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3217	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2262	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1259	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE35A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x119C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA25B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE73C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC5C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x12E8	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x6C5D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEB38	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC68	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8239	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD60F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A08	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8D17	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2352	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x136B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE25C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x145D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE453	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x15EA	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7057	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE83A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA23B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x362F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x760F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xAD9B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7C3B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB21C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2452	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1353	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE157	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1499	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7558	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE539	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC59	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x15ED	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x745A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE93D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD233	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x762F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA60F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xDD1C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2552	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1358	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE259	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x145A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE65B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x15E7	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x785C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA37	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC67	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7238	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC60F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A07	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7D98	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4F38	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC69	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8219	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2652	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x135B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE35C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1493	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x485D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE733	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC53	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x15EA	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4057	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEB3A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA23B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x362F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x760F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xAD19	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2752	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x166D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE253	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1757	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE458	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x18EC	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4459	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE83C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC23D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x362F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x762F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x960F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xCD9D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x223D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC63	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD213	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2852	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1658	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE159	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x179B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1B5A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE53B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC5B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x18E7	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x485C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE937	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC67	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7238	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC60F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A07	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7D13	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2952	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x165A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE25B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x175C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE65D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x18E9	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x4C53	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEAA0	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0439	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xECFF	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7C00	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8006	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0378	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB469	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x923A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x360F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A09	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x9D9A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x893A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA21B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2A52	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x165D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE353	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1798	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8257	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE738	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC58	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x18EC	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5059	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEB3C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC23D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x362F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x762F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x960F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xCD1B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2B52	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1967	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE258	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A59	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE45A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1BE3	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x545B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE833	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC63	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3237	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xB60F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A03	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3D98	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5C57	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC38	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC69	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8232	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7C19	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2C52	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x195B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE19D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x545C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A3D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC5D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE553	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1BEA	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5857	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE93A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA23B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x362F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x760F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xAD5B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xED32	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xBC19	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D52	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1953	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE257	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A58	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE659	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1BED	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x5C5A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEA3D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC6D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD233	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2D2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x762F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x862F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x962F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA60F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF02	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A0D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A22	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xDD97	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2B53	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEE37	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC68	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x7232	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3C18	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2E5A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x199C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x245B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE33C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC5C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A5D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE753	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1BE9	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x6057	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEB39	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC69	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x923B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xAD2F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xC62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xD62F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x362F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x760F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xFF0A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1A09	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0A2A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x9D52	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEF61	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xA331	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x2C9A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0D3A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xEC18	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x1F93	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B3E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x3C6F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xE34F	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x266E	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66D	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66C	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66B	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF66A	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF669	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF600	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0B68	! raw: sin entrada en .dis (datos embebidos)
+	.short	0xF600	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x8000	! raw: sin entrada en .dis (datos embebidos)
+	.byte	0x84
 
 
 ! ==========================================================
@@ -40488,7 +40206,7 @@ BrTransformToTransform:
 	mov.l	@r15+,r9
 	rts
 	mov.l	@r15+,r8
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 .L_pool_0580:
 	.long	BrTransformToMatrix34
 .L_pool_0584:
@@ -41261,9 +40979,7 @@ _L_pmfont_txt_0000:
 	.short	0x6090
 	.short	0x9090
 	.short	0x6000
-	.short	0x2060
-	.short	0x2020
-	.short	0x7000
+	.asciz	" `  p"
 	.short	0xE010
 	.short	0x6080
 	.short	0xF000
@@ -42255,9 +41971,8 @@ _L_pmfont_txt_0588:
 	.short	0x7000
 	.short	0x0030
 	.short	0x40E0
-	.short	0x4040
-	.short	0x4040
-	.short	0x0000
+	.asciz	"@@@@"
+	.byte	0x00
 	.short	0x0000
 	.short	0x7088
 	.short	0x8888
@@ -42322,9 +42037,8 @@ _L_pmfont_txt_0588:
 	.short	0x7000
 	.short	0x0000
 	.short	0x40E0
-	.short	0x4040
-	.short	0x4030
-	.short	0x0000
+	.asciz	"@@@0"
+	.byte	0x00
 	.short	0x0000
 	.short	0x8888
 	.short	0x8898
@@ -43092,9 +42806,7 @@ _L_pmfont_txt_0C54:
 	.short	0x40C0
 	.short	0x0000
 	.short	0x00C0
-	.short	0x4040
-	.short	0x4040
-	.short	0x7000
+	.asciz	"@@@@p"
 	.short	0x0040
 	.short	0x40F0
 	.short	0x0000
@@ -43144,12 +42856,10 @@ _L_pmfont_txt_0C54:
 	.short	0x6060
 	.short	0x6070
 	.short	0x0000
-	.short	0x4070
-	.short	0x4070
-	.short	0x0000
-	.short	0x7040
-	.short	0x7040
-	.short	0x0000
+	.asciz	"@p@p"
+	.byte	0x00
+	.asciz	"p@p@"
+	.byte	0x00
 	.short	0x7060
 	.short	0x6060
 	.short	0x60F0
@@ -49505,7 +49215,7 @@ _L_pmtext_txt_030C:
 	exts.w	r6,r13
 	mov.w	@r6+,r4
 	mov.b	@r0,r12
-	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0000
 
 
 ! ==========================================================
@@ -50612,9 +50322,9 @@ ParseMatFlags:
 .L_pool_0760:
 	.long	0x00010000
 .L_pool_0764:
-	.long	0x00020000
+	.long	0x00020000	! BOOT_ROM_0x00020000
 .L_pool_0768:
-	.long	0x00040000
+	.long	0x00040000	! BOOT_ROM_0x00040000
 .L_pool_076C:
 	.long	0x00080000
 .L_pool_0770:
@@ -51830,7 +51540,7 @@ BrFmtScriptMaterialLoad:
 	lds.l	@r15+,pr
 	rts
 	mov.l	@r15+,r14
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 .L_pool_0FF0:
 	.long	BrFmtScriptMaterialLoadMany
 
@@ -52646,7 +52356,7 @@ BrOnScreenCheck:
 	xtrct	r0,r3
 	rts
 	add	#-8,r4
-	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0000
 
 
 ! ==========================================================
@@ -52843,7 +52553,7 @@ PointRender_Null:
 	mov.l	@r15+,r14
 	rts
 	nop
-	.short	0x0000	! raw: sin entrada en .dis (datos embebidos)
+	.short	0x0000
 
 	.section .data
 	.align 2
@@ -54177,7 +53887,7 @@ BrZsSetRenderBoundsCallback:
 	mov.l	r4,@r1
 	rts
 	mov.l	@r15+,r14
-	.short	0x0000	! raw: .word 0x0000
+	.short	0x0000
 .L_pool_0558:
 	.long	_L_zsbegin_bss_01F4
 
